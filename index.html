@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Brand Picker</title>
+<style>
+/* ── 变量 & Reset ─────────────────────────────── */
+:root {
+  --bg: #0f1014;
+  --surface: #16181d;
+  --surface-hover: #1e2028;
+  --surface-active: #22252e;
+  --border: #272a33;
+  --border-light: #2e3240;
+  --text: #e2e4ea;
+  --text-muted: #6b7080;
+  --text-dim: #9499a8;
+  --accent: #5865f2;
+  --accent-hover: #6b78f5;
+  --tag-bg: #1e2028;
+  --tag-text: #8b90a0;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --header-h: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────── */
+.header {
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.header-count {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-muted);
+  background: var(--tag-bg);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.search-wrap {
+  flex: 1;
+  max-width: 280px;
+  position: relative;
+}
+
+.search-wrap svg {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 17px;
+  padding: 6px 10px 6px 30px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-input::placeholder { color: var(--text-muted); }
+.search-input:focus { border-color: var(--accent); }
+
+.chips {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  flex: 1;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--border-light); color: var(--text-dim); }
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Main Layout ─────────────────────────────── */
+.main {
+  display: flex;
+  height: calc(100vh - var(--header-h));
+  overflow: hidden;
+}
+
+/* ── Left Panel ──────────────────────────────── */
+.left-panel {
+  width: 320px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.left-status {
+  padding: 8px 12px;
+  font-size: 15px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.brand-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.brand-list::-webkit-scrollbar { width: 4px; }
+.brand-list::-webkit-scrollbar-track { background: transparent; }
+.brand-list::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+.brand-card {
+  padding: 10px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.12s;
+  border: 1px solid transparent;
+  margin-bottom: 2px;
+}
+
+.brand-card:hover { background: var(--surface-hover); }
+.brand-card.active {
+  background: var(--surface-active);
+  border-color: var(--border-light);
+}
+.brand-card.active .brand-name { color: #fff; }
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.mood-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.brand-category {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  padding-left: 14px;
+}
+
+.brand-desc {
+  font-size: 15px;
+  color: var(--text-dim);
+  padding-left: 14px;
+  margin-bottom: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brand-tags {
+  display: flex;
+  gap: 4px;
+  padding-left: 14px;
+  flex-wrap: wrap;
+}
+
+.tag-pill {
+  font-size: 14px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* ── Right Panel ─────────────────────────────── */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.right-topbar {
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.tab-btn:hover { color: var(--text); background: var(--surface-hover); }
+.tab-btn.active { color: var(--text); background: var(--surface-active); }
+
+.topbar-spacer { flex: 1; }
+
+.theme-toggle {
+  display: flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.theme-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.theme-btn.active { background: var(--surface-active); color: var(--text); }
+
+.copy-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 16px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+  display: none;
+}
+.copy-btn:hover { background: var(--accent-hover); }
+.copy-btn.show { display: block; }
+.copy-btn.copied { background: #22c55e; }
+
+/* ── Lang Toggle ─────────────────────────────── */
+.lang-toggle {
+  display: flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.lang-btn.active { background: var(--surface-active); color: var(--text); }
+
+/* ── Preview Pane ────────────────────────────── */
+.preview-pane {
+  flex: 1;
+  overflow: hidden;
+  display: none;
+}
+.preview-pane.show { display: flex; flex-direction: column; }
+
+.preview-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* ── Design Pane ─────────────────────────────── */
+.design-pane {
+  flex: 1;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+.design-pane.show { display: flex; }
+
+.design-nav {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+.nav-anchor {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+.nav-anchor:hover { color: var(--text); border-color: var(--border-light); }
+
+.design-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 32px;
+}
+.design-content::-webkit-scrollbar { width: 5px; }
+.design-content::-webkit-scrollbar-track { background: transparent; }
+.design-content::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+
+/* ── Markdown 样式 ───────────────────────────── */
+.design-content h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.design-content h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  margin: 28px 0 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.design-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
+.design-content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin: 16px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.design-content p {
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  line-height: 1.65;
+}
+
+.design-content ul {
+  margin: 6px 0 10px 0;
+  padding-left: 18px;
+}
+.design-content li {
+  color: var(--text-dim);
+  margin-bottom: 3px;
+  line-height: 1.6;
+}
+
+.design-content strong { color: var(--text); font-weight: 600; }
+
+.design-content code {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 15px;
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  color: #a5b4fc;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.design-content pre {
+  background: #0a0b0e;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 8px 0 14px;
+}
+.design-content pre code {
+  background: transparent;
+  border: none;
+  color: #c8d0e0;
+  font-size: 16px;
+  padding: 0;
+}
+
+.design-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  font-size: 16px;
+}
+.design-content th {
+  background: var(--surface-hover);
+  color: var(--text-dim);
+  font-weight: 600;
+  text-align: left;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.design-content td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  vertical-align: top;
+}
+.design-content tr:hover td { background: var(--surface-hover); }
+
+/* ── Empty / Loading State ───────────────────── */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+}
+.empty-state svg { opacity: 0.3; }
+.empty-state p { font-size: 17px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-logo">
+    <div class="header-logo-dot"></div>
+    Design Brands
+    <span class="header-count" id="count-badge">55</span>
+  </div>
+
+  <div class="search-wrap">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input class="search-input" id="search-input" type="text" placeholder="搜索品牌、风格、标签…">
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip active" data-cat="">全部</button>
+    <button class="chip" data-cat="AI &amp; Machine Learning">AI / ML</button>
+    <button class="chip" data-cat="Developer Tools &amp; Platforms">Dev Tools</button>
+    <button class="chip" data-cat="Infrastructure &amp; Cloud">Infrastructure</button>
+    <button class="chip" data-cat="Design &amp; Productivity">Design</button>
+    <button class="chip" data-cat="Fintech &amp; Crypto">Fintech</button>
+    <button class="chip" data-cat="Enterprise &amp; Consumer">Enterprise</button>
+  </div>
+
+  <div class="lang-toggle" id="lang-toggle-el">
+    <button class="lang-btn active" data-lang="zh">中</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+</header>
+
+<!-- Main -->
+<div class="main">
+  <!-- Left: Brand List -->
+  <div class="left-panel">
+    <div class="left-status" id="status-bar">加载中…</div>
+    <div class="brand-list" id="brand-list"></div>
+  </div>
+
+  <!-- Right: Preview + Design -->
+  <div class="right-panel">
+    <!-- Topbar -->
+    <div class="right-topbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="preview">预览</button>
+        <button class="tab-btn" data-tab="design">DESIGN.md</button>
+      </div>
+      <div class="topbar-spacer"></div>
+      <!-- Theme toggle (preview only) -->
+      <div class="theme-toggle" id="theme-toggle">
+        <button class="theme-btn active" data-dark="0">Light</button>
+        <button class="theme-btn" data-dark="1">Dark</button>
+      </div>
+      <!-- Copy btn (design only) -->
+      <button class="copy-btn" id="copy-btn">复制全文</button>
+    </div>
+
+    <!-- Preview Pane -->
+    <div class="preview-pane show" id="preview-pane">
+      <div class="empty-state" id="preview-empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+        <p>选择一个品牌查看预览</p>
+      </div>
+      <iframe class="preview-iframe" id="preview-iframe" style="display:none"></iframe>
+    </div>
+
+    <!-- Design Pane -->
+    <div class="design-pane" id="design-pane">
+      <div class="design-nav" id="design-nav"></div>
+      <div class="design-content" id="design-content">
+        <div class="empty-state">
+          <p>切换到预览模式或选择品牌后点击 DESIGN.md</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── 状态 ──────────────────────────────────────────────────────────────────
+let allBrands = []
+let filteredBrands = []
+let currentBrand = null
+let currentTab = 'preview'
+let isDark = false
+let currentDesignRaw = ''
+let searchTimer = null
+let lang = 'zh'
+
+// ── mood → 颜色映射 ───────────────────────────────────────────────────────
+const MOOD_COLORS = {
+  'warm': '#f97316',
+  'energetic': '#f43f5e',
+  'monochrome': '#94a3b8',
+  'minimal': '#64748b',
+  'bold': '#8b5cf6',
+  'elegant': '#6366f1',
+  'playful': '#ec4899',
+  'dark': '#475569',
+  'corporate': '#3b82f6',
+  'colorful': '#06b6d4',
+  'professional': '#10b981',
+  'luxe': '#d4a017',
+}
+
+function getMoodColor(mood) {
+  if (!mood) return '#5865f2'
+  const lower = mood.toLowerCase()
+  for (const [key, color] of Object.entries(MOOD_COLORS)) {
+    if (lower.includes(key)) return color
+  }
+  // 根据字符串 hash 分配颜色
+  const colors = Object.values(MOOD_COLORS)
+  let hash = 0
+  for (let i = 0; i < mood.length; i++) hash = (hash * 31 + mood.charCodeAt(i)) | 0
+  return colors[Math.abs(hash) % colors.length]
+}
+
+// ── 中文翻译数据 ───────────────────────────────────────────────────────────
+const CATEGORY_ZH = {
+  "AI & Machine Learning": "AI 与机器学习",
+  "Developer Tools & Platforms": "开发工具与平台",
+  "Infrastructure & Cloud": "基础设施与云",
+  "Design & Productivity": "设计与效率",
+  "Fintech & Crypto": "金融科技与加密",
+  "Enterprise & Consumer": "企业与消费"
+}
+
+const CHIP_LABELS = {
+  zh: {
+    "": "全部",
+    "AI & Machine Learning": "AI / ML",
+    "Developer Tools & Platforms": "开发工具",
+    "Infrastructure & Cloud": "基础设施",
+    "Design & Productivity": "设计效率",
+    "Fintech & Crypto": "金融加密",
+    "Enterprise & Consumer": "企业消费"
+  },
+  en: {
+    "": "All",
+    "AI & Machine Learning": "AI / ML",
+    "Developer Tools & Platforms": "Dev Tools",
+    "Infrastructure & Cloud": "Infrastructure",
+    "Design & Productivity": "Design",
+    "Fintech & Crypto": "Fintech",
+    "Enterprise & Consumer": "Enterprise"
+  }
+}
+
+const ZH_DATA = {
+  "claude":       "Anthropic 的 AI 助手。温暖赭红色调，简洁编辑风格版式",
+  "cohere":       "企业级 AI 平台。充满活力的渐变色，数据密集仪表盘美学",
+  "elevenlabs":   "AI 语音合成平台。深色影院感 UI，音频波形视觉语言",
+  "minimax":      "AI 模型提供商。大胆深色界面，霓虹灯强调色，未来感强",
+  "mistral.ai":   "开源 LLM 提供商。法式工程美学，简约紫色调",
+  "ollama":       "本地运行大模型工具。终端优先，单色极简风格",
+  "opencode.ai":  "AI 编程平台。开发者向深色主题，代码优先排版",
+  "replicate":    "ML 模型 API 平台。简洁白色画布，代码导向设计",
+  "runwayml":     "AI 视频生成平台。影院感深色 UI，媒体丰富型布局",
+  "together.ai":  "开源 AI 基础设施平台。技术感蓝图风格设计",
+  "voltagent":    "AI Agent 框架。纯黑画布，翠绿色点缀，终端原生风",
+  "x.ai":         "Elon Musk 的 AI 实验室。极致黑白，未来主义极简设计",
+  "cursor":       "AI 代码编辑器。精致深色界面，渐变色点缀",
+  "expo":         "React Native 开发平台。深色主题，紧缩字距，代码中心",
+  "linear.app":   "工程师的项目管理工具。超级极简，精准紫色点缀",
+  "lovable":      "AI 全栈开发平台。活泼渐变，友好的开发者美学",
+  "mintlify":     "开发者文档平台。简洁绿色点缀，阅读体验优化",
+  "posthog":      "产品分析工具。刺猬品牌趣味感，开发者友好深色 UI",
+  "raycast":      "效率启动器。精致深色界面，鲜艳渐变点缀",
+  "resend":       "开发者邮件 API。极简深色主题，等宽字体点缀",
+  "sentry":       "错误监控平台。深色仪表盘，数据密集，粉紫色强调",
+  "supabase":     "开源 Firebase 替代品。深色翠绿主题，代码优先",
+  "superhuman":   "极速邮件客户端。高端深色 UI，键盘优先，紫色光晕",
+  "vercel":       "前端部署平台。黑白精准设计，Geist 字体，极简主义",
+  "warp":         "现代化终端工具。深色 IDE 风格，区块化命令界面",
+  "zapier":       "自动化连接平台。暖橙色调，友好插图驱动风格",
+  "clickhouse":   "高性能列式分析数据库。黄色点缀，技术文档风格",
+  "composio":     "工具集成平台。现代深色界面，多彩集成图标",
+  "hashicorp":    "基础设施自动化工具。企业级简洁，黑白设计语言",
+  "mongodb":      "文档型数据库。绿叶品牌，开发者文档导向设计",
+  "sanity":       "无头 CMS 平台。红色点缀，内容优先的编辑版式",
+  "stripe":       "支付基础设施平台。标志性紫色渐变，300 字重轻盈优雅",
+  "airtable":     "电子表格与数据库融合工具。多彩友好，结构化数据美学",
+  "cal":          "开源日程预约工具。简洁中性 UI，开发者导向极简主义",
+  "clay":         "创意营销平台。有机形态，柔和渐变，艺术导向排版",
+  "figma":        "协作设计工具。多彩鲜艳，活泼而专业的设计语言",
+  "framer":       "网站创作平台。大胆黑蓝色调，动效优先，设计感强",
+  "intercom":     "客户消息沟通平台。友好蓝色调，对话式 UI 模式",
+  "miro":         "视觉协作白板。明亮黄色点缀，无限画布美学",
+  "notion":       "全能工作空间。温暖极简主义，衬线标题，柔和表面",
+  "pinterest":    "视觉发现平台。红色点缀，瀑布流网格，图像优先",
+  "webflow":      "可视化网站构建器。蓝色点缀，精致营销站点美学",
+  "coinbase":     "加密货币交易所。简洁蓝色标识，信任感，机构风格",
+  "kraken":       "专业加密交易平台。紫色点缀深色 UI，数据密集仪表盘",
+  "revolut":      "数字银行应用。精致深色界面，渐变卡片，金融科技精准感",
+  "wise":         "国际汇款平台。鲜绿色点缀，友好透明，简洁清晰",
+  "airbnb":       "民宿旅行平台。暖珊瑚色点缀，摄影驱动，圆润 UI 设计",
+  "apple":        "消费电子品牌。高端留白，SF Pro 字体，影院级视觉",
+  "bmw":          "豪华汽车品牌。深色高端表面，精准德国工程美学",
+  "ibm":          "企业技术公司。Carbon 设计系统，结构化蓝色调",
+  "nvidia":       "GPU 计算平台。绿黑能量感，技术力量美学",
+  "spacex":       "太空科技公司。极致黑白，全幅影像，未来主义设计",
+  "spotify":      "音乐流媒体平台。鲜绿衬深色，大胆字体，专辑封面驱动",
+  "uber":         "出行服务平台。大胆黑白设计，紧缩字体，都市能量感"
+}
+
+// DESIGN.md 章节标题中文映射（关键词匹配）
+const SECTION_TITLE_ZH = [
+  [/visual.theme/i,    '视觉主题'],
+  [/color.palette/i,   '色彩调色板'],
+  [/typography/i,      '排版规则'],
+  [/component/i,       '组件样式'],
+  [/layout/i,          '布局原则'],
+  [/depth|elevation/i, '深度层级'],
+  [/do.s.*don/i,       '规范与禁忌'],
+  [/responsive/i,      '响应式'],
+  [/agent.prompt/i,    'AI 提示指南'],
+]
+
+function translateSectionLabel(label) {
+  if (lang !== 'zh') return label
+  for (const [re, zh] of SECTION_TITLE_ZH) {
+    if (re.test(label)) return zh
+  }
+  return label
+}
+
+// ── 初始化 ─────────────────────────────────────────────────────────────────
+async function init() {
+  try {
+    const res = await fetch('./brand-index.json')
+    allBrands = await res.json()
+    filteredBrands = [...allBrands]
+    renderBrandCards(filteredBrands)
+    updateStatus(filteredBrands.length, allBrands.length)
+
+    // 默认选中第一个
+    if (allBrands.length > 0) setActiveBrand(allBrands[0])
+  } catch (e) {
+    document.getElementById('status-bar').textContent = '数据加载失败：' + e.message
+  }
+}
+
+// ── 渲染品牌卡片 ───────────────────────────────────────────────────────────
+function renderBrandCards(brands) {
+  const list = document.getElementById('brand-list')
+  if (brands.length === 0) {
+    list.innerHTML = '<div class="empty-state" style="padding:40px 0"><p>没有匹配的品牌</p></div>'
+    return
+  }
+  list.innerHTML = brands.map(b => {
+    const moodColor = getMoodColor(b.mood)
+    const tags = (b.style_tags || []).slice(0, 3).map(t =>
+      `<span class="tag-pill">${esc(t)}</span>`
+    ).join('')
+    const isActive = currentBrand && currentBrand.id === b.id ? ' active' : ''
+    const desc = lang === 'zh' ? (ZH_DATA[b.id] || b.description) : b.description
+    const cat  = lang === 'zh' ? (CATEGORY_ZH[b.category] || b.category) : b.category
+    return `<div class="brand-card${isActive}" data-id="${esc(b.id)}" onclick="handleCardClick(this, '${esc(b.id)}')">
+      <div class="brand-header">
+        <div class="mood-dot" style="background:${moodColor}"></div>
+        <span class="brand-name">${esc(b.name)}</span>
+      </div>
+      <div class="brand-category">${esc(cat)}</div>
+      <div class="brand-desc">${esc(desc)}</div>
+      <div class="brand-tags">${tags}</div>
+    </div>`
+  }).join('')
+}
+
+function handleCardClick(el, id) {
+  const brand = allBrands.find(b => b.id === id)
+  if (brand) setActiveBrand(brand)
+}
+
+// ── 激活品牌 ───────────────────────────────────────────────────────────────
+function setActiveBrand(brand) {
+  currentBrand = brand
+
+  // 更新卡片高亮
+  document.querySelectorAll('.brand-card').forEach(el => {
+    el.classList.toggle('active', el.dataset.id === brand.id)
+  })
+
+  // 更新右侧内容
+  if (currentTab === 'preview') loadPreview(brand.id)
+  else loadDesign(brand.id)
+}
+
+// ── 加载预览 ───────────────────────────────────────────────────────────────
+function loadPreview(id) {
+  const iframe = document.getElementById('preview-iframe')
+  const empty = document.getElementById('preview-empty')
+  iframe.style.display = 'block'
+  empty.style.display = 'none'
+  const previewFile = isDark ? 'preview-dark.html' : 'preview.html'
+  iframe.src = `./design-md-repo/design-md/${encodeURIComponent(id)}/${previewFile}`
+}
+
+// ── 加载 DESIGN.md ────────────────────────────────────────────────────────
+async function loadDesign(id) {
+  const content = document.getElementById('design-content')
+  const nav = document.getElementById('design-nav')
+  content.innerHTML = '<div class="empty-state"><p>加载中…</p></div>'
+  nav.innerHTML = ''
+  currentDesignRaw = ''
+
+  try {
+    const res = await fetch(`./design-md-repo/design-md/${encodeURIComponent(id)}/DESIGN.md`)
+    if (!res.ok) throw new Error('文件不存在')
+    const text = await res.text()
+    currentDesignRaw = text
+    const { html, anchors } = renderDesignMd(text)
+    content.innerHTML = html
+
+    // 渲染章节导航
+    nav.innerHTML = anchors.map(a =>
+      `<a class="nav-anchor" href="#${a.id}">${esc(a.label)}</a>`
+    ).join('')
+  } catch (e) {
+    content.innerHTML = `<div class="empty-state"><p>加载失败：${esc(e.message)}</p></div>`
+  }
+}
+
+// ── Markdown 渲染器 ────────────────────────────────────────────────────────
+function renderDesignMd(md) {
+  const anchors = []
+  let anchorId = 0
+
+  // 1. 代码块（保护处理）
+  const codeBlocks = []
+  md = md.replace(/```[\s\S]*?```/g, m => {
+    const lang = m.match(/^```(\w+)?/)?.[1] || ''
+    const code = m.replace(/^```\w*\n?/, '').replace(/```$/, '')
+    codeBlocks.push(`<pre><code>${esc(code)}</code></pre>`)
+    return `\x00CODE${codeBlocks.length - 1}\x00`
+  })
+
+  // 2. 行处理
+  const lines = md.split('\n')
+  const out = []
+  let inTable = false
+  let tableRows = []
+  let tableHeader = null
+
+  function flushTable() {
+    if (!inTable) return
+    let html = '<table><thead><tr>'
+    html += tableHeader.map(h => `<th>${inlineRender(h.trim())}</th>`).join('')
+    html += '</tr></thead><tbody>'
+    html += tableRows.map(row =>
+      '<tr>' + row.map(c => `<td>${inlineRender(c.trim())}</td>`).join('') + '</tr>'
+    ).join('')
+    html += '</tbody></table>'
+    out.push(html)
+    inTable = false
+    tableRows = []
+    tableHeader = null
+  }
+
+  for (const line of lines) {
+    // 表格
+    if (line.trim().startsWith('|') && line.trim().endsWith('|')) {
+      const cells = line.trim().slice(1, -1).split('|')
+      // 分割线行
+      if (cells.every(c => /^[-: ]+$/.test(c))) continue
+      if (!inTable) {
+        inTable = true
+        tableHeader = cells
+      } else {
+        tableRows.push(cells)
+      }
+      continue
+    } else if (inTable) {
+      flushTable()
+    }
+
+    // h1
+    if (/^# /.test(line)) {
+      out.push(`<h1>${inlineRender(line.slice(2))}</h1>`)
+      continue
+    }
+
+    // h2
+    const h2 = line.match(/^## (.+)/)
+    if (h2) {
+      const id = `section-${anchorId++}`
+      const label = h2[1].replace(/[*`]/g, '').trim()
+      const navLabel = translateSectionLabel(label.replace(/^[^:]+: /, '').slice(0, 20))
+      anchors.push({ id, label: navLabel })
+      out.push(`<h2 id="${id}">${inlineRender(h2[1])}</h2>`)
+      continue
+    }
+
+    // h3
+    const h3 = line.match(/^### (.+)/)
+    if (h3) {
+      out.push(`<h3>${inlineRender(h3[1])}</h3>`)
+      continue
+    }
+
+    // h4
+    const h4 = line.match(/^#### (.+)/)
+    if (h4) {
+      out.push(`<h3>${inlineRender(h4[1])}</h3>`)
+      continue
+    }
+
+    // 列表
+    const li = line.match(/^[-*+] (.+)/)
+    if (li) {
+      const prev = out[out.length - 1]
+      if (prev && prev.startsWith('<li>')) {
+        out[out.length - 1] = prev // 暂存，下面用ul包裹
+      }
+      out.push(`<li>${inlineRender(li[1])}</li>`)
+      continue
+    }
+
+    // 空行 / 段落
+    if (line.trim() === '') {
+      // 把连续 li 包入 ul
+      wrapListItems(out)
+      out.push('')
+      continue
+    }
+
+    // 普通段落
+    out.push(`<p>${inlineRender(line)}</p>`)
+  }
+
+  flushTable()
+  wrapListItems(out)
+
+  // 还原代码块
+  let html = out.join('\n')
+  html = html.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[i])
+
+  return { html, anchors }
+}
+
+function wrapListItems(out) {
+  // 把尾部连续的 <li> 包裹成 <ul>
+  let end = out.length
+  while (end > 0 && out[end - 1].startsWith('<li>')) end--
+  if (end < out.length) {
+    const items = out.splice(end)
+    out.push('<ul>' + items.join('') + '</ul>')
+  }
+}
+
+function inlineRender(text) {
+  // 行内代码（先处理避免被其他规则影响）
+  text = text.replace(/`([^`]+)`/g, (_, c) => `<code>${esc(c)}</code>`)
+  // 粗体
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  // 斜体
+  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  return text
+}
+
+function esc(s) {
+  if (typeof s !== 'string') return ''
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+// ── 搜索与过滤 ─────────────────────────────────────────────────────────────
+function filterBrands() {
+  const q = document.getElementById('search-input').value.toLowerCase().trim()
+  const activeCat = document.querySelector('.chip.active')?.dataset.cat || ''
+
+  filteredBrands = allBrands.filter(b => {
+    const matchCat = !activeCat || b.category === activeCat
+    const matchQ = !q || [b.name, b.description, ZH_DATA[b.id] || '', ...(b.style_tags || []), b.mood]
+      .some(s => s && s.toLowerCase().includes(q))
+    return matchCat && matchQ
+  })
+
+  renderBrandCards(filteredBrands)
+  updateStatus(filteredBrands.length, allBrands.length)
+}
+
+function updateStatus(shown, total) {
+  const el = document.getElementById('status-bar')
+  document.getElementById('count-badge').textContent = total
+  el.textContent = shown === total ? `${total} 个品牌` : `${shown} / ${total} 个品牌`
+}
+
+// ── Tab 切换 ────────────────────────────────────────────────────────────────
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentTab = btn.dataset.tab
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn))
+
+    const isPreview = currentTab === 'preview'
+    document.getElementById('preview-pane').classList.toggle('show', isPreview)
+    document.getElementById('design-pane').classList.toggle('show', !isPreview)
+    document.getElementById('theme-toggle').style.display = isPreview ? '' : 'none'
+    document.getElementById('copy-btn').classList.toggle('show', !isPreview)
+
+    if (currentBrand) {
+      if (isPreview) loadPreview(currentBrand.id)
+      else if (!currentDesignRaw) loadDesign(currentBrand.id)
+    }
+  })
+})
+
+// ── Light / Dark 切换 ──────────────────────────────────────────────────────
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    isDark = btn.dataset.dark === '1'
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b === btn))
+    if (currentBrand) loadPreview(currentBrand.id)
+  })
+})
+
+// ── 复制按钮 ───────────────────────────────────────────────────────────────
+document.getElementById('copy-btn').addEventListener('click', async () => {
+  if (!currentDesignRaw) return
+  try {
+    await navigator.clipboard.writeText(currentDesignRaw)
+    const btn = document.getElementById('copy-btn')
+    btn.textContent = '已复制 ✓'
+    btn.classList.add('copied')
+    setTimeout(() => {
+      btn.textContent = '复制全文'
+      btn.classList.remove('copied')
+    }, 1500)
+  } catch (e) {
+    alert('复制失败，请手动选择内容')
+  }
+})
+
+// ── 搜索框 ─────────────────────────────────────────────────────────────────
+document.getElementById('search-input').addEventListener('input', () => {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(filterBrands, 250)
+})
+
+// ── 分类芯片 ───────────────────────────────────────────────────────────────
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'))
+    chip.classList.add('active')
+    filterBrands()
+  })
+})
+
+// ── 语言切换 ───────────────────────────────────────────────────────────────
+function setLang(l) {
+  lang = l
+  // 更新按钮状态
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l))
+  // 更新分类芯片文字
+  document.querySelectorAll('.chip').forEach(chip => {
+    const cat = chip.dataset.cat
+    chip.textContent = CHIP_LABELS[l][cat] ?? chip.textContent
+  })
+  // 更新搜索框 placeholder
+  document.getElementById('search-input').placeholder = l === 'zh' ? '搜索品牌、风格、标签…' : 'Search brands, styles, tags…'
+  // 重新渲染品牌卡片
+  renderBrandCards(filteredBrands)
+  // 若当前是 DESIGN.md tab，重新加载（刷新章节导航翻译）
+  if (currentBrand && currentTab === 'design' && currentDesignRaw) {
+    const { html, anchors } = renderDesignMd(currentDesignRaw)
+    document.getElementById('design-content').innerHTML = html
+    document.getElementById('design-nav').innerHTML = anchors.map(a =>
+      `<a class="nav-anchor" href="#${a.id}">${esc(a.label)}</a>`
+    ).join('')
+  }
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang))
+})
+
+// ── 启动 ───────────────────────────────────────────────────────────────────
+init()
+</script>
+</body>
+</html>

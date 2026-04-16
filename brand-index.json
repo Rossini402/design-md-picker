@@ -1,0 +1,434 @@
+[
+  {
+    "id": "claude",
+    "name": "Claude",
+    "category": "AI & Machine Learning",
+    "description": "Anthropic's AI assistant. Warm terracotta accent, clean editorial layout",
+    "style_tags": ["warm", "editorial", "clean", "terracotta"],
+    "mood": "warm-intellectual"
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere",
+    "category": "AI & Machine Learning",
+    "description": "Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic",
+    "style_tags": ["vibrant", "gradient", "dashboard", "data-rich"],
+    "mood": "energetic-enterprise"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "AI & Machine Learning",
+    "description": "AI voice platform. Dark cinematic UI, audio-waveform aesthetics",
+    "style_tags": ["dark", "cinematic", "audio", "waveform"],
+    "mood": "cinematic-dark"
+  },
+  {
+    "id": "minimax",
+    "name": "Minimax",
+    "category": "AI & Machine Learning",
+    "description": "AI model provider. Bold dark interface with neon accents",
+    "style_tags": ["bold", "dark", "neon", "futuristic"],
+    "mood": "bold-futuristic"
+  },
+  {
+    "id": "mistral.ai",
+    "name": "Mistral AI",
+    "category": "AI & Machine Learning",
+    "description": "Open-weight LLM provider. French-engineered minimalism, purple-toned",
+    "style_tags": ["minimal", "purple", "french", "elegant"],
+    "mood": "elegant-minimal"
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "category": "AI & Machine Learning",
+    "description": "Run LLMs locally. Terminal-first, monochrome simplicity",
+    "style_tags": ["terminal", "monochrome", "minimal", "developer"],
+    "mood": "hacker-minimal"
+  },
+  {
+    "id": "opencode.ai",
+    "name": "OpenCode AI",
+    "category": "AI & Machine Learning",
+    "description": "AI coding platform. Developer-centric dark theme",
+    "style_tags": ["dark", "developer", "coding", "modern"],
+    "mood": "developer-dark"
+  },
+  {
+    "id": "replicate",
+    "name": "Replicate",
+    "category": "AI & Machine Learning",
+    "description": "Run ML models via API. Clean white canvas, code-forward",
+    "style_tags": ["clean", "white", "code", "api"],
+    "mood": "clean-technical"
+  },
+  {
+    "id": "runwayml",
+    "name": "RunwayML",
+    "category": "AI & Machine Learning",
+    "description": "AI video generation. Cinematic dark UI, media-rich layout",
+    "style_tags": ["cinematic", "dark", "media", "video"],
+    "mood": "cinematic-media"
+  },
+  {
+    "id": "together.ai",
+    "name": "Together AI",
+    "category": "AI & Machine Learning",
+    "description": "Open-source AI infrastructure. Technical, blueprint-style design",
+    "style_tags": ["technical", "blueprint", "infrastructure", "structured"],
+    "mood": "technical-blueprint"
+  },
+  {
+    "id": "voltagent",
+    "name": "VoltAgent",
+    "category": "AI & Machine Learning",
+    "description": "AI agent framework. Void-black canvas, emerald accent, terminal-native",
+    "style_tags": ["black", "emerald", "terminal", "agent"],
+    "mood": "void-terminal"
+  },
+  {
+    "id": "x.ai",
+    "name": "xAI",
+    "category": "AI & Machine Learning",
+    "description": "Elon Musk's AI lab. Stark monochrome, futuristic minimalism",
+    "style_tags": ["stark", "monochrome", "futuristic", "minimal"],
+    "mood": "stark-futuristic"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "category": "Developer Tools & Platforms",
+    "description": "AI-first code editor. Sleek dark interface, gradient accents",
+    "style_tags": ["dark", "gradient", "editor", "sleek"],
+    "mood": "sleek-developer"
+  },
+  {
+    "id": "expo",
+    "name": "Expo",
+    "category": "Developer Tools & Platforms",
+    "description": "React Native platform. Dark theme, tight letter-spacing, code-centric",
+    "style_tags": ["dark", "tight-typography", "code", "react"],
+    "mood": "precise-developer"
+  },
+  {
+    "id": "linear.app",
+    "name": "Linear",
+    "category": "Developer Tools & Platforms",
+    "description": "Project management for engineers. Ultra-minimal, precise, purple accent",
+    "style_tags": ["minimal", "precise", "purple", "engineering"],
+    "mood": "ultra-minimal"
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "category": "Developer Tools & Platforms",
+    "description": "AI full-stack builder. Playful gradients, friendly dev aesthetic",
+    "style_tags": ["playful", "gradient", "friendly", "builder"],
+    "mood": "playful-friendly"
+  },
+  {
+    "id": "mintlify",
+    "name": "Mintlify",
+    "category": "Developer Tools & Platforms",
+    "description": "Documentation platform. Clean, green-accented, reading-optimized",
+    "style_tags": ["clean", "green", "documentation", "reading"],
+    "mood": "clean-readable"
+  },
+  {
+    "id": "posthog",
+    "name": "PostHog",
+    "category": "Developer Tools & Platforms",
+    "description": "Product analytics. Playful hedgehog branding, developer-friendly dark UI",
+    "style_tags": ["playful", "dark", "analytics", "developer-friendly"],
+    "mood": "playful-analytical"
+  },
+  {
+    "id": "raycast",
+    "name": "Raycast",
+    "category": "Developer Tools & Platforms",
+    "description": "Productivity launcher. Sleek dark chrome, vibrant gradient accents",
+    "style_tags": ["dark", "gradient", "launcher", "vibrant"],
+    "mood": "vibrant-productive"
+  },
+  {
+    "id": "resend",
+    "name": "Resend",
+    "category": "Developer Tools & Platforms",
+    "description": "Email API for developers. Minimal dark theme, monospace accents",
+    "style_tags": ["minimal", "dark", "monospace", "email"],
+    "mood": "minimal-developer"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "category": "Developer Tools & Platforms",
+    "description": "Error monitoring. Dark dashboard, data-dense, pink-purple accent",
+    "style_tags": ["dark", "dashboard", "data-dense", "pink-purple"],
+    "mood": "alert-focused"
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "category": "Developer Tools & Platforms",
+    "description": "Open-source Firebase alternative. Dark emerald theme, code-first",
+    "style_tags": ["dark", "emerald", "code", "opensource"],
+    "mood": "developer-emerald"
+  },
+  {
+    "id": "superhuman",
+    "name": "Superhuman",
+    "category": "Developer Tools & Platforms",
+    "description": "Fast email client. Premium dark UI, keyboard-first, purple glow",
+    "style_tags": ["premium", "dark", "keyboard", "purple-glow"],
+    "mood": "premium-efficient"
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "category": "Developer Tools & Platforms",
+    "description": "Frontend deployment platform. Black and white precision, Geist font",
+    "style_tags": ["black-white", "precise", "geist", "deployment"],
+    "mood": "monochrome-precision"
+  },
+  {
+    "id": "warp",
+    "name": "Warp",
+    "category": "Developer Tools & Platforms",
+    "description": "Modern terminal. Dark IDE-like interface, block-based command UI",
+    "style_tags": ["dark", "terminal", "ide", "block-based"],
+    "mood": "modern-terminal"
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "category": "Developer Tools & Platforms",
+    "description": "Automation platform. Warm orange, friendly illustration-driven",
+    "style_tags": ["warm", "orange", "friendly", "illustration"],
+    "mood": "friendly-automation"
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse",
+    "category": "Infrastructure & Cloud",
+    "description": "Fast analytics database. Yellow-accented, technical documentation style",
+    "style_tags": ["yellow", "technical", "documentation", "database"],
+    "mood": "technical-bright"
+  },
+  {
+    "id": "composio",
+    "name": "Composio",
+    "category": "Infrastructure & Cloud",
+    "description": "Tool integration platform. Modern dark with colorful integration icons",
+    "style_tags": ["dark", "colorful", "integration", "modern"],
+    "mood": "colorful-integration"
+  },
+  {
+    "id": "hashicorp",
+    "name": "HashiCorp",
+    "category": "Infrastructure & Cloud",
+    "description": "Infrastructure automation. Enterprise-clean, black and white",
+    "style_tags": ["enterprise", "clean", "black-white", "automation"],
+    "mood": "enterprise-clean"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "Infrastructure & Cloud",
+    "description": "Document database. Green leaf branding, developer documentation focus",
+    "style_tags": ["green", "leaf", "documentation", "database"],
+    "mood": "developer-green"
+  },
+  {
+    "id": "sanity",
+    "name": "Sanity",
+    "category": "Infrastructure & Cloud",
+    "description": "Headless CMS. Red accent, content-first editorial layout",
+    "style_tags": ["red", "editorial", "content", "cms"],
+    "mood": "editorial-red"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "category": "Infrastructure & Cloud",
+    "description": "Payment infrastructure. Signature purple gradients, weight-300 elegance",
+    "style_tags": ["purple", "gradient", "elegant", "payment"],
+    "mood": "elegant-purple"
+  },
+  {
+    "id": "airtable",
+    "name": "Airtable",
+    "category": "Design & Productivity",
+    "description": "Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic",
+    "style_tags": ["colorful", "friendly", "structured", "data"],
+    "mood": "friendly-structured"
+  },
+  {
+    "id": "cal",
+    "name": "Cal.com",
+    "category": "Design & Productivity",
+    "description": "Open-source scheduling. Clean neutral UI, developer-oriented simplicity",
+    "style_tags": ["clean", "neutral", "scheduling", "simple"],
+    "mood": "neutral-simple"
+  },
+  {
+    "id": "clay",
+    "name": "Clay",
+    "category": "Design & Productivity",
+    "description": "Creative agency. Organic shapes, soft gradients, art-directed layout",
+    "style_tags": ["organic", "soft", "gradient", "creative"],
+    "mood": "organic-creative"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "category": "Design & Productivity",
+    "description": "Collaborative design tool. Vibrant multi-color, playful yet professional",
+    "style_tags": ["vibrant", "multi-color", "playful", "professional"],
+    "mood": "vibrant-playful"
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "category": "Design & Productivity",
+    "description": "Website builder. Bold black and blue, motion-first, design-forward",
+    "style_tags": ["bold", "black-blue", "motion", "design"],
+    "mood": "bold-motion"
+  },
+  {
+    "id": "intercom",
+    "name": "Intercom",
+    "category": "Design & Productivity",
+    "description": "Customer messaging. Friendly blue palette, conversational UI patterns",
+    "style_tags": ["blue", "friendly", "conversational", "messaging"],
+    "mood": "friendly-conversational"
+  },
+  {
+    "id": "miro",
+    "name": "Miro",
+    "category": "Design & Productivity",
+    "description": "Visual collaboration. Bright yellow accent, infinite canvas aesthetic",
+    "style_tags": ["yellow", "bright", "canvas", "collaboration"],
+    "mood": "bright-collaborative"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "category": "Design & Productivity",
+    "description": "All-in-one workspace. Warm minimalism, serif headings, soft surfaces",
+    "style_tags": ["warm", "minimal", "serif", "soft"],
+    "mood": "warm-minimal"
+  },
+  {
+    "id": "pinterest",
+    "name": "Pinterest",
+    "category": "Design & Productivity",
+    "description": "Visual discovery platform. Red accent, masonry grid, image-first",
+    "style_tags": ["red", "masonry", "image-first", "discovery"],
+    "mood": "visual-discovery"
+  },
+  {
+    "id": "webflow",
+    "name": "Webflow",
+    "category": "Design & Productivity",
+    "description": "Visual web builder. Blue-accented, polished marketing site aesthetic",
+    "style_tags": ["blue", "polished", "marketing", "builder"],
+    "mood": "polished-marketing"
+  },
+  {
+    "id": "coinbase",
+    "name": "Coinbase",
+    "category": "Fintech & Crypto",
+    "description": "Crypto exchange. Clean blue identity, trust-focused, institutional feel",
+    "style_tags": ["blue", "clean", "trust", "institutional"],
+    "mood": "institutional-trust"
+  },
+  {
+    "id": "kraken",
+    "name": "Kraken",
+    "category": "Fintech & Crypto",
+    "description": "Crypto trading platform. Purple-accented dark UI, data-dense dashboards",
+    "style_tags": ["purple", "dark", "trading", "data-dense"],
+    "mood": "trading-dark"
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut",
+    "category": "Fintech & Crypto",
+    "description": "Digital banking. Sleek dark interface, gradient cards, fintech precision",
+    "style_tags": ["dark", "gradient", "banking", "fintech"],
+    "mood": "sleek-fintech"
+  },
+  {
+    "id": "wise",
+    "name": "Wise",
+    "category": "Fintech & Crypto",
+    "description": "International money transfer. Bright green accent, friendly and clear",
+    "style_tags": ["green", "bright", "friendly", "clear"],
+    "mood": "friendly-clear"
+  },
+  {
+    "id": "airbnb",
+    "name": "Airbnb",
+    "category": "Enterprise & Consumer",
+    "description": "Travel marketplace. Warm coral accent, photography-driven, rounded UI",
+    "style_tags": ["warm", "coral", "photography", "rounded"],
+    "mood": "warm-photographic"
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "category": "Enterprise & Consumer",
+    "description": "Consumer electronics. Premium white space, SF Pro, cinematic imagery",
+    "style_tags": ["premium", "white-space", "sf-pro", "cinematic"],
+    "mood": "premium-cinematic"
+  },
+  {
+    "id": "bmw",
+    "name": "BMW",
+    "category": "Enterprise & Consumer",
+    "description": "Luxury automotive. Dark premium surfaces, precise German engineering aesthetic",
+    "style_tags": ["luxury", "dark", "premium", "engineering"],
+    "mood": "luxury-engineering"
+  },
+  {
+    "id": "ibm",
+    "name": "IBM",
+    "category": "Enterprise & Consumer",
+    "description": "Enterprise technology. Carbon design system, structured blue palette",
+    "style_tags": ["enterprise", "carbon", "structured", "blue"],
+    "mood": "structured-enterprise"
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA",
+    "category": "Enterprise & Consumer",
+    "description": "GPU computing. Green-black energy, technical power aesthetic",
+    "style_tags": ["green-black", "energy", "technical", "power"],
+    "mood": "power-technical"
+  },
+  {
+    "id": "spacex",
+    "name": "SpaceX",
+    "category": "Enterprise & Consumer",
+    "description": "Space technology. Stark black and white, full-bleed imagery, futuristic",
+    "style_tags": ["black-white", "full-bleed", "space", "futuristic"],
+    "mood": "stark-futuristic"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "category": "Enterprise & Consumer",
+    "description": "Music streaming. Vibrant green on dark, bold type, album-art-driven",
+    "style_tags": ["green", "dark", "bold", "music"],
+    "mood": "bold-musical"
+  },
+  {
+    "id": "uber",
+    "name": "Uber",
+    "category": "Enterprise & Consumer",
+    "description": "Mobility platform. Bold black and white, tight type, urban energy",
+    "style_tags": ["black-white", "tight-type", "urban", "mobility"],
+    "mood": "urban-bold"
+  }
+]
