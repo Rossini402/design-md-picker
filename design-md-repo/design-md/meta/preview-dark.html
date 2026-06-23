@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Meta (Dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #0a1317;
+    --surface-soft: #141f25;
+    --surface-card: #11191e;
+    --surface-elevated: #1a242b;
+    --ink-deep: #f1f4f7;
+    --ink: #e4e8eb;
+    --charcoal: #b9c0c7;
+    --slate: #a7afb6;
+    --steel: #8595a4;
+    --stone: #6c7a88;
+    --hairline: #2a363d;
+    --hairline-soft: #1e2a31;
+    --disabled-text: #4b565d;
+    --primary: #0064e0;
+    --primary-deep: #0457cb;
+    --primary-soft: #0091ff;
+    --on-primary: #ffffff;
+    --ink-button: #ffffff;
+    --on-ink-button: #0a1317;
+    --fb-blue: #1876f2;
+    --meta-link: #5b81c4;
+    --oculus-purple: #c258e8;
+    --success: #31a24c;
+    --attention: #f2a918;
+    --warning: #f7b928;
+    --critical: #e41e3f;
+    --critical-strong: #f0284a;
+    --shadow-sticky: rgba(0, 0, 0, 0.5) 0px 1px 4px 0px;
+    --font-display: 'Optimistic VF', 'Montserrat', Helvetica, Arial, 'Noto Sans', sans-serif;
+    --font-text: 'Optimistic VF', 'Montserrat', Helvetica, Arial, 'Noto Sans', sans-serif;
+    --ss: "ss01" 1, "ss02" 1;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink-deep);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 400; line-height: 1.50;
+    letter-spacing: -0.16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* PROMO BANNER */
+  .promo-banner {
+    background: #050b0e; color: var(--ink-deep);
+    font-size: 14px; font-weight: 700; line-height: 1.43; letter-spacing: -0.14px;
+    text-align: center; padding: 12px 24px;
+  }
+  .promo-banner a { color: var(--primary-soft); text-decoration: underline; margin-left: 8px; }
+
+  /* DARK MODE BADGE */
+  .dark-badge {
+    position: fixed; top: 16px; right: 16px; z-index: 200;
+    background: var(--ink-deep); color: var(--canvas);
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+    background: rgba(10,19,23,0.88);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-brand { font-size: 18px; font-weight: 700; color: var(--ink-deep); text-decoration: none; letter-spacing: -0.2px; font-feature-settings: var(--ss); }
+  .nav-links { display: flex; gap: 8px; list-style: none; }
+  .nav-pill {
+    font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
+    padding: 8px 16px; border-radius: 100px; border: 1px solid var(--hairline);
+    background: transparent; letter-spacing: -0.14px; transition: all 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--ink-deep); }
+  .nav-pill.active { background: var(--ink-deep); color: var(--canvas); border-color: var(--ink-deep); }
+  .nav-cta {
+    display: inline-block; background: var(--ink-button); color: var(--on-ink-button);
+    padding: 10px 22px; border-radius: 100px; font-size: 14px; font-weight: 700;
+    text-decoration: none; letter-spacing: -0.14px; transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* HERO */
+  .hero { padding: 120px 32px 80px; text-align: center; background: var(--canvas); }
+  .hero h1 {
+    font-family: var(--font-display); font-feature-settings: var(--ss);
+    font-size: 64px; font-weight: 500; line-height: 1.16;
+    color: var(--ink-deep); margin-bottom: 20px;
+  }
+  .hero p { font-size: 18px; font-weight: 400; line-height: 1.44; color: var(--slate); max-width: 600px; margin: 0 auto 32px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--ink-button); color: var(--on-ink-button);
+    padding: 14px 30px; border-radius: 100px; border: none;
+    font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: -0.14px;
+    text-decoration: none; cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary {
+    display: inline-block; background: transparent; color: var(--ink-deep);
+    padding: 12px 28px; border-radius: 100px; border: 2px solid var(--ink-deep);
+    font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: -0.14px;
+    text-decoration: none; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-secondary:hover { background: var(--ink-deep); color: var(--canvas); }
+
+  /* SECTIONS */
+  .section { padding: 64px 32px; max-width: 1280px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 700; color: var(--steel); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .section-title { font-family: var(--font-display); font-feature-settings: var(--ss); font-size: 36px; font-weight: 500; line-height: 1.28; color: var(--ink-deep); margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+
+  /* DARK PROMO STRIP (deeper than canvas) */
+  .section-dark { background: #050b0e; color: var(--ink-deep); padding: 64px 32px; }
+  .section-dark .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--steel); }
+  .section-dark .section-title { color: var(--ink-deep); }
+
+  /* SOFT SECTION */
+  .section-gray { background: var(--surface-soft); padding: 64px 32px; }
+  .section-gray .section-inner { max-width: 1280px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 16px; overflow: hidden; background: var(--surface-card); box-shadow: 0 0 0 1px var(--hairline); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; letter-spacing: -0.14px; color: var(--ink-deep); }
+  .color-swatch-hex { font-size: 12px; color: var(--steel); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--steel); margin-top: 3px; }
+  .color-group-label { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.16px; margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--steel); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 400; color: var(--steel); margin-top: 8px; }
+  .btn-buy {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 14px 30px; border-radius: 100px; border: none;
+    font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: -0.14px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-buy:hover { background: var(--primary-deep); }
+  .btn-ghost {
+    display: inline-block; background: transparent; color: var(--ink-deep);
+    padding: 10px 22px; border-radius: 100px; border: 2px solid rgba(241,244,247,0.18);
+    font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: -0.14px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-pill-tab {
+    display: inline-block; background: transparent; color: var(--ink);
+    padding: 8px 16px; border-radius: 100px; border: 1px solid var(--hairline);
+    font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: -0.14px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-pill-tab.active { background: var(--ink-deep); color: var(--canvas); border-color: var(--ink-deep); }
+  .btn-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface-elevated); color: var(--ink); border: 1px solid var(--hairline);
+    font-size: 14px; cursor: pointer;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--surface-card); border: 1px solid var(--hairline); border-radius: 32px; padding: 32px; transition: box-shadow 0.3s; }
+  .card h3 { font-family: var(--font-display); font-feature-settings: var(--ss); font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--ink-deep); margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--charcoal); line-height: 1.43; letter-spacing: -0.14px; }
+  .card-link { font-size: 16px; font-weight: 700; color: var(--primary-soft); text-decoration: none; margin-top: 12px; display: inline-block; letter-spacing: -0.16px; }
+  .card-link:hover { text-decoration: underline; }
+
+  .card-promo { background: #11191e; border-color: var(--hairline-soft); }
+  .card-elevated { background: var(--surface-elevated); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 14px; font-weight: 700; color: var(--ink-deep); margin-bottom: 6px; letter-spacing: -0.14px; }
+  .form-input {
+    width: 100%; background: var(--surface-soft); color: var(--ink-deep); height: 44px;
+    border: 1px solid var(--hairline); padding: 12px; border-radius: 8px;
+    font-family: var(--font-text); font-size: 16px; outline: none;
+    letter-spacing: -0.16px; transition: border-color 0.15s;
+  }
+  .form-input:focus { border: 2px solid var(--fb-blue); }
+  .form-input--focus { border: 2px solid var(--fb-blue); }
+  .form-input--error { border: 1px solid var(--critical-strong); }
+  .form-textarea {
+    width: 100%; min-height: 88px; background: var(--surface-soft); color: var(--ink-deep);
+    border: 1px solid var(--hairline); padding: 12px; border-radius: 8px;
+    font-family: var(--font-text); font-size: 16px; resize: vertical; outline: none;
+    letter-spacing: -0.16px;
+  }
+  .form-state-label { font-size: 12px; color: var(--steel); margin-top: 4px; }
+  .form-error-label { font-size: 14px; color: var(--critical-strong); margin-top: 4px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--primary-soft); border-radius: 4px; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--steel); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--ink-deep); margin-bottom: 6px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--steel); }
+  .radius-context { font-size: 10px; color: var(--steel); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--surface-card); border-radius: 16px; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 700; letter-spacing: -0.14px; margin-bottom: 4px; }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--steel); }
+
+  /* FOOTER */
+  .footer { padding: 64px 32px; text-align: center; background: var(--canvas); font-size: 14px; color: var(--steel); letter-spacing: -0.14px; border-top: 1px solid var(--hairline); }
+  .footer a { color: var(--primary-soft); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 36px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .section-dark { padding: 48px 20px; }
+    .section-gray { padding: 48px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="promo-banner">Get 25% off the #1 selling AI glasses. Limited time.<a href="#">Shop now ></a></div>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">Meta</a>
+  <ul class="nav-links">
+    <li><a class="nav-pill active" href="#colors">Glasses</a></li>
+    <li><a class="nav-pill" href="#typography">Quest</a></li>
+    <li><a class="nav-pill" href="#buttons">Apps</a></li>
+    <li><a class="nav-pill" href="#cards">Accessories</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Shop</a>
+</nav>
+<div class="dark-badge">Dark Mode</div>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Meta</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Shop</a>
+    <a class="btn-secondary" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0064e0"></div><div class="color-swatch-info"><div class="color-swatch-name">Cobalt Primary</div><div class="color-swatch-hex">#0064e0</div><div class="color-swatch-role">Buy-now CTA</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0457cb"></div><div class="color-swatch-info"><div class="color-swatch-name">Deep Cobalt</div><div class="color-swatch-hex">#0457cb</div><div class="color-swatch-role">Pressed, active link</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0091ff"></div><div class="color-swatch-info"><div class="color-swatch-name">Soft Cobalt</div><div class="color-swatch-hex">#0091ff</div><div class="color-swatch-role">Links on dark surface</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #2a363d"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink Button</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Primary CTA (inverted)</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1876f2"></div><div class="color-swatch-info"><div class="color-swatch-name">Facebook Blue</div><div class="color-swatch-hex">#1876f2</div><div class="color-swatch-role">Selected form control</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#385898"></div><div class="color-swatch-info"><div class="color-swatch-name">Meta Link</div><div class="color-swatch-hex">#385898</div><div class="color-swatch-role">Legacy nav / footer links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#a121ce"></div><div class="color-swatch-info"><div class="color-swatch-name">Oculus Purple</div><div class="color-swatch-hex">#a121ce</div><div class="color-swatch-role">Quest VR accent</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface & Hairline (Dark)</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0a1317"></div><div class="color-swatch-info"><div class="color-swatch-name">Deep Ink Canvas</div><div class="color-swatch-hex">#0a1317</div><div class="color-swatch-role">Page background</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#11191e"></div><div class="color-swatch-info"><div class="color-swatch-name">Card Surface</div><div class="color-swatch-hex">#11191e</div><div class="color-swatch-role">Cards, swatches</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#141f25"></div><div class="color-swatch-info"><div class="color-swatch-name">Soft Surface</div><div class="color-swatch-hex">#141f25</div><div class="color-swatch-role">Inputs, alt sections</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1a242b"></div><div class="color-swatch-info"><div class="color-swatch-name">Elevated Surface</div><div class="color-swatch-hex">#1a242b</div><div class="color-swatch-role">Icon buttons, raised tiles</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#2a363d"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline</div><div class="color-swatch-hex">#2a363d</div><div class="color-swatch-role">Borders & dividers</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text (on dark)</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f1f4f7"></div><div class="color-swatch-info"><div class="color-swatch-name">Deep Ink (inv)</div><div class="color-swatch-hex">#f1f4f7</div><div class="color-swatch-role">Primary headline & body</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e4e8eb"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink (inv)</div><div class="color-swatch-hex">#e4e8eb</div><div class="color-swatch-role">Body, secondary heading</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#b9c0c7"></div><div class="color-swatch-info"><div class="color-swatch-name">Charcoal (inv)</div><div class="color-swatch-hex">#b9c0c7</div><div class="color-swatch-role">Tertiary body</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#a7afb6"></div><div class="color-swatch-info"><div class="color-swatch-name">Slate (inv)</div><div class="color-swatch-hex">#a7afb6</div><div class="color-swatch-role">Section copy</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8595a4"></div><div class="color-swatch-info"><div class="color-swatch-name">Steel</div><div class="color-swatch-hex">#8595a4</div><div class="color-swatch-role">Caption, footer links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#6c7a88"></div><div class="color-swatch-info"><div class="color-swatch-name">Stone (inv)</div><div class="color-swatch-hex">#6c7a88</div><div class="color-swatch-role">Disabled / de-emphasized</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#31a24c"></div><div class="color-swatch-info"><div class="color-swatch-name">Success</div><div class="color-swatch-hex">#31a24c</div><div class="color-swatch-role">In stock, free returns</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f2a918"></div><div class="color-swatch-info"><div class="color-swatch-name">Attention</div><div class="color-swatch-hex">#f2a918</div><div class="color-swatch-role">Mid-priority alerts</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f7b928"></div><div class="color-swatch-info"><div class="color-swatch-name">Warning</div><div class="color-swatch-hex">#f7b928</div><div class="color-swatch-role">Promo banners, tags</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e41e3f"></div><div class="color-swatch-info"><div class="color-swatch-name">Critical</div><div class="color-swatch-hex">#e41e3f</div><div class="color-swatch-role">Validation errors</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f0284a"></div><div class="color-swatch-info"><div class="color-swatch-name">Critical Strong</div><div class="color-swatch-hex">#f0284a</div><div class="color-swatch-role">Error border & label</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-feature-settings:var(--ss); font-size:64px; font-weight:500; line-height:1.16;">Hero Display</div><div class="type-meta">hero-display -- 64px / 500 / 1.16 / ss01,ss02 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-feature-settings:var(--ss); font-size:48px; font-weight:500; line-height:1.17;">Display Large</div><div class="type-meta">display-lg -- 48px / 500 / 1.17 / ss01,ss02 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-feature-settings:var(--ss); font-size:36px; font-weight:500; line-height:1.28;">Heading Large</div><div class="type-meta">heading-lg -- 36px / 500 / 1.28 / ss01,ss02 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-feature-settings:var(--ss); font-size:28px; font-weight:300; line-height:1.21;">Heading Medium (Editorial)</div><div class="type-meta">heading-md -- 28px / 300 / 1.21 / ss01,ss02 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-feature-settings:var(--ss); font-size:24px; font-weight:500; line-height:1.25;">Heading Small</div><div class="type-meta">heading-sm -- 24px / 500 / 1.25 / ss01,ss02 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:700; line-height:1.44;">Subtitle Large -- Bold callout</div><div class="type-meta">subtitle-lg -- 18px / 700 / 1.44 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:400; line-height:1.44;">Subtitle Medium -- Body lead and longer-line subtitles</div><div class="type-meta">subtitle-md -- 18px / 400 / 1.44 / Optimistic VF</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:400; line-height:1.50; letter-spacing:-0.16px;">Body -- Designed to be extraordinary. Powerful AI glasses that keep you present while you capture the moment.</div><div class="type-meta">body-md -- 16px / 400 / 1.50 / -0.16px</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:700; line-height:1.50; letter-spacing:-0.16px;">Body Bold -- Featured highlights & inline links</div><div class="type-meta">body-md-bold / link-md -- 16px / 700 / 1.50 / -0.16px</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:400; line-height:1.43; letter-spacing:-0.14px;">Body Small -- Secondary body, helper text and supporting copy.</div><div class="type-meta">body-sm -- 14px / 400 / 1.43 / -0.14px</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:700; line-height:1.43; letter-spacing:-0.14px;">Body Small Bold -- Pill tab labels, footer headings, buttons</div><div class="type-meta">body-sm-bold / button-md -- 14px / 700 / 1.43 / -0.14px</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:700; line-height:1.33;">Caption Bold -- Badge labels, timestamps</div><div class="type-meta">caption-bold -- 12px / 700 / 1.33</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:400; line-height:1.33;">Caption -- Footer fine print, legal microcopy</div><div class="type-meta">caption -- 12px / 400 / 1.33</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Shop</a><div class="button-label">Primary (White)</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">Learn more</a><div class="button-label">Secondary Outline</div></div>
+    <div class="button-item"><a class="btn-buy" href="#">Add to cart</a><div class="button-label">Buy CTA (Cobalt)</div></div>
+    <div class="button-item"><a class="btn-ghost" href="#">Compare</a><div class="button-label">Ghost</div></div>
+    <div class="button-item"><a class="btn-pill-tab active" href="#">Glasses</a><div class="button-label">Pill Tab (Active)</div></div>
+    <div class="button-item"><a class="btn-pill-tab" href="#">Quest</a><div class="button-label">Pill Tab</div></div>
+    <div class="button-item"><button class="btn-icon">&#9654;</button><div class="button-label">Icon Circular</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Promo Strip)</div>
+  <h2 class="section-title">Cards on Dark Promo Strip</h2>
+  <div class="card-grid">
+    <div class="card card-promo">
+      <h3>Meta Quest 3S</h3>
+      <p>The magic of mixed reality, now more affordable. Step into a vast library of games, apps, and immersive experiences.</p>
+      <a class="card-link" href="#">Pre-order ></a>
+    </div>
+    <div class="card card-elevated" style="box-shadow: var(--shadow-sticky);">
+      <h3>Ray-Ban Meta</h3>
+      <p>Capture, listen, and call hands-free with the AI glasses everyone is talking about. Iconic style, built-in intelligence.</p>
+      <a class="card-link" href="#">Shop glasses ></a>
+    </div>
+    <div class="card card-promo">
+      <h3>Meta Horizon+</h3>
+      <p>One subscription, a rotating catalog of premium VR titles plus monthly credits. The magic of virtual reality, all year.</p>
+      <a class="card-link" href="#">Join now ></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-gray">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Soft Surface)</div>
+  <h2 class="section-title">Cards on Soft Surface</h2>
+  <div class="card-grid">
+    <div class="card card-elevated">
+      <h3>Designed for sport</h3>
+      <p>Lightweight frames, open-ear audio, and a built-in camera engineered to keep up with every workout and adventure.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+    <div class="card card-elevated" style="box-shadow: var(--shadow-sticky);">
+      <h3>Built for prescriptions</h3>
+      <p>Add your prescription at checkout. Transitions and polarized lens options available for every Ray-Ban Meta frame.</p>
+      <a class="card-link" href="#">Configure lenses ></a>
+    </div>
+    <div class="card card-elevated">
+      <h3>Advanced. Inside and out.</h3>
+      <p>A 12MP camera, five-mic array, and Meta AI built right in. Capable hardware that disappears into your everyday.</p>
+      <a class="card-link" href="#">View specs ></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">Default</div></div>
+  <div class="form-group"><label class="form-label">Full name</label><input class="form-input form-input--focus" type="text" value="Alex Morgan"><div class="form-state-label">Focused (Facebook Blue 2px border)</div></div>
+  <div class="form-group"><label class="form-label">Shipping ZIP</label><input class="form-input form-input--error" type="text" value="0000"><div class="form-error-label">Please enter a valid ZIP code.</div></div>
+  <div class="form-group"><label class="form-label">Order notes</label><textarea class="form-textarea" placeholder="Add a note for your order..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:10px"></div><div class="spacing-value">10</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">20</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:40px"></div><div class="spacing-value">40</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:64px"></div><div class="spacing-value">64</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:80px"></div><div class="spacing-value">80</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px</div><div class="radius-context">xs / checkbox</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div><div class="radius-context">sm / tags</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">8px</div><div class="radius-context">lg / inputs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-label">16px</div><div class="radius-context">xl / feature cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><div class="radius-label">24px</div><div class="radius-context">xxl / warranty tiles</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:32px"></div><div class="radius-label">32px</div><div class="radius-context">xxxl / photo cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:40px"></div><div class="radius-label">40px</div><div class="radius-context">feature / hero panels</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:100px"></div><div class="radius-label">100px</div><div class="radius-context">full / pills</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:50%"></div><div class="radius-label">50%</div><div class="radius-context">circle / swatches</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation & Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow + hairline border</div></div>
+    <div class="elevation-card" style="box-shadow:rgba(0,0,0,0.5) 1px 1px 0px 0px;"><div class="elevation-label">Level 1: Subtle</div><div class="elevation-desc">0,0,0,0.5 1px 1px 0 0</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-sticky);"><div class="elevation-label">Level 2: Sticky Panel</div><div class="elevation-desc">0,0,0,0.5 0 1px 4px 0</div></div>
+    <div class="elevation-card" style="box-shadow:0 0 0 2px var(--fb-blue);"><div class="elevation-label">Focus</div><div class="elevation-desc">2px solid Facebook Blue</div></div>
+    <div class="elevation-card" style="background:var(--surface-elevated);"><div class="elevation-label">Elevated Surface</div><div class="elevation-desc">#1a242b</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://meta.com/">meta.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

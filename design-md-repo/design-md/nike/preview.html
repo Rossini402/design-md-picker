@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Nike (Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111111;
+    --on-primary: #ffffff;
+    --canvas: #ffffff;
+    --soft-cloud: #f5f5f5;
+    --charcoal: #39393b;
+    --ash: #4b4b4d;
+    --mute: #707072;
+    --stone: #9e9ea0;
+    --hairline: #cacacb;
+    --hairline-soft: #e5e5e5;
+    --sale: #d30005;
+    --sale-deep: #780700;
+    --success: #007d48;
+    --success-bright: #1eaa52;
+    --info: #1151ff;
+    --info-deep: #0034e3;
+    --accent-pink: #ed1aa0;
+    --accent-teal: #0a7281;
+    --font-display: 'Anton', 'Futura', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-text: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 400; line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 56px;
+    background: var(--canvas);
+    box-shadow: inset 0 -1px 0 var(--hairline-soft);
+  }
+  .nav-brand { font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--mute); }
+  .nav-cta {
+    display: inline-block; background: var(--ink); color: var(--on-primary);
+    padding: 8px 18px; border-radius: 9999px; font-size: 14px; font-weight: 500;
+    text-decoration: none; transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero { padding: 96px 32px 80px; text-align: left; background: var(--soft-cloud); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 96px; font-weight: 400; line-height: 0.9;
+    letter-spacing: -0.5px; color: var(--ink); margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero p { font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--charcoal); max-width: 600px; margin: 0 0 30px; }
+  .hero-buttons { display: flex; gap: 18px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--ink); color: var(--on-primary);
+    padding: 16px 32px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 500;
+    text-decoration: none; cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    display: inline-block; background: var(--soft-cloud); color: var(--ink);
+    padding: 16px 32px; border-radius: 9999px;
+    border: 1px solid var(--hairline);
+    font-family: var(--font-text); font-size: 16px; font-weight: 500;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: var(--hairline-soft); }
+
+  /* SECTIONS */
+  .section { padding: 48px 32px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 500; color: var(--mute); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .section-title { font-family: var(--font-text); font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: 0; margin-bottom: 30px; text-transform: uppercase; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+
+  /* DARK SECTION (full-width black) */
+  .section-dark { background: var(--ink); color: var(--on-primary); padding: 48px 32px; }
+  .section-dark .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--stone); }
+  .section-dark .section-title { color: var(--on-primary); }
+
+  /* SOFT-CLOUD SECTION */
+  .section-gray { background: var(--soft-cloud); padding: 48px 32px; }
+  .section-gray .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 0; overflow: hidden; background: var(--canvas); box-shadow: 0 0 0 1px var(--hairline); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; letter-spacing: 0; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--mute); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--mute); margin-top: 3px; }
+  .color-group-label { font-size: 16px; font-weight: 500; color: var(--ink); letter-spacing: 0; margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--mute); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 500; color: var(--mute); margin-top: 8px; }
+  .btn-outline-image {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 12px 24px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 500;
+    text-decoration: none; cursor: pointer; box-shadow: 0 0 0 1px var(--hairline);
+  }
+  .btn-filter {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 8px 16px; border-radius: 9999px; border: 1px solid var(--hairline);
+    font-family: var(--font-text); font-size: 16px; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-filter-active {
+    display: inline-block; background: var(--ink); color: var(--on-primary);
+    padding: 8px 16px; border-radius: 9999px; border: 1px solid var(--ink);
+    font-family: var(--font-text); font-size: 16px; font-weight: 500;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 9999px;
+    background: var(--soft-cloud); color: var(--ink); border: none;
+    font-size: 14px; cursor: pointer;
+  }
+
+  /* CARDS — product cards, 8px grid, zero radius, no shadow */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+  .card { background: var(--canvas); border-radius: 0; padding: 0; }
+  .card-image { aspect-ratio: 1 / 1; background: var(--soft-cloud); border-radius: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+  .card-image .badge { position: absolute; top: 8px; left: 8px; background: var(--canvas); border: 1px solid var(--hairline); color: var(--ink); font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 9999px; }
+  .card-image .swoosh { font-family: var(--font-display); font-size: 40px; color: var(--hairline); text-transform: uppercase; }
+  .card-body { padding: 8px 0 0; }
+  .card-swatches { display: flex; gap: 6px; margin-bottom: 8px; }
+  .swatch-dot { width: 12px; height: 12px; border-radius: 9999px; background: var(--ink); box-shadow: 0 0 0 1px var(--hairline); }
+  .card h3 { font-family: var(--font-text); font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.5; margin-bottom: 2px; color: var(--ink); }
+  .card .card-sub { font-size: 14px; font-weight: 500; color: var(--mute); margin-bottom: 8px; }
+  .card .price { font-size: 16px; font-weight: 500; color: var(--ink); }
+  .card .price-sale { color: var(--sale); }
+  .card .price-strike { color: var(--mute); text-decoration: line-through; margin-left: 8px; font-weight: 400; }
+  .card .price-off { color: var(--sale); margin-left: 8px; font-size: 14px; }
+
+  /* CARDS DARK (campaign / member benefit) */
+  .card-dark { background: var(--ink); color: var(--on-primary); padding: 30px 24px; min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .card-dark h3 { font-family: var(--font-text); font-size: 24px; font-weight: 500; color: var(--on-primary); margin-bottom: 12px; text-transform: uppercase; }
+  .card-dark p { font-size: 14px; color: var(--stone); margin-bottom: 18px; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; letter-spacing: 0; }
+  .form-input {
+    width: 100%; background: var(--soft-cloud); color: var(--ink);
+    border: 1px solid transparent; padding: 10px 16px; border-radius: 24px;
+    font-family: var(--font-text); font-size: 16px; outline: none;
+    letter-spacing: 0; transition: all 0.15s; height: 40px;
+  }
+  .form-input:focus { background: var(--canvas); border-color: var(--ink); box-shadow: 0 0 0 3px var(--soft-cloud); }
+  .form-input--focus { background: var(--canvas); border: 2px solid var(--ink); box-shadow: 0 0 0 3px var(--soft-cloud); }
+  .form-input--error { background: var(--canvas); border: 1px solid var(--sale); box-shadow: 0 0 0 3px rgba(211,0,5,0.15); }
+  .form-textarea {
+    width: 100%; min-height: 80px; background: var(--soft-cloud); color: var(--ink);
+    border: 1px solid transparent; padding: 10px 16px; border-radius: 24px;
+    font-family: var(--font-text); font-size: 16px; resize: vertical; outline: none;
+    letter-spacing: 0;
+  }
+  .form-state-label { font-size: 11px; color: var(--mute); margin-top: 4px; }
+
+  /* SPACING — 8px grid */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--ink); border-radius: 0; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--mute); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--ink); margin-bottom: 6px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--mute); }
+  .radius-context { font-size: 10px; color: var(--mute); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--canvas); border-radius: 0; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 600; letter-spacing: 0; margin-bottom: 4px; }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--mute); }
+
+  /* FOOTER */
+  .footer { padding: 32px; text-align: center; background: var(--canvas); font-size: 14px; color: var(--mute); letter-spacing: 0; border-top: 1px solid var(--hairline); }
+  .footer a { color: var(--ink); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 48px; }
+    .nav-links { display: none; }
+    .section { padding: 32px 20px; }
+    .section-dark { padding: 32px 20px; }
+    .section-gray { padding: 32px 20px; }
+    .card-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Shop Now</a>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Nike</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Shop Now</a>
+    <a class="btn-secondary" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand & Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#111111"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink</div><div class="color-swatch-hex">#111111</div><div class="color-swatch-role">Primary CTA, text, swoosh</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #cacacb"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Page background</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f5f5f5; border-bottom:1px solid #cacacb"></div><div class="color-swatch-info"><div class="color-swatch-name">Soft Cloud</div><div class="color-swatch-hex">#f5f5f5</div><div class="color-swatch-role">Product stage, search pill</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #cacacb"></div><div class="color-swatch-info"><div class="color-swatch-name">On Primary</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Text on ink surfaces</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#39393b"></div><div class="color-swatch-info"><div class="color-swatch-name">Charcoal</div><div class="color-swatch-hex">#39393b</div><div class="color-swatch-role">Softer body text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#4b4b4d"></div><div class="color-swatch-info"><div class="color-swatch-name">Ash</div><div class="color-swatch-hex">#4b4b4d</div><div class="color-swatch-role">Low-emphasis utility</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#707072"></div><div class="color-swatch-info"><div class="color-swatch-name">Mute</div><div class="color-swatch-hex">#707072</div><div class="color-swatch-role">Subtitles, footer links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9e9ea0"></div><div class="color-swatch-info"><div class="color-swatch-name">Stone</div><div class="color-swatch-hex">#9e9ea0</div><div class="color-swatch-role">Inverse secondary text</div></div></div>
+  </div>
+
+  <div class="color-group-label">Lines</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#cacacb"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline</div><div class="color-swatch-hex">#cacacb</div><div class="color-swatch-role">1px dividers</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e5e5e5"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline Soft</div><div class="color-swatch-hex">#e5e5e5</div><div class="color-swatch-role">Inset sticky-bar edge</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#d30005"></div><div class="color-swatch-info"><div class="color-swatch-name">Sale</div><div class="color-swatch-hex">#d30005</div><div class="color-swatch-role">Discount price + % off</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#780700"></div><div class="color-swatch-info"><div class="color-swatch-name">Sale Deep</div><div class="color-swatch-hex">#780700</div><div class="color-swatch-role">Sale pressed state</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#007d48"></div><div class="color-swatch-info"><div class="color-swatch-name">Success</div><div class="color-swatch-hex">#007d48</div><div class="color-swatch-role">In-stock, eligibility</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1151ff"></div><div class="color-swatch-info"><div class="color-swatch-name">Info</div><div class="color-swatch-hex">#1151ff</div><div class="color-swatch-role">Member callout accent</div></div></div>
+  </div>
+
+  <div class="color-group-label">Category Accents</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ed1aa0"></div><div class="color-swatch-info"><div class="color-swatch-name">Accent Pink</div><div class="color-swatch-hex">#ed1aa0</div><div class="color-swatch-role">Women's collection</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#beaffd"></div><div class="color-swatch-info"><div class="color-swatch-name">Purple Soft</div><div class="color-swatch-hex">#beaffd</div><div class="color-swatch-role">Editorial swatch dot</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0a7281"></div><div class="color-swatch-info"><div class="color-swatch-name">Accent Teal</div><div class="color-swatch-hex">#0a7281</div><div class="color-swatch-role">Trail / ACG editorial</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#4c012d"></div><div class="color-swatch-info"><div class="color-swatch-name">Pink Deep</div><div class="color-swatch-hex">#4c012d</div><div class="color-swatch-role">Heritage / Jordan wash</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:96px; font-weight:400; line-height:0.9; letter-spacing:-0.5px; text-transform:uppercase;">Just Do It</div><div class="type-meta">Display Campaign -- 96px / 500 / 0.9 / uppercase / Nike Futura ND</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:32px; font-weight:500; line-height:1.2; text-transform:uppercase;">Featured Footwear</div><div class="type-meta">Heading XL -- 32px / 500 / 1.2 / Helvetica Now Display Medium</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:24px; font-weight:500; line-height:1.2;">Member Benefit Title</div><div class="type-meta">Heading LG -- 24px / 500 / 1.2 / Helvetica Now Display Medium</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:500; line-height:1.75;">Card Title / Filter Group Header</div><div class="type-meta">Heading MD -- 16px / 500 / 1.75 / Helvetica Now Display Medium</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:400; line-height:1.5;">Body -- Built for the run. Engineered for speed, comfort, and the long miles ahead.</div><div class="type-meta">Body MD -- 16px / 400 / 1.5 / Helvetica Now Text</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:500; line-height:1.5;">Body Strong -- Nike Pegasus 41</div><div class="type-meta">Body Strong -- 16px / 500 / 1.5 / Helvetica Now Text Medium</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:500; line-height:1.75; text-decoration:underline;">Link -- View Product Details</div><div class="type-meta">Link MD -- 16px / 500 / 1.75 / underline / Helvetica Now Text</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:500; line-height:1.5; color:var(--mute);">Caption -- Men's Trail Running Shoes</div><div class="type-meta">Caption MD -- 14px / 500 / 1.5 / Helvetica Now Text Medium</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:500; line-height:1.5;">Caption SM -- Filter chip label, color count</div><div class="type-meta">Caption SM -- 12px / 500 / 1.5 / Helvetica Now Text Medium</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:9px; font-weight:500; line-height:1.75;">Utility -- &copy; 2025 Nike, Inc. All Rights Reserved. Legal fine print.</div><div class="type-meta">Utility XS -- 9px / 500 / 1.75 / Helvetica Neue</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Buy</a><div class="button-label">Primary (Ink Pill)</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">Cancel</a><div class="button-label">Secondary (Cloud)</div></div>
+    <div class="button-item"><a class="btn-outline-image" href="#">Shop</a><div class="button-label">Outline on Image</div></div>
+    <div class="button-item"><a class="btn-filter" href="#">Running</a><div class="button-label">Filter Chip</div></div>
+    <div class="button-item"><a class="btn-filter-active" href="#">Trail</a><div class="button-label">Filter Active</div></div>
+    <div class="button-item"><button class="btn-icon">&#10084;</button><div class="button-label">Icon Circular</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Campaign)</div>
+  <h2 class="section-title">Campaign & Member Tiles</h2>
+  <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+    <div class="card-dark">
+      <h3>Free Shipping</h3>
+      <p>Members get free shipping on every order, every day. No minimum.</p>
+      <a class="btn-outline-image" href="#">Join Us</a>
+    </div>
+    <div class="card-dark">
+      <h3>Move With Us</h3>
+      <p>Unlock exclusive access to product, events, and the Nike Run Club.</p>
+      <a class="btn-outline-image" href="#">Explore</a>
+    </div>
+    <div class="card-dark">
+      <h3>Member Days</h3>
+      <p>Early access to drops and member-only pricing across the store.</p>
+      <a class="btn-outline-image" href="#">Discover</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-gray">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Products)</div>
+  <h2 class="section-title">Product Cards</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-image"><span class="badge">Just In</span><span class="swoosh">Nike</span></div>
+      <div class="card-body">
+        <div class="card-swatches"><span class="swatch-dot" style="background:#111111"></span><span class="swatch-dot" style="background:#ffffff"></span><span class="swatch-dot" style="background:#d30005"></span></div>
+        <h3>Nike Pegasus 41</h3>
+        <div class="card-sub">Men's Road Running Shoes</div>
+        <div class="price">$140</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image"><span class="swoosh">Nike</span></div>
+      <div class="card-body">
+        <div class="card-swatches"><span class="swatch-dot" style="background:#0a7281"></span><span class="swatch-dot" style="background:#111111"></span></div>
+        <h3>Nike ACG Zegama</h3>
+        <div class="card-sub">Men's Trail Running Shoes</div>
+        <div class="price"><span class="price-sale">$98</span><span class="price-strike">$160</span><span class="price-off">39% off</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image"><span class="badge">Member Exclusive</span><span class="swoosh">Nike</span></div>
+      <div class="card-body">
+        <div class="card-swatches"><span class="swatch-dot" style="background:#ed1aa0"></span><span class="swatch-dot" style="background:#beaffd"></span><span class="swatch-dot" style="background:#111111"></span></div>
+        <h3>Nike Air Max Dn</h3>
+        <div class="card-sub">Women's Shoes</div>
+        <div class="price">$160</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image"><span class="badge">Coming Soon</span><span class="swoosh">Nike</span></div>
+      <div class="card-body">
+        <div class="card-swatches"><span class="swatch-dot" style="background:#111111"></span><span class="swatch-dot" style="background:#9e9ea0"></span></div>
+        <h3>Jordan Golf ADG 5</h3>
+        <div class="card-sub">Men's Golf Shoes</div>
+        <div class="price">$150</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Search</label><input class="form-input" type="text" placeholder="Search products"><div class="form-state-label">Default (Soft Cloud pill)</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input form-input--focus" type="text" value="runner@nike.com"><div class="form-state-label">Focused (ink border + cloud halo)</div></div>
+  <div class="form-group"><label class="form-label">Promo Code</label><input class="form-input form-input--error" type="text" value="INVALID"><div class="form-state-label">Error (sale red ring)</div></div>
+  <div class="form-group"><label class="form-label">Feedback</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale (8px Grid)</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2 / xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 / xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 / sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 / md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:18px"></div><div class="spacing-value">18 / lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 / xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:30px"></div><div class="spacing-value">30 / xxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48 / section</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px</div><div class="radius-context">Cards, tiles, nav</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:18px"></div><div class="radius-label">18px</div><div class="radius-context">Avatar / icon</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><div class="radius-label">24px</div><div class="radius-context">Search pill</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:30px"></div><div class="radius-label">30px</div><div class="radius-context">CTA pills</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">Swatch dots, icons</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow, dominant treatment</div></div>
+    <div class="elevation-card" style="border-bottom:1px solid var(--hairline);"><div class="elevation-label">Level 1: Hairline</div><div class="elevation-desc">1px solid #cacacb</div></div>
+    <div class="elevation-card" style="box-shadow: inset 0 -1px 0 var(--hairline-soft); background:var(--soft-cloud);"><div class="elevation-label">Level 2: Inset Line</div><div class="elevation-desc">inset 0 -1px 0 #e5e5e5</div></div>
+    <div class="elevation-card" style="box-shadow:0 0 0 2px var(--ink);"><div class="elevation-label">Focus</div><div class="elevation-desc">2px solid Ink + cloud halo</div></div>
+    <div class="elevation-card" style="background:var(--ink); color:var(--on-primary);"><div class="elevation-label" style="color:var(--on-primary);">Campaign Tile</div><div class="elevation-desc" style="color:var(--stone);">#111111 photographic depth</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://nike.com/">nike.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

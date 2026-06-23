@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Binance (Light)</title>
+<style>
+  :root {
+    /* Brand & Accent */
+    --primary: #fcd535;
+    --primary-active: #f0b90b;
+    --primary-disabled: #3a3a1f;
+    --accent-turquoise: #2dbdb6;
+    /* Surface (light = transactional) */
+    --canvas-light: #ffffff;
+    --surface-soft-light: #fafafa;
+    --surface-strong-light: #f5f5f5;
+    --canvas-dark: #0b0e11;
+    --surface-card-dark: #1e2329;
+    --surface-elevated-dark: #2b3139;
+    /* Hairlines & borders */
+    --hairline-on-light: #eaecef;
+    --hairline-on-dark: #2b3139;
+    --border-strong: #cdd1d6;
+    /* Text */
+    --ink: #181a20;
+    --body-on-light: #181a20;
+    --body-on-dark: #eaecef;
+    --muted: #707a8a;
+    --muted-strong: #929aa5;
+    --on-primary: #181a20;
+    --on-dark: #ffffff;
+    /* Trading semantics */
+    --trading-up: #0ecb81;
+    --trading-down: #f6465d;
+    /* Info / focus */
+    --info: #3b82f6;
+    /* Type stacks (Binance custom + safe fallbacks) */
+    --font-display: 'BinanceNova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    --font-text: 'BinanceNova', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+    --font-number: 'BinancePlex', 'BinanceNova', ui-monospace, 'JetBrains Mono', 'IBM Plex Sans', SFMono-Regular, Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas-light);
+    color: var(--body-on-light);
+    font-family: var(--font-text);
+    font-size: 14px; font-weight: 400; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV (light / transactional) */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+    background: var(--canvas-light);
+    border-bottom: 1px solid var(--hairline-on-light);
+  }
+  .nav-brand { font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .nav-brand .mark { color: var(--primary); }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--primary-active); }
+  .nav-cta {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 8px 20px; border-radius: 6px; font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--primary-active); }
+
+  /* HERO */
+  .hero { padding: 80px 32px; text-align: center; background: var(--surface-soft-light); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 700; line-height: 1.1;
+    letter-spacing: -1px; color: var(--ink); margin-bottom: 16px;
+  }
+  .hero p { font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 6px; border: none; height: 40px;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--primary-active); }
+  .btn-secondary {
+    display: inline-block; background: var(--canvas-light); color: var(--ink);
+    padding: 12px 24px; border-radius: 6px; height: 40px;
+    border: 1px solid var(--hairline-on-light);
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer; transition: border-color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--border-strong); }
+
+  /* SECTIONS */
+  .section { padding: 80px 32px; max-width: 1280px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .section-title { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1.15; letter-spacing: -0.3px; color: var(--ink); margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline-on-light); margin: 0; }
+
+  /* DARK SECTION (full-width, marketing default) */
+  .section-dark { background: var(--canvas-dark); color: var(--body-on-dark); padding: 80px 32px; }
+  .section-dark .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--muted); }
+  .section-dark .section-title { color: var(--on-dark); }
+
+  /* SOFT-LIGHT SECTION */
+  .section-gray { background: var(--surface-soft-light); padding: 80px 32px; }
+  .section-gray .section-inner { max-width: 1280px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 8px; overflow: hidden; background: var(--canvas-light); box-shadow: 0 0 0 1px var(--hairline-on-light); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--muted); font-family: var(--font-number); }
+  .color-swatch-role { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .color-group-label { font-size: 16px; font-weight: 600; color: var(--ink); margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline-on-light); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: var(--font-number); font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 8px; }
+  .btn-primary-pill {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 14px 32px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-disabled {
+    display: inline-block; background: var(--primary-disabled); color: var(--muted);
+    padding: 12px 24px; border-radius: 6px; border: none; height: 40px;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    cursor: not-allowed;
+  }
+  .btn-trading-up {
+    display: inline-block; background: var(--trading-up); color: var(--on-dark);
+    padding: 8px 20px; border-radius: 4px; border: none;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-trading-down {
+    display: inline-block; background: var(--trading-down); color: var(--on-dark);
+    padding: 8px 20px; border-radius: 4px; border: none;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-subscribe {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 6px 16px; border-radius: 4px; border: none; height: 28px;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600; line-height: 1;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-text-link {
+    display: inline-block; background: transparent; color: var(--primary-active);
+    font-family: var(--font-text); font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card { background: var(--canvas-light); border: 1px solid var(--hairline-on-light); border-radius: 8px; padding: 24px; }
+  .card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; color: var(--ink); }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .card-link { font-size: 14px; font-weight: 600; color: var(--primary-active); text-decoration: none; margin-top: 12px; display: inline-block; }
+  .card-link:hover { text-decoration: underline; }
+
+  /* Markets table card (dark) */
+  .markets-card { background: var(--surface-card-dark); border-radius: 12px; padding: 24px; }
+  .markets-tabs { display: flex; gap: 20px; margin-bottom: 12px; }
+  .markets-tab { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .markets-tab.active { color: var(--on-dark); }
+  .markets-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--hairline-on-dark); }
+  .markets-row:last-child { border-bottom: none; }
+  .markets-pair { display: flex; align-items: center; gap: 10px; }
+  .coin-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .markets-sym { color: var(--on-dark); font-family: var(--font-text); font-size: 14px; font-weight: 600; }
+  .markets-price { font-family: var(--font-number); font-size: 16px; font-weight: 500; color: var(--on-dark); }
+  .price-up { color: var(--trading-up); font-family: var(--font-number); font-size: 16px; font-weight: 500; }
+  .price-down { color: var(--trading-down); font-family: var(--font-number); font-size: 16px; font-weight: 500; }
+
+  /* Stat callout */
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .stat-callout { font-family: var(--font-number); font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.3px; color: var(--primary); }
+  .stat-label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  /* FORMS (light / transactional) */
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; background: var(--canvas-light); color: var(--ink);
+    border: 1px solid var(--hairline-on-light); padding: 10px 16px; border-radius: 6px; height: 40px;
+    font-family: var(--font-text); font-size: 14px; outline: none; transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--info); box-shadow: 0 0 0 2px rgba(59,130,246,0.5); }
+  .form-input--focus { border-color: var(--info); box-shadow: 0 0 0 2px rgba(59,130,246,0.5); }
+  .form-input--muted { background: var(--surface-strong-light); }
+  .form-input--number { font-family: var(--font-number); font-size: 24px; font-weight: 700; height: auto; padding: 16px; border-radius: 8px; }
+  .form-textarea {
+    width: 100%; min-height: 80px; background: var(--canvas-light); color: var(--ink);
+    border: 1px solid var(--hairline-on-light); padding: 10px 16px; border-radius: 6px;
+    font-family: var(--font-text); font-size: 14px; resize: vertical; outline: none;
+  }
+  .form-state-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--primary); border-radius: 2px; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: var(--font-number); font-size: 11px; font-weight: 500; color: var(--muted); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--ink); margin-bottom: 6px; }
+  .radius-label { font-family: var(--font-number); font-size: 11px; font-weight: 500; color: var(--muted); }
+  .radius-context { font-size: 10px; color: var(--muted); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--canvas-light); border-radius: 8px; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--ink); }
+  .elevation-desc { font-family: var(--font-number); font-size: 11px; color: var(--muted); }
+
+  /* FOOTER (light, closes every page) */
+  .footer { padding: 64px 32px; text-align: center; background: var(--surface-soft-light); font-size: 13px; color: var(--muted); }
+  .footer a { color: var(--primary-active); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 36px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .section-dark { padding: 48px 20px; }
+    .section-gray { padding: 48px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#"><span class="mark">BINANCE</span></a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Sign Up</a>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Binance</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized on the transactional light canvas.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Buy Crypto</a>
+    <a class="btn-secondary" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#fcd535"></div><div class="color-swatch-info"><div class="color-swatch-name">Binance Yellow</div><div class="color-swatch-hex">#fcd535</div><div class="color-swatch-role">primary — CTA, wordmark, headlines</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f0b90b"></div><div class="color-swatch-info"><div class="color-swatch-name">Yellow Active</div><div class="color-swatch-hex">#f0b90b</div><div class="color-swatch-role">primary-active — press / hover</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3a3a1f"></div><div class="color-swatch-info"><div class="color-swatch-name">Yellow Disabled</div><div class="color-swatch-hex">#3a3a1f</div><div class="color-swatch-role">primary-disabled — disabled CTA</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#2dbdb6"></div><div class="color-swatch-info"><div class="color-swatch-name">Accent Turquoise</div><div class="color-swatch-hex">#2dbdb6</div><div class="color-swatch-role">accent-turquoise — single-product</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface — Light (transactional)</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #eaecef"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Light</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">canvas-light — page floor</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#fafafa; border-bottom:1px solid #eaecef"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Soft</div><div class="color-swatch-hex">#fafafa</div><div class="color-swatch-role">surface-soft-light — footer</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f5f5f5; border-bottom:1px solid #eaecef"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Strong</div><div class="color-swatch-hex">#f5f5f5</div><div class="color-swatch-role">surface-strong-light — input bg</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface — Dark (marketing)</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0b0e11"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Dark</div><div class="color-swatch-hex">#0b0e11</div><div class="color-swatch-role">canvas-dark — marketing floor</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1e2329"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Card Dark</div><div class="color-swatch-hex">#1e2329</div><div class="color-swatch-role">surface-card-dark — cards, table</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#2b3139"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Elevated</div><div class="color-swatch-hex">#2b3139</div><div class="color-swatch-role">surface-elevated-dark — nested</div></div></div>
+  </div>
+
+  <div class="color-group-label">Hairlines & Borders</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#eaecef; border-bottom:1px solid #cdd1d6"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline Light</div><div class="color-swatch-hex">#eaecef</div><div class="color-swatch-role">hairline-on-light — 1px border</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#2b3139"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline Dark</div><div class="color-swatch-hex">#2b3139</div><div class="color-swatch-role">hairline-on-dark — 1px border</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#cdd1d6"></div><div class="color-swatch-info"><div class="color-swatch-name">Border Strong</div><div class="color-swatch-hex">#cdd1d6</div><div class="color-swatch-role">border-strong — disabled border</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#181a20"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink</div><div class="color-swatch-hex">#181a20</div><div class="color-swatch-role">ink — strong text on light</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#eaecef; border-bottom:1px solid #cdd1d6"></div><div class="color-swatch-info"><div class="color-swatch-name">Body on Dark</div><div class="color-swatch-hex">#eaecef</div><div class="color-swatch-role">body — running text on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#707a8a"></div><div class="color-swatch-info"><div class="color-swatch-name">Muted</div><div class="color-swatch-hex">#707a8a</div><div class="color-swatch-role">muted — captions, links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#929aa5"></div><div class="color-swatch-info"><div class="color-swatch-name">Muted Strong</div><div class="color-swatch-hex">#929aa5</div><div class="color-swatch-role">muted-strong — emphasized labels</div></div></div>
+  </div>
+
+  <div class="color-group-label">Trading & Info</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0ecb81"></div><div class="color-swatch-info"><div class="color-swatch-name">Trading Up</div><div class="color-swatch-hex">#0ecb81</div><div class="color-swatch-role">trading-up — price up (green)</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f6465d"></div><div class="color-swatch-info"><div class="color-swatch-name">Trading Down</div><div class="color-swatch-hex">#f6465d</div><div class="color-swatch-role">trading-down — price down (red)</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3b82f6"></div><div class="color-swatch-info"><div class="color-swatch-name">Info</div><div class="color-swatch-hex">#3b82f6</div><div class="color-swatch-role">info — focus ring base</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:64px; font-weight:700; line-height:1.1; letter-spacing:-1px;">Hero Display</div><div class="type-meta">hero-display -- 64px / 700 / 1.1 / -1px / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:48px; font-weight:700; line-height:1.1; letter-spacing:-0.5px;">FUNDS ARE SAFU</div><div class="type-meta">display-lg -- 48px / 700 / 1.1 / -0.5px / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:40px; font-weight:600; line-height:1.15; letter-spacing:-0.3px;">Section Heading</div><div class="type-meta">display-md -- 40px / 600 / 1.15 / -0.3px / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:32px; font-weight:600; line-height:1.2;">CTA Band Headline</div><div class="type-meta">display-sm -- 32px / 600 / 1.2 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:600; line-height:1.3;">Sub-section Title</div><div class="type-meta">title-lg -- 24px / 600 / 1.3 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:20px; font-weight:600; line-height:1.35;">Feature Card Title</div><div class="type-meta">title-md -- 20px / 600 / 1.35 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:16px; font-weight:600; line-height:1.4;">Trust Badge / FAQ Row</div><div class="type-meta">title-sm -- 16px / 600 / 1.4 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-number); font-size:40px; font-weight:700; line-height:1.1; letter-spacing:-0.3px; color:var(--primary-active);">$429,423,449</div><div class="type-meta">number-display -- 40px / 700 / 1.1 / -0.3px / BinancePlex</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-number); font-size:16px; font-weight:500; line-height:1.4;">$79,065.04 BTC/USDT</div><div class="type-meta">number-md -- 16px / 500 / 1.4 / 0 / BinancePlex</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-number); font-size:14px; font-weight:500; line-height:1.4;">+0.45% / -1.27%</div><div class="type-meta">number-sm -- 14px / 500 / 1.4 / 0 / BinancePlex</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:400; line-height:1.5;">Body -- Buy, trade, and hold 350+ cryptocurrencies on Binance. Default running-text in BinanceNova at modest weight.</div><div class="type-meta">body-md -- 14px / 400 / 1.5 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:13px; font-weight:400; line-height:1.5;">Body Small -- Cookie consent text, footer body copy.</div><div class="type-meta">body-sm -- 13px / 400 / 1.5 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:500; line-height:1.4;">Caption -- small meta labels</div><div class="type-meta">caption -- 12px / 500 / 1.4 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:600; line-height:1;">Button Label</div><div class="type-meta">button -- 14px / 600 / 1 / 0 / BinanceNova</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:500; line-height:1.4;">Nav Link</div><div class="type-meta">nav-link -- 14px / 500 / 1.4 / 0 / BinanceNova</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Sign Up</a><div class="button-label">Primary (6px)</div></div>
+    <div class="button-item"><a class="btn-primary-pill" href="#">Join Now</a><div class="button-label">Primary Pill</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">Log In</a><div class="button-label">Secondary (light)</div></div>
+    <div class="button-item"><button class="btn-disabled" disabled>Continue</button><div class="button-label">Disabled</div></div>
+    <div class="button-item"><a class="btn-trading-up" href="#">Buy / Long</a><div class="button-label">Trading Up</div></div>
+    <div class="button-item"><a class="btn-trading-down" href="#">Sell / Short</a><div class="button-label">Trading Down</div></div>
+    <div class="button-item"><a class="btn-subscribe" href="#">Subscribe</a><div class="button-label">Subscribe (28px)</div></div>
+    <div class="button-item"><a class="btn-text-link" href="#">Read More</a><div class="button-label">Text Link</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Dark — Marketing)</div>
+  <h2 class="section-title">Markets &amp; Stats on Dark Canvas</h2>
+  <div class="card-grid">
+    <div class="markets-card">
+      <div class="markets-tabs"><span class="markets-tab active">Popular</span><span class="markets-tab">New listing</span><span class="markets-tab">Top gainers</span></div>
+      <div class="markets-row"><div class="markets-pair"><span class="coin-icon">B</span><span class="markets-sym">BTC</span></div><span class="markets-price">$79,065.04</span><span class="price-up">+0.45%</span></div>
+      <div class="markets-row"><div class="markets-pair"><span class="coin-icon">E</span><span class="markets-sym">ETH</span></div><span class="markets-price">$3,142.88</span><span class="price-down">-1.27%</span></div>
+      <div class="markets-row"><div class="markets-pair"><span class="coin-icon">S</span><span class="markets-sym">SOL</span></div><span class="markets-price">$184.20</span><span class="price-up">+3.91%</span></div>
+    </div>
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:24px;">
+      <div><div class="stat-callout">316,258,026</div><div class="stat-label">USERS TRUST US</div></div>
+      <div><div class="stat-callout">$429,423,449</div><div class="stat-label">SAFU funds reserve</div></div>
+    </div>
+    <div style="background:var(--surface-card-dark); border-radius:12px; padding:32px;">
+      <h3 style="font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--on-dark); margin-bottom:8px;">Trade on the go</h3>
+      <p style="font-size:14px; color:var(--muted); line-height:1.5;">Anywhere, anytime. Scan to download the Binance app for iOS and Android.</p>
+      <a href="#" style="display:inline-block; margin-top:16px; color:var(--primary); font-weight:600; text-decoration:none;">Download App ></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-gray">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Light — Transactional)</div>
+  <h2 class="section-title">How to Buy Crypto</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>1 · Enter Amount</h3>
+      <p>Enter the amount of crypto you want to buy and select your preferred payment method.</p>
+      <a class="card-link" href="#">Get Started ></a>
+    </div>
+    <div class="card">
+      <h3>2 · Confirm Order</h3>
+      <p>Review the order summary, fees, and the conversion rate before confirming your purchase.</p>
+      <a class="card-link" href="#">View Fees ></a>
+    </div>
+    <div class="card">
+      <h3>3 · Receive Crypto</h3>
+      <p>Your crypto is credited to your Spot wallet instantly. Start trading right away.</p>
+      <a class="card-link" href="#">Open Wallet ></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">text-input-on-light — Default</div></div>
+  <div class="form-group"><label class="form-label">Password</label><input class="form-input form-input--focus" type="password" value="mypassword123"><div class="form-state-label">Focus (blue info ring)</div></div>
+  <div class="form-group"><label class="form-label">Search Currencies</label><input class="form-input form-input--muted" type="text" placeholder="Search BTC, ETH, SOL..."><div class="form-state-label">Muted input (surface-strong-light)</div></div>
+  <div class="form-group"><label class="form-label">Buy Amount (USD)</label><input class="form-input form-input--number" type="text" value="1,000.00"><div class="form-state-label">buy-crypto-amount-card — BinancePlex number input</div></div>
+  <div class="form-group"><label class="form-label">Feedback</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">xxs 4</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">xs 8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">sm 12</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">md 16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">lg 24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">xl 32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">xxl 48</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:80px"></div><div class="spacing-value">section 80</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">xs 2px</div><div class="radius-context">Tiny badges</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">sm 4px</div><div class="radius-context">Inline buttons</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-label">md 6px</div><div class="radius-context">Primary buttons</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">lg 8px</div><div class="radius-context">Inputs, cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><div class="radius-label">xl 12px</div><div class="radius-context">Elevated cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">pill 9999px</div><div class="radius-context">Feature CTAs</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline-on-light);"><div class="elevation-label">Flat</div><div class="elevation-desc">No shadow, no border</div></div>
+    <div class="elevation-card" style="border:1px solid var(--hairline-on-light);"><div class="elevation-label">Soft Hairline</div><div class="elevation-desc">1px #eaecef</div></div>
+    <div class="elevation-card" style="background:var(--surface-card-dark); color:var(--on-dark);"><div class="elevation-label" style="color:#fff;">Card Surface</div><div class="elevation-desc" style="color:var(--muted);">#1e2329 on dark</div></div>
+    <div class="elevation-card" style="box-shadow:0 8px 24px rgba(0,0,0,0.12);"><div class="elevation-label">Subtle Drop</div><div class="elevation-desc">over imagery only</div></div>
+    <div class="elevation-card" style="box-shadow:0 0 0 2px rgba(59,130,246,0.5);"><div class="elevation-label">Focus Ring</div><div class="elevation-desc">2px info @ 50%</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://www.binance.com/">binance.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

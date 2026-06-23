@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Mastercard (Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141413;
+    --charcoal: #262627;
+    --canvas: #F3F0EE;
+    --lifted: #FCFBFA;
+    --white: #FFFFFF;
+    --bone: #F4F4F4;
+    --signal: #CF4500;
+    --signal-light: #F37338;
+    --clay: #9A3A0A;
+    --slate: #696969;
+    --granite: #555555;
+    --dust: #D1CDC7;
+    --whisper: #E8E2DA;
+    --link-blue: #3860BE;
+    --mc-red: #EB001B;
+    --mc-yellow: #F79E1B;
+    --footer: #141413;
+    --shadow-1: rgba(0,0,0,0.04) 0px 4px 24px 0px;
+    --shadow-2: rgba(0,0,0,0.08) 0px 24px 48px 0px;
+    --shadow-3: rgba(0,0,0,0.25) 0px 70px 110px 0px;
+    --font-display: 'Sofia Sans', 'MarkForMC', Arial, sans-serif;
+    --font-text: 'Sofia Sans', 'MarkForMC', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 400; line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 24px; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 24px auto 0;
+    padding: 16px 40px; height: 64px;
+    background: var(--white);
+    border-radius: 999px;
+    box-shadow: var(--shadow-1);
+  }
+  .nav-brand { font-size: 18px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.36px; display: flex; align-items: center; gap: 10px; }
+  .nav-mark { display: inline-flex; }
+  .nav-mark span { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+  .nav-mark .r { background: var(--mc-red); }
+  .nav-mark .y { background: var(--mc-yellow); margin-left: -7px; mix-blend-mode: multiply; }
+  .nav-links { display: flex; gap: 48px; list-style: none; }
+  .nav-links a { font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: -0.48px; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--slate); }
+  .nav-search {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--canvas); color: var(--ink); border: 1px solid var(--ink);
+    font-size: 18px; text-decoration: none;
+  }
+
+  /* HERO */
+  .hero { padding: 96px 48px 80px; text-align: center; background: var(--canvas); position: relative; overflow: hidden; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.56px; text-transform: uppercase; color: var(--ink); margin-bottom: 24px; }
+  .hero-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal-light); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 500; line-height: 1;
+    letter-spacing: -1.28px; color: var(--ink); margin-bottom: 24px;
+  }
+  .hero p { font-size: 16px; font-weight: 450; line-height: 1.4; color: var(--ink); max-width: 600px; margin: 0 auto 32px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* BUTTONS */
+  .btn-ink {
+    display: inline-block; background: var(--ink); color: var(--canvas);
+    padding: 6px 24px; border-radius: 20px; border: 1.5px solid var(--ink);
+    font-family: var(--font-text); font-size: 16px; font-weight: 500; line-height: 1.6;
+    letter-spacing: -0.32px; text-decoration: none; cursor: pointer; transition: transform 0.1s;
+  }
+  .btn-ink:active { transform: scale(0.97); }
+  .btn-outline {
+    display: inline-block; background: var(--white); color: var(--ink);
+    padding: 6px 24px; border-radius: 20px; border: 1.5px solid var(--ink);
+    font-family: var(--font-text); font-size: 16px; font-weight: 450; line-height: 1.6;
+    text-decoration: none; cursor: pointer; transition: transform 0.1s;
+  }
+  .btn-outline:active { transform: scale(0.97); }
+  .btn-signal {
+    display: inline-block; background: var(--signal); color: var(--white);
+    padding: 8px 30px; border-radius: 24px; border: 0;
+    font-family: var(--font-text); font-size: 13px; font-weight: 400; letter-spacing: 0.13px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-clay {
+    display: inline-block; background: transparent; color: var(--clay);
+    padding: 8px 4px; border: 0; text-decoration: underline;
+    font-family: var(--font-text); font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+  .btn-satellite {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--white); color: var(--ink); border: none;
+    font-size: 22px; cursor: pointer; box-shadow: var(--shadow-1);
+  }
+  .btn-icon-circle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--white); color: var(--ink); border: 1px solid var(--ink);
+    font-size: 16px; cursor: pointer;
+  }
+
+  /* SECTIONS */
+  .section { padding: 96px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-text); font-size: 14px; font-weight: 700; color: var(--ink); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.56px; }
+  .section-label .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal-light); }
+  .section-title { font-family: var(--font-display); font-size: 36px; font-weight: 500; line-height: 1.22; letter-spacing: -0.72px; margin-bottom: 40px; }
+  .section-divider { border: none; border-top: 1px solid var(--dust); margin: 0; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+  /* LIFTED SECTION */
+  .section-lifted { background: var(--lifted); }
+  .section-lifted .section-inner { max-width: 1200px; margin: 0 auto; padding: 96px 48px; }
+
+  /* INK SECTION */
+  .section-ink { background: var(--ink); color: var(--white); }
+  .section-ink .section-inner { max-width: 1200px; margin: 0 auto; padding: 96px 48px; }
+  .section-ink .section-label { color: var(--white); }
+  .section-ink .section-title { color: var(--white); }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 20px; overflow: hidden; background: var(--white); box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+  .color-swatch-block { height: 80px; width: 100%; }
+  .color-swatch-info { padding: 12px 16px; }
+  .color-swatch-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--slate); font-family: ui-monospace, Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--slate); margin-top: 4px; }
+  .color-group-label { font-size: 14px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.56px; margin: 32px 0 12px; display: inline-flex; align-items: center; gap: 8px; }
+  .color-group-label .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal-light); }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--dust); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--slate); margin-top: 8px; }
+
+  /* BUTTONS SECTION */
+  .button-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 400; color: var(--slate); margin-top: 10px; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+  .card { background: var(--white); border-radius: 40px; padding: 40px 32px; transition: box-shadow 0.3s; }
+  .card:hover { box-shadow: var(--shadow-2); }
+  .card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.48px; line-height: 1.2; margin-bottom: 12px; }
+  .card p { font-size: 16px; font-weight: 450; color: var(--ink); line-height: 1.4; }
+  .card-link { font-size: 14px; font-weight: 500; color: var(--link-blue); text-decoration: none; margin-top: 16px; display: inline-block; }
+  .card-link:hover { text-decoration: underline; }
+
+  /* PORTRAIT CARD (circular) */
+  .portrait-grid { display: flex; gap: 56px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .portrait-item { text-align: center; position: relative; width: 260px; }
+  .portrait-circle { width: 220px; height: 220px; border-radius: 50%; margin: 0 auto 24px; position: relative; background: linear-gradient(135deg, var(--signal-light), var(--canvas)); box-shadow: var(--shadow-2); }
+  .portrait-circle .satellite { position: absolute; bottom: 8px; right: 8px; transform: translate(35%, 35%); }
+  .portrait-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.56px; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .portrait-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal-light); }
+  .portrait-title { font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: -0.48px; }
+
+  .card-ink { background: var(--ink); color: var(--white); }
+  .card-ink h3 { color: var(--white); }
+  .card-ink p { color: rgba(255,255,255,0.78); }
+  .card-ink .card-link { color: #8FB0FF; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 24px; max-width: 440px; }
+  .form-label { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+  .form-input {
+    width: 100%; background: var(--white); color: var(--ink);
+    border: 1px solid rgba(20,20,19,0.5); padding: 12px 24px; border-radius: 999px;
+    font-family: var(--font-text); font-size: 16px; font-weight: 450; outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(20,20,19,0.15); }
+  .form-input--focus { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(20,20,19,0.15); }
+  .form-input--error { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(207,69,0,0.18); }
+  .form-textarea {
+    width: 100%; min-height: 88px; background: var(--white); color: var(--ink);
+    border: 1px solid rgba(20,20,19,0.5); padding: 12px 24px; border-radius: 24px;
+    font-family: var(--font-text); font-size: 16px; font-weight: 450; resize: vertical; outline: none;
+  }
+  .form-select {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink); color: var(--white);
+    border: 1px solid rgba(255,255,255,0.4); padding: 10px 24px; border-radius: 999px;
+    font-family: var(--font-text); font-size: 14px; font-weight: 450;
+  }
+  .form-state-label { font-size: 11px; color: var(--slate); margin-top: 6px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--ink); border-radius: 4px; margin-bottom: 8px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--slate); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 80px; height: 80px; background: var(--ink); margin-bottom: 8px; }
+  .radius-label { font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--slate); }
+  .radius-context { font-size: 10px; color: var(--slate); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .elevation-card { background: var(--white); border-radius: 40px; padding: 32px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .elevation-desc { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--slate); }
+
+  /* FOOTER */
+  .footer { padding: 64px 48px 100px; background: var(--footer); color: var(--white); }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer h2 { font-family: var(--font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.72px; margin-bottom: 48px; }
+  .footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 48px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.56px; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14px; font-weight: 450; color: var(--white); text-decoration: none; margin-bottom: 12px; }
+  .footer-col a:hover { text-decoration: underline; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.7); }
+  .footer-bottom a { color: rgba(255,255,255,0.7); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; letter-spacing: -0.8px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .section-lifted .section-inner { padding: 48px 20px; }
+    .section-ink .section-inner { padding: 48px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .footer-cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">
+    <span class="nav-mark"><span class="r"></span><span class="y"></span></span>
+    awesome-design-md
+  </a>
+  <ul class="nav-links">
+    <li><a href="#colors">For you</a></li>
+    <li><a href="#typography">For business</a></li>
+    <li><a href="#buttons">For the world</a></li>
+    <li><a href="#cards">For innovators</a></li>
+    <li><a href="#forms">News</a></li>
+  </ul>
+  <a class="nav-search" href="#">&#9906;</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span>DESIGN TOKENS</div>
+  <h1>Design System<br>Inspired by Mastercard</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized on warm putty cream.</p>
+  <div class="hero-buttons">
+    <a class="btn-ink" href="#">Learn more</a>
+    <a class="btn-outline" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label"><span class="dot"></span>01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label"><span class="dot"></span>Primary</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#141413"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink Black</div><div class="color-swatch-hex">#141413</div><div class="color-swatch-role">Primary CTA, headlines, footer</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#262627"></div><div class="color-swatch-info"><div class="color-swatch-name">Charcoal</div><div class="color-swatch-hex">#262627</div><div class="color-swatch-role">Softer text alternate</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#EB001B"></div><div class="color-swatch-info"><div class="color-swatch-name">Mastercard Red</div><div class="color-swatch-hex">#EB001B</div><div class="color-swatch-role">Logo mark only</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#F79E1B"></div><div class="color-swatch-info"><div class="color-swatch-name">Mastercard Yellow</div><div class="color-swatch-hex">#F79E1B</div><div class="color-swatch-role">Logo mark only</div></div></div>
+  </div>
+
+  <div class="color-group-label"><span class="dot"></span>Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#CF4500"></div><div class="color-swatch-info"><div class="color-swatch-name">Signal Orange</div><div class="color-swatch-hex">#CF4500</div><div class="color-swatch-role">Consent / legal actions</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#F37338"></div><div class="color-swatch-info"><div class="color-swatch-name">Light Signal Orange</div><div class="color-swatch-hex">#F37338</div><div class="color-swatch-role">Orbital arcs, eyebrow dots</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9A3A0A"></div><div class="color-swatch-info"><div class="color-swatch-name">Clay Brown</div><div class="color-swatch-hex">#9A3A0A</div><div class="color-swatch-role">Secondary link buttons</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3860BE"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Blue</div><div class="color-swatch-hex">#3860BE</div><div class="color-swatch-role">Inline links, callouts</div></div></div>
+  </div>
+
+  <div class="color-group-label"><span class="dot"></span>Surface & Background</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#F3F0EE"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Cream</div><div class="color-swatch-hex">#F3F0EE</div><div class="color-swatch-role">Default body canvas</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#FCFBFA; border-bottom:1px solid #D1CDC7"></div><div class="color-swatch-info"><div class="color-swatch-name">Lifted Cream</div><div class="color-swatch-hex">#FCFBFA</div><div class="color-swatch-role">Nested raised sections</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#FFFFFF; border-bottom:1px solid #D1CDC7"></div><div class="color-swatch-info"><div class="color-swatch-name">White</div><div class="color-swatch-hex">#FFFFFF</div><div class="color-swatch-role">Nav pill, cards, satellites</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#F4F4F4; border-bottom:1px solid #D1CDC7"></div><div class="color-swatch-info"><div class="color-swatch-name">Soft Bone</div><div class="color-swatch-hex">#F4F4F4</div><div class="color-swatch-role">Cool-gray subregions</div></div></div>
+  </div>
+
+  <div class="color-group-label"><span class="dot"></span>Neutrals & Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#696969"></div><div class="color-swatch-info"><div class="color-swatch-name">Slate Gray</div><div class="color-swatch-hex">#696969</div><div class="color-swatch-role">Muted secondary text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#555555"></div><div class="color-swatch-info"><div class="color-swatch-name">Granite</div><div class="color-swatch-hex">#555555</div><div class="color-swatch-role">Body accents, links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#D1CDC7"></div><div class="color-swatch-info"><div class="color-swatch-name">Dust Taupe</div><div class="color-swatch-hex">#D1CDC7</div><div class="color-swatch-role">Whisper / disabled text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#E8E2DA"></div><div class="color-swatch-info"><div class="color-swatch-name">Whisper Cream</div><div class="color-swatch-hex">#E8E2DA</div><div class="color-swatch-role">Ghost watermark headlines</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label"><span class="dot"></span>02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:64px; font-weight:500; line-height:1; letter-spacing:-1.28px;">Display Hero</div><div class="type-meta">H1 Hero -- 64px / 500 / 1.0 / -1.28px (-2%) / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:36px; font-weight:500; line-height:1.22; letter-spacing:-0.72px;">Section Heading</div><div class="type-meta">H2 Section -- 36px / 500 / 1.22 / -0.72px (-2%) / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:500; line-height:1.2; letter-spacing:-0.48px;">Card Title</div><div class="type-meta">H3 Card Title -- 24px / 500 / 1.2 / -0.48px (-2%) / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:700; line-height:1.3;">Subhead</div><div class="type-meta">H4 Subhead -- 14px / 700 / 1.3 / normal / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:700; line-height:1; letter-spacing:0.56px; text-transform:uppercase;">&bull; Eyebrow Label</div><div class="type-meta">Eyebrow (H5) -- 14px / 700 / 1.0 / +0.56px (+4%) / UPPERCASE + dot</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:450; line-height:1.4;">Body -- A warm editorial reading tone built on the half-step 450 weight. Softer than 500, firmer than 400 — Mastercard's load-bearing signature.</div><div class="type-meta">Body -- 16px / 450 / 1.4 / normal / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:500; line-height:1; letter-spacing:-0.48px;">Nav link / Button label</div><div class="type-meta">Nav / Button -- 16px / 500 / 1.0 / -0.48px (-3%) / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:450; line-height:1.43;">Footer link -- airier density at a lighter weight</div><div class="type-meta">Footer link -- 14px / 450 / ~1.43 / normal / MarkForMC</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:700; line-height:1; letter-spacing:0.56px; text-transform:uppercase;">Footer Column Header</div><div class="type-meta">Footer Header -- 12-14px / 700 / 1.0 / +0.56px / UPPERCASE</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label"><span class="dot"></span>03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-ink" href="#">Learn more</a><div class="button-label">Primary Ink Pill (20px)</div></div>
+    <div class="button-item"><a class="btn-outline" href="#">Explore</a><div class="button-label">Secondary Outlined (20px)</div></div>
+    <div class="button-item"><a class="btn-signal" href="#">Accept all</a><div class="button-label">Consent Signal (24px)</div></div>
+    <div class="button-item"><a class="btn-clay" href="#">Cookie details</a><div class="button-label">Clay Link</div></div>
+    <div class="button-item"><button class="btn-satellite">&#8594;</button><div class="button-label">Satellite Micro-CTA</div></div>
+    <div class="button-item"><button class="btn-icon-circle">&#9654;</button><div class="button-label">Icon Circle (50%)</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-ink">
+<section class="section-inner" id="cards-portrait">
+  <div class="section-label"><span class="dot"></span>04 / Cards (Portrait)</div>
+  <h2 class="section-title">Circular Portraits & Satellites</h2>
+  <div class="portrait-grid">
+    <div class="portrait-item">
+      <div class="portrait-circle" style="background:linear-gradient(135deg,#F37338,#CF4500);"><div class="satellite"><button class="btn-satellite">&#8594;</button></div></div>
+      <div class="portrait-eyebrow" style="color:#fff;"><span class="dot"></span>SERVICES</div>
+      <div class="portrait-title" style="color:#fff;">Payment Security</div>
+    </div>
+    <div class="portrait-item">
+      <div class="portrait-circle" style="background:linear-gradient(135deg,#F79E1B,#F3F0EE);"><div class="satellite"><button class="btn-satellite">&#8594;</button></div></div>
+      <div class="portrait-eyebrow" style="color:#fff;"><span class="dot"></span>SOLUTIONS</div>
+      <div class="portrait-title" style="color:#fff;">Open Banking</div>
+    </div>
+    <div class="portrait-item">
+      <div class="portrait-circle" style="background:linear-gradient(135deg,#3860BE,#141413);"><div class="satellite"><button class="btn-satellite">&#8594;</button></div></div>
+      <div class="portrait-eyebrow" style="color:#fff;"><span class="dot"></span>INNOVATION</div>
+      <div class="portrait-title" style="color:#fff;">Digital Identity</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="section-lifted">
+<section class="section-inner" id="cards-pill">
+  <div class="section-label"><span class="dot"></span>04 / Cards (Pill)</div>
+  <h2 class="section-title">Cards on Lifted Cream</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>For you</h3>
+      <p>Editorial stories and consumer guides set on warm cream, with oversized stadium corners and soft atmospheric shadows.</p>
+      <a class="card-link" href="#">Learn more &rarr;</a>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-2);">
+      <h3>For business</h3>
+      <p>Solutions cards lift gently above the canvas with a 48px-spread, 8%-opacity halo — breathing, never harsh.</p>
+      <a class="card-link" href="#">Learn more &rarr;</a>
+    </div>
+    <div class="card card-ink">
+      <h3>For the world</h3>
+      <p>An ink-black pill card inverts the palette for emphasis, with cream-toned copy and a bright link accent.</p>
+      <a class="card-link" href="#">Learn more &rarr;</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label"><span class="dot"></span>05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Search</label><input class="form-input" type="text" placeholder="Search Mastercard"><div class="form-state-label">Default — pill input (999px)</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input form-input--focus" type="text" value="name@example.com"><div class="form-state-label">Focus (ink ring)</div></div>
+  <div class="form-group"><label class="form-label">Card number</label><input class="form-input form-input--error" type="text" value="0000 0000"><div class="form-state-label">Error (signal orange ring)</div></div>
+  <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+  <div class="form-group"><label class="form-label">Country / language</label><br><span class="form-select">United States — English &#9662;</span><div class="form-state-label">Footer pill selector</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label"><span class="dot"></span>06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale (base 8)</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:64px"></div><div class="spacing-value">64</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:96px"></div><div class="spacing-value">96</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:128px"></div><div class="spacing-value">128</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label"><span class="dot"></span>07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-label">6px</div><div class="radius-context">Micro chips</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:20px"></div><div class="radius-label">20px</div><div class="radius-context">Primary CTA</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><div class="radius-label">24px</div><div class="radius-context">Consent pill</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:40px"></div><div class="radius-label">40px</div><div class="radius-context">Hero / stadium</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:50%"></div><div class="radius-label">50%</div><div class="radius-context">Portraits, satellites</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:999px"></div><div class="radius-label">99 / 999 / 1000px</div><div class="radius-context">Full pill — nav, chips</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label"><span class="dot"></span>08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--dust);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow, on cream</div></div>
+    <div class="elevation-card" style="box-shadow:rgba(0,0,0,0.04) 0px 4px 24px 0px;"><div class="elevation-label">Level 1: Nav Pill</div><div class="elevation-desc">0 4 24 / 0.04</div></div>
+    <div class="elevation-card" style="box-shadow:rgba(0,0,0,0.08) 0px 24px 48px 0px;"><div class="elevation-label">Level 2: Card Halo</div><div class="elevation-desc">0 24 48 / 0.08</div></div>
+    <div class="elevation-card" style="box-shadow:rgba(0,0,0,0.25) 0px 70px 110px 0px;"><div class="elevation-label">Level 3: Feature</div><div class="elevation-desc">0 70 110 / 0.25</div></div>
+    <div class="elevation-card" style="background:var(--ink); color:#fff;"><div class="elevation-label" style="color:#fff;">Ink Surface</div><div class="elevation-desc" style="color:rgba(255,255,255,0.5);">#141413</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <h2>We're always here<br>when you need us</h2>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Need help?</h4>
+        <a href="#">Contact support &#8599;</a>
+        <a href="#">Find a card</a>
+        <a href="#">Locate an ATM</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>For you</h4>
+        <a href="#">Personal cards</a>
+        <a href="#">Benefits</a>
+        <a href="#">Security</a>
+      </div>
+      <div class="footer-col">
+        <h4>For business</h4>
+        <a href="#">Solutions</a>
+        <a href="#">Partners</a>
+        <a href="#">Developers &#8599;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Newsroom</a>
+        <a href="#">Careers</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 awesome-design-md &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Your Privacy Choices</a></div>
+      <span class="form-select">United States — English &#9662;</span>
+    </div>
+    <div style="margin-top:24px; font-size:12px; color:rgba(255,255,255,0.7);">Generated from <a href="https://mastercard.com/" style="color:rgba(255,255,255,0.7); text-decoration:underline;">mastercard.com</a> DESIGN.md -- awesome-design-md</div>
+  </div>
+</footer>
+
+</body>
+</html>

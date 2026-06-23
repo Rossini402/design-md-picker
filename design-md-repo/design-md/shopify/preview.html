@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Shopify (Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;420;500;550;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #000000;
+    --ink: #000000;
+    --on-primary: #ffffff;
+    --canvas-night: #000000;
+    --canvas-night-elevated: #0a0a0a;
+    --canvas-light: #ffffff;
+    --canvas-cream: #fbfbf5;
+    --surface-elevated-dark: #1e2c31;
+    --shade-30: #d4d4d8;
+    --shade-40: #a1a1aa;
+    --shade-50: #71717a;
+    --shade-60: #52525b;
+    --shade-70: #3f3f46;
+    --hairline-light: #e4e4e7;
+    --hairline-dark: #1e2c31;
+    --aloe-10: #c1fbd4;
+    --pistachio-10: #d4f9e0;
+    --link-cool-1: #9dabad;
+    --link-cool-2: #9797a2;
+    --link-cool-3: #bdbdca;
+    --link-mint: #99b3ad;
+    --shadow-level-3: 0 8px 8px rgba(0,0,0,0.1), 0 4px 4px rgba(0,0,0,0.1), 0 2px 2px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.1);
+    --shadow-level-4: 0 25px 50px -12px rgba(0,0,0,0.25);
+    --font-display: 'Helvetica Now Display', 'NeueHaasGrotesk Display', Helvetica, Arial, sans-serif;
+    --font-text: 'Inter', 'Inter Variable', Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas-cream);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 420; line-height: 1.5;
+    letter-spacing: 0;
+    font-feature-settings: "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--canvas-light);
+    border-bottom: 1px solid var(--hairline-light);
+  }
+  .nav-brand { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0.36px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 16px; font-weight: 420; color: var(--ink); text-decoration: none; transition: opacity 0.15s; }
+  .nav-links a:hover { opacity: 0.6; }
+  .nav-cta {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 9999px; font-size: 16px; font-weight: 420;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--shade-70); }
+
+  /* HERO */
+  .hero { padding: 96px 32px 80px; text-align: center; background: var(--canvas-cream); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 70px; font-weight: 330; line-height: 1.0;
+    letter-spacing: 0; color: var(--ink); margin-bottom: 24px;
+  }
+  .hero p { font-family: var(--font-text); font-size: 18px; font-weight: 550; line-height: 1.56; letter-spacing: 0; color: var(--shade-60); max-width: 600px; margin: 0 auto 32px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 420;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--shade-70); }
+  .btn-outline-light {
+    display: inline-block; background: var(--canvas-light); color: var(--ink);
+    padding: 12px 24px; border-radius: 9999px;
+    border: 1px solid var(--ink);
+    font-family: var(--font-text); font-size: 16px; font-weight: 420;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-outline-light:hover { background: var(--hairline-light); }
+
+  /* SECTIONS */
+  .section { padding: 64px 32px; max-width: 1040px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 400; color: var(--shade-50); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.72px; }
+  .section-title { font-family: var(--font-display); font-size: 48px; font-weight: 330; line-height: 1.14; letter-spacing: 0; margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline-light); margin: 0; }
+
+  /* DARK SECTION (cinematic marketing track, full-width) */
+  .section-dark { background: var(--canvas-night); color: var(--on-primary); padding: 64px 32px; }
+  .section-dark .section-inner { max-width: 1040px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--shade-40); }
+  .section-dark .section-title { color: var(--on-primary); }
+
+  /* CREAM/MINT BAND SECTION */
+  .section-band { background: var(--pistachio-10); padding: 64px 32px; }
+  .section-band .section-inner { max-width: 1040px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 8px; overflow: hidden; background: var(--canvas-light); box-shadow: 0 0 0 1px var(--hairline-light); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 550; margin-bottom: 2px; letter-spacing: 0; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--shade-50); font-family: var(--font-mono); }
+  .color-swatch-role { font-size: 11px; color: var(--shade-50); margin-top: 3px; }
+  .color-group-label { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); letter-spacing: 0.3px; margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline-light); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--shade-50); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 420; color: var(--shade-50); margin-top: 8px; }
+  .btn-pressed {
+    display: inline-block; background: var(--shade-70); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 420;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-aloe {
+    display: inline-block; background: var(--aloe-10); color: var(--ink);
+    padding: 12px 24px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 420;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-outline-dark {
+    display: inline-block; background: var(--canvas-night); color: var(--on-primary);
+    padding: 12px 26px; border-radius: 9999px; border: 2px solid var(--on-primary);
+    font-family: var(--font-text); font-size: 16px; font-weight: 420;
+    text-decoration: none; cursor: pointer;
+  }
+  .pill-tag-mint {
+    display: inline-block; background: var(--aloe-10); color: var(--ink);
+    padding: 4px 12px; border-radius: 9999px;
+    font-size: 12px; font-weight: 400; letter-spacing: 0.72px; text-transform: uppercase;
+  }
+  .pill-tag-shade {
+    display: inline-block; background: var(--shade-30); color: var(--ink);
+    padding: 4px 12px; border-radius: 9999px;
+    font-size: 12px; font-weight: 400; letter-spacing: 0.72px; text-transform: uppercase;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--canvas-light); border-radius: 12px; padding: 32px; border: 1px solid var(--hairline-light); transition: box-shadow 0.3s; }
+  .card:hover { box-shadow: var(--shadow-level-3); }
+  .card h3 { font-family: var(--font-display); font-size: 28px; font-weight: 500; letter-spacing: 0.42px; line-height: 1.28; margin-bottom: 8px; }
+  .card .price { font-family: var(--font-display); font-size: 48px; font-weight: 330; line-height: 1.14; margin-bottom: 12px; }
+  .card p { font-size: 16px; color: var(--shade-60); line-height: 1.5; letter-spacing: 0; margin-bottom: 20px; }
+  .card-featured { background: var(--aloe-10); border-color: transparent; }
+  .card-cinematic { background: var(--canvas-night-elevated); color: var(--on-primary); border: 1px solid var(--hairline-dark); }
+  .card-cinematic h3 { color: var(--on-primary); }
+  .card-cinematic p { color: var(--shade-40); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; letter-spacing: 0.28px; }
+  .form-input {
+    width: 100%; background: var(--canvas-light); color: var(--ink);
+    border: 1px solid var(--hairline-light); padding: 10px 12px; border-radius: 8px;
+    font-family: var(--font-text); font-size: 16px; outline: none;
+    letter-spacing: 0; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(0,0,0,0.12); }
+  .form-input--focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(0,0,0,0.12); }
+  .form-input--error { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,0.18); }
+  .form-textarea {
+    width: 100%; min-height: 80px; background: var(--canvas-light); color: var(--ink);
+    border: 1px solid var(--hairline-light); padding: 10px 12px; border-radius: 8px;
+    font-family: var(--font-text); font-size: 16px; resize: vertical; outline: none;
+    letter-spacing: 0;
+  }
+  .form-state-label { font-size: 11px; color: var(--shade-50); margin-top: 4px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--ink); border-radius: 4px; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--shade-50); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--ink); margin-bottom: 6px; }
+  .radius-label { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--shade-50); }
+  .radius-context { font-size: 10px; color: var(--shade-50); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--canvas-light); border-radius: 12px; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 550; letter-spacing: 0.28px; margin-bottom: 4px; }
+  .elevation-desc { font-family: var(--font-mono); font-size: 11px; color: var(--shade-50); }
+
+  /* FOOTER */
+  .footer { padding: 64px 24px; text-align: center; background: var(--canvas-light); font-size: 14px; color: var(--shade-50); letter-spacing: 0.28px; }
+  .footer a { color: var(--ink); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 48px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .section-dark { padding: 48px 20px; }
+    .section-band { padding: 48px 20px; }
+    .section-title { font-size: 36px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Start free trial</a>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Shopify</h1>
+  <p>A design token catalog generated from DESIGN.md. Two parallel tracks — cinematic black and cream-mint commerce — visualized as one system.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Start free trial</a>
+    <a class="btn-outline-light" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Night</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Cinematic hero, footer</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0a0a0a"></div><div class="color-swatch-info"><div class="color-swatch-name">Night Elevated</div><div class="color-swatch-hex">#0a0a0a</div><div class="color-swatch-role">Cinematic cards</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1e2c31"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Elev Dark</div><div class="color-swatch-hex">#1e2c31</div><div class="color-swatch-role">Teal-shifted dark depth</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #e4e4e7"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Light</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Pricing, signup, tables</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#fbfbf5; border-bottom:1px solid #e4e4e7"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Cream</div><div class="color-swatch-hex">#fbfbf5</div><div class="color-swatch-role">Warm transactional bg</div></div></div>
+  </div>
+
+  <div class="color-group-label">Brand & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c1fbd4"></div><div class="color-swatch-info"><div class="color-swatch-name">Aloe</div><div class="color-swatch-hex">#c1fbd4</div><div class="color-swatch-role">Featured tier, mint pill</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#d4f9e0"></div><div class="color-swatch-info"><div class="color-swatch-name">Pistachio</div><div class="color-swatch-hex">#d4f9e0</div><div class="color-swatch-role">Feature band fill</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink / Primary</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Text, filled pills</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #e4e4e7"></div><div class="color-swatch-info"><div class="color-swatch-name">On Primary</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Text on dark, pill labels</div></div></div>
+  </div>
+
+  <div class="color-group-label">Shade Ladder</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#d4d4d8"></div><div class="color-swatch-info"><div class="color-swatch-name">Shade 30</div><div class="color-swatch-hex">#d4d4d8</div><div class="color-swatch-role">Chip bg, footer hairline</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#a1a1aa"></div><div class="color-swatch-info"><div class="color-swatch-name">Shade 40</div><div class="color-swatch-hex">#a1a1aa</div><div class="color-swatch-role">Tertiary / secondary text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#71717a"></div><div class="color-swatch-info"><div class="color-swatch-name">Shade 50</div><div class="color-swatch-hex">#71717a</div><div class="color-swatch-role">Secondary text on light</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#52525b"></div><div class="color-swatch-info"><div class="color-swatch-name">Shade 60</div><div class="color-swatch-hex">#52525b</div><div class="color-swatch-role">Tertiary text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3f3f46"></div><div class="color-swatch-info"><div class="color-swatch-name">Shade 70</div><div class="color-swatch-hex">#3f3f46</div><div class="color-swatch-role">Pressed pill state</div></div></div>
+  </div>
+
+  <div class="color-group-label">Hairline & Cool Links</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e4e4e7"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline Light</div><div class="color-swatch-hex">#e4e4e7</div><div class="color-swatch-role">Light borders, dividers</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9dabad"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Cool 1</div><div class="color-swatch-hex">#9dabad</div><div class="color-swatch-role">Muted dark footer link</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9797a2"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Cool 2</div><div class="color-swatch-hex">#9797a2</div><div class="color-swatch-role">Muted dark footer link</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#99b3ad"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Mint</div><div class="color-swatch-hex">#99b3ad</div><div class="color-swatch-role">Muted mint-tinted link</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:96px; font-weight:330; line-height:1.0; letter-spacing:2.4px;">Display XXL</div><div class="type-meta">Display XXL -- 96px / 330 / 1.0 / 2.4px / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:70px; font-weight:330; line-height:1.0; letter-spacing:0;">Display XL</div><div class="type-meta">Display XL -- 70px / 330 / 1.0 / 0 / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:55px; font-weight:330; line-height:1.16; letter-spacing:0;">Display LG</div><div class="type-meta">Display LG -- 55px / 330 / 1.16 / 0 / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:48px; font-weight:330; line-height:1.14; letter-spacing:0;">Display MD</div><div class="type-meta">Display MD -- 48px / 330 / 1.14 / 0 / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:28px; font-weight:500; line-height:1.28; letter-spacing:0.42px;">Heading XL</div><div class="type-meta">Heading XL -- 28px / 500 / 1.28 / 0.42px / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:400; line-height:1.14; letter-spacing:0.36px;">Heading LG</div><div class="type-meta">Heading LG -- 24px / 400 / 1.14 / 0.36px / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:20px; font-weight:500; line-height:1.4; letter-spacing:0.3px;">Heading MD</div><div class="type-meta">Heading MD -- 20px / 500 / 1.4 / 0.3px / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:18px; font-weight:500; line-height:1.25; letter-spacing:0.72px;">Heading SM</div><div class="type-meta">Heading SM -- 18px / 500 / 1.25 / 0.72px / Neue Haas Grotesk Display</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:550; line-height:1.56; letter-spacing:0;">Body LG -- Sell online and in person, reach customers everywhere, and build the business you have in mind.</div><div class="type-meta">Body LG -- 18px / 550 / 1.56 / 0 / Inter Variable</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:420; line-height:1.5; letter-spacing:0;">Body MD -- The default UI body and pill-button label weight, set in Inter at 420 for quiet utility.</div><div class="type-meta">Body MD -- 16px / 420 / 1.5 / 0 / Inter Variable</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:550; line-height:1.5; letter-spacing:0;">Body Strong -- Emphasized body run for inline highlights</div><div class="type-meta">Body Strong -- 16px / 550 / 1.5 / 0 / Inter Variable</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:500; line-height:1.49; letter-spacing:0.28px;">Caption -- Helper copy, footnotes, and supporting labels</div><div class="type-meta">Caption -- 14px / 500 / 1.49 / 0.28px / Inter Variable</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:13px; font-weight:500; line-height:1.5; letter-spacing:-0.13px;">Micro -- Pricing fine print and disclaimers</div><div class="type-meta">Micro -- 13px / 500 / 1.5 / -0.13px / Inter Variable</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:400; line-height:1.2; letter-spacing:0.72px; text-transform:uppercase;">Eyebrow Cap -- all-caps over headlines</div><div class="type-meta">Eyebrow Cap -- 12px / 400 / 1.2 / 0.72px / Inter Variable</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <p style="color:var(--shade-60); margin-bottom:28px; max-width:640px;">One pill shape, shared across both tracks. Polarity flips with the canvas.</p>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Start free trial</a><div class="button-label">Primary Pill</div></div>
+    <div class="button-item"><a class="btn-pressed" href="#">Start free trial</a><div class="button-label">Pill Pressed</div></div>
+    <div class="button-item"><a class="btn-outline-light" href="#">Log in</a><div class="button-label">Outline on Light</div></div>
+    <div class="button-item"><a class="btn-aloe" href="#">Start free trial</a><div class="button-label">Aloe Pill (Featured)</div></div>
+    <div class="button-item" style="background:#000; padding:12px; border-radius:12px;"><a class="btn-outline-dark" href="#">Get started</a><div class="button-label" style="color:var(--shade-40);">Outline on Dark</div></div>
+  </div>
+  <div class="button-row" style="margin-top:32px;">
+    <div class="button-item"><span class="pill-tag-mint">New</span><div class="button-label">Mint Tag</div></div>
+    <div class="button-item"><span class="pill-tag-shade">Beta</span><div class="button-label">Shade Tag</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards (Light Track)</div>
+  <h2 class="section-title">Pricing Cards</h2>
+  <div class="card-grid">
+    <div class="card">
+      <span class="pill-tag-shade">Basic</span>
+      <h3 style="margin-top:12px;">Basic</h3>
+      <div class="price">$29</div>
+      <p>For solo entrepreneurs getting started. Online store, unlimited products, and 24/7 support.</p>
+      <a class="btn-primary" href="#">Choose Basic</a>
+    </div>
+    <div class="card card-featured" style="box-shadow:var(--shadow-level-3);">
+      <span class="pill-tag-shade" style="background:rgba(0,0,0,0.08);">Most popular</span>
+      <h3 style="margin-top:12px;">Shopify</h3>
+      <div class="price">$79</div>
+      <p>For small teams scaling up. Lower fees, professional reports, and staff accounts.</p>
+      <a class="btn-aloe" href="#" style="background:var(--canvas-light);">Start free trial</a>
+    </div>
+    <div class="card">
+      <span class="pill-tag-mint">Growth</span>
+      <h3 style="margin-top:12px;">Advanced</h3>
+      <div class="price">$299</div>
+      <p>For scaling businesses. Custom reporting, the lowest transaction fees, and priority support.</p>
+      <a class="btn-primary" href="#">Choose Advanced</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-band">
+<div class="section-inner" id="cards-band">
+  <div class="section-label">04 / Pistachio Feature Band</div>
+  <h2 class="section-title">Built for commerce</h2>
+  <div class="card-grid">
+    <div class="card" style="background:var(--pistachio-10); border-color:transparent;">
+      <h3>Sell everywhere</h3>
+      <p>One platform. Online, in person, on social, and across marketplaces — all your sales channels in sync.</p>
+      <a href="#" style="color:var(--ink); font-weight:550; text-decoration:underline;">Learn more</a>
+    </div>
+    <div class="card" style="background:var(--pistachio-10); border-color:transparent;">
+      <h3>Market your way</h3>
+      <p>Reach the right customers with built-in marketing tools, email campaigns, and automation.</p>
+      <a href="#" style="color:var(--ink); font-weight:550; text-decoration:underline;">Learn more</a>
+    </div>
+    <div class="card" style="background:var(--pistachio-10); border-color:transparent;">
+      <h3>Manage it all</h3>
+      <p>Track orders, inventory, and payments from a single dashboard that grows with you.</p>
+      <a href="#" style="color:var(--ink); font-weight:550; text-decoration:underline;">Learn more</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Cinematic Track)</div>
+  <h2 class="section-title">The cinematic black track</h2>
+  <div class="card-grid">
+    <div class="card card-cinematic" style="box-shadow:0 1px 2px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.04);">
+      <h3>Make it yours</h3>
+      <p>Full-bleed merchant photography, giant thin display type, and one CTA per band. Negative space is the brand.</p>
+      <a href="#" style="color:var(--on-primary); font-weight:550;">Explore stories</a>
+    </div>
+    <div class="card card-cinematic" style="background:var(--surface-elevated-dark);">
+      <h3>Built to scale</h3>
+      <p>A teal-shifted surface introduces subtle depth without breaking the black. Used sparingly.</p>
+      <a href="#" style="color:var(--link-mint); font-weight:550; text-decoration:underline;">Read the case</a>
+    </div>
+    <div class="card card-cinematic">
+      <h3>One action</h3>
+      <p>The cinematic track wants flat blackness — no shadows beyond a subtle inset top-edge highlight.</p>
+      <a href="#" style="color:var(--on-primary); font-weight:550;">See how</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Store name</label><input class="form-input" type="text" placeholder="My awesome store"><div class="form-state-label">Default</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input form-input--focus" type="email" value="merchant@example.com"><div class="form-state-label">Focus (ink ring)</div></div>
+  <div class="form-group"><label class="form-label">Password</label><input class="form-input form-input--error" type="text" value="123"><div class="form-state-label">Error (red ring)</div></div>
+  <div class="form-group"><label class="form-label">Tell us about your business</label><textarea class="form-textarea" placeholder="What do you sell?"></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <p style="color:var(--shade-60); margin-bottom:28px;">8px base unit with denser sub-units for fine work.</p>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2 xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16 lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32 xxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:64px"></div><div class="spacing-value">64 huge</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div><div class="radius-context">xs Inputs, tags</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:5px"></div><div class="radius-label">5px</div><div class="radius-context">sm Small images</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">8px</div><div class="radius-context">md Inputs, frames</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><div class="radius-label">12px</div><div class="radius-context">lg Cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:20px"></div><div class="radius-label">20px</div><div class="radius-context">xl Photo frames</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">pill Buttons</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation & Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline-light);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow, solid bg</div></div>
+    <div class="elevation-card" style="background:var(--canvas-night-elevated); color:#fff; box-shadow:0 1px 2px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.04);"><div class="elevation-label" style="color:#fff;">Level 1: Inset</div><div class="elevation-desc" style="color:var(--shade-40);">Top-edge sheen on dark</div></div>
+    <div class="elevation-card" style="background:var(--canvas-night-elevated); color:#fff; box-shadow:0 0 0 1px rgba(255,255,255,0.08), 0 1px 3px rgba(0,0,0,0.3), 0 5px 10px rgba(0,0,0,0.2);"><div class="elevation-label" style="color:#fff;">Level 2: Dark Card</div><div class="elevation-desc" style="color:var(--shade-40);">Hairline + drop stack</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-level-3);"><div class="elevation-label">Level 3: Halo</div><div class="elevation-desc">Stacked tiny shadows</div></div>
+    <div class="elevation-card" style="box-shadow:var(--shadow-level-4);"><div class="elevation-label">Level 4: Float</div><div class="elevation-desc">0 25px 50px -12px .25</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://shopify.com/">shopify.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

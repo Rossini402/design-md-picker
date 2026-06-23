@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Vodafone (Dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #e60000;
+    --on-primary: #ffffff;
+    --ink: #f2f2f2;          /* inverted: light ink for text on dark */
+    --body: #a8a8a8;
+    --mute: #6e6e6e;
+    --canvas: #1a1c1e;       /* dark canvas */
+    --canvas-soft: #25282b;  /* slightly raised dark surface */
+    --on-dark: #ffffff;
+    --pure-ink: #25282b;     /* original brand ink for deepest band */
+    --hairline: #3a3d40;
+    --font-display: 'Vodafone', 'Vodafone Rg', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --font-text: 'Vodafone', 'Vodafone Rg', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 18px; font-weight: 400; line-height: 1.56;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px; height: 64px;
+    background: #0f1112;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; color: var(--on-dark); text-decoration: none; }
+  .nav-orb { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--primary); border-radius: 6px; color: #fff; font-size: 20px; font-weight: 800; line-height: 1; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 16px; font-weight: 400; color: var(--on-dark); text-decoration: none; transition: opacity 0.15s; }
+  .nav-links a:hover { opacity: 0.7; }
+  .nav-cta {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 8px 24px; border-radius: 60px; font-size: 16px; font-weight: 400;
+    text-decoration: none; transition: opacity 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+
+  /* DARK MODE BADGE */
+  .dark-badge {
+    position: fixed; top: 16px; right: 16px; z-index: 200;
+    background: var(--primary); color: #fff;
+    font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 32px;
+  }
+
+  /* HERO — editorial dark band with massive uppercase headline */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 96px 32px 80px; min-height: 560px;
+    display: flex; flex-direction: column; justify-content: center;
+    background:
+      linear-gradient(115deg, rgba(15,17,18,0.97) 0%, rgba(15,17,18,0.62) 55%, rgba(15,17,18,0.35) 100%),
+      url("https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover; background-position: center;
+    color: var(--on-dark);
+  }
+  .hero-eyebrow { font-family: var(--font-display); font-size: 16px; font-weight: 800; line-height: 24px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary); margin-bottom: 20px; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 126px; font-weight: 800; line-height: 113px;
+    letter-spacing: -1px; text-transform: uppercase;
+    color: var(--on-dark); margin-bottom: 28px; max-width: 1100px;
+  }
+  .hero p { font-size: 22px; font-weight: 400; line-height: 1.3; color: var(--on-dark); max-width: 560px; margin-bottom: 32px; opacity: 0.92; }
+  .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 60px; border: 1px solid var(--primary);
+    font-family: var(--font-text); font-size: 18px; font-weight: 400; line-height: 28px;
+    text-decoration: none; cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline-red {
+    display: inline-block; background: transparent; color: var(--primary);
+    padding: 12px 24px; border-radius: 60px; border: 1px solid var(--primary);
+    font-family: var(--font-text); font-size: 18px; font-weight: 400; line-height: 28px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-outline-red:hover { background: rgba(230,0,0,0.12); }
+  .btn-outline-dark {
+    display: inline-block; background: transparent; color: var(--ink);
+    padding: 12px 24px; border-radius: 60px; border: 1px solid var(--ink);
+    font-family: var(--font-text); font-size: 18px; font-weight: 400; line-height: 28px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-outline-dark:hover { background: rgba(242,242,242,0.08); }
+  .hero .btn-outline-on-dark {
+    display: inline-block; background: transparent; color: var(--on-dark);
+    padding: 12px 24px; border-radius: 60px; border: 1px solid var(--on-dark);
+    font-family: var(--font-text); font-size: 18px; font-weight: 400; line-height: 28px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .hero .btn-outline-on-dark:hover { background: rgba(255,255,255,0.12); }
+  .btn-icon-circular {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 9999px;
+    background: var(--ink); color: var(--canvas); border: 1px solid var(--ink);
+    font-size: 16px; cursor: pointer;
+  }
+
+  /* SECTIONS */
+  .section { padding: 64px 32px; max-width: 1180px; margin: 0 auto; }
+  .section-label { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 12px; line-height: 24px; }
+  .section-title { font-family: var(--font-display); font-size: 48px; font-weight: 300; line-height: 52px; color: var(--ink); margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+
+  /* DARK BAND (deepest brand ink) */
+  .section-dark { background: var(--pure-ink); color: var(--on-dark); padding: 64px 32px; }
+  .section-dark .section-inner { max-width: 1180px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--primary); }
+  .section-dark .section-title { color: var(--on-dark); }
+
+  /* SOFT BAND (raised dark surface) */
+  .section-soft { background: var(--canvas-soft); padding: 64px 32px; }
+  .section-soft .section-inner { max-width: 1180px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 6px; overflow: hidden; background: var(--canvas-soft); box-shadow: 0 0 0 1px rgba(255,255,255,0.1); }
+  .color-swatch-block { height: 80px; width: 100%; }
+  .color-swatch-info { padding: 12px; }
+  .color-swatch-name { font-size: 16px; font-weight: 700; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-size: 14px; color: var(--body); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .color-swatch-role { font-size: 13px; color: var(--body); margin-top: 4px; line-height: 1.3; }
+  .color-group-label { font-size: 18px; font-weight: 700; color: var(--ink); margin: 24px 0 12px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 400; color: var(--body); margin-top: 10px; }
+
+  /* BUTTONS DEMO */
+  .button-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 13px; font-weight: 400; color: var(--body); margin-top: 10px; }
+  .badge-chip { display: inline-block; background: var(--canvas-soft); color: var(--ink); padding: 4px 12px; border-radius: 32px; font-size: 14px; font-weight: 700; line-height: 21px; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card { background: var(--canvas-soft); border-radius: 6px; padding: 16px; }
+  .card-thumb { height: 168px; border-radius: 6px; background-size: cover; background-position: center; margin-bottom: 16px; }
+  .card .card-chip { margin-bottom: 12px; }
+  .card h3 { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 40px; color: var(--ink); margin-bottom: 8px; }
+  .card p { font-size: 18px; color: var(--body); line-height: 28px; }
+  .card-link { font-size: 16px; font-weight: 700; color: var(--primary); text-decoration: none; margin-top: 16px; display: inline-block; }
+  .card-link:hover { text-decoration: underline; }
+  /* cards on the deep ink band get a slightly lighter chip-distinct surface */
+  .section-dark .card { background: #34373a; }
+  .section-dark .card-chip .badge-chip { background: #43474a; }
+
+  /* SPEECHMARK ANCHOR */
+  .speechmark-band { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; padding: 24px 0; }
+  .speechmark-orb { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; background: var(--primary); border-radius: 6px; color: #fff; font-size: 72px; font-weight: 800; line-height: 1; }
+  .speechmark-band p { font-size: 22px; font-weight: 400; color: var(--ink); max-width: 520px; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; max-width: 420px; }
+  .form-label { display: block; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; background: var(--canvas-soft); color: var(--ink);
+    border: 1px solid var(--hairline); padding: 12px 16px; border-radius: 6px;
+    font-family: var(--font-text); font-size: 16px; outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-input::placeholder { color: var(--mute); }
+  .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(230,0,0,0.3); }
+  .form-input--focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(230,0,0,0.3); }
+  .form-input--error { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(230,0,0,0.4); }
+  .form-textarea {
+    width: 100%; min-height: 88px; background: var(--canvas-soft); color: var(--ink);
+    border: 1px solid var(--hairline); padding: 12px 16px; border-radius: 6px;
+    font-family: var(--font-text); font-size: 16px; resize: vertical; outline: none;
+  }
+  .form-textarea::placeholder { color: var(--mute); }
+  .form-state-label { font-size: 13px; color: var(--body); margin-top: 4px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--primary); border-radius: 1px; margin-bottom: 6px; height: 32px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; color: var(--body); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 72px; height: 72px; background: var(--ink); margin-bottom: 6px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 500; color: var(--body); }
+  .radius-context { font-size: 11px; color: var(--body); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .elevation-card { background: var(--canvas-soft); border-radius: 6px; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 16px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--body); }
+
+  /* FOOTER */
+  .footer { padding: 32px; text-align: center; background: var(--pure-ink); font-size: 16px; color: var(--on-dark); border-top: 1px solid var(--hairline); }
+  .footer a { color: var(--on-dark); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 64px; line-height: 60px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+    .section-dark { padding: 48px 20px; }
+    .section-soft { padding: 48px 20px; }
+    .section-title { font-size: 36px; line-height: 40px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#"><span class="nav-orb">&#8221;</span> awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Shop Now</a>
+</nav>
+<div class="dark-badge">Dark Mode</div>
+
+<section class="hero">
+  <div class="hero-eyebrow">The Future Is Exciting</div>
+  <h1>Design System<br>Inspired by Vodafone</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Learn more</a>
+    <a class="btn-outline-on-dark" href="#">View Documentation</a>
+  </div>
+</section>
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand &amp; Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e60000"></div><div class="color-swatch-info"><div class="color-swatch-name">Vodafone Red</div><div class="color-swatch-hex">#e60000</div><div class="color-swatch-role">Primary CTA, speechmark orb</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">On Primary</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Text on red, button label</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1a1c1e"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#1a1c1e</div><div class="color-swatch-role">Default dark content bg</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#25282b"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Soft</div><div class="color-swatch-hex">#25282b</div><div class="color-swatch-role">Raised cards, chips</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0f1112"></div><div class="color-swatch-info"><div class="color-swatch-name">Deep Ink</div><div class="color-swatch-hex">#0f1112</div><div class="color-swatch-role">Nav, deepest band</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f2f2f2"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink (inverted)</div><div class="color-swatch-hex">#f2f2f2</div><div class="color-swatch-role">Headings, body on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#a8a8a8"></div><div class="color-swatch-info"><div class="color-swatch-name">Body</div><div class="color-swatch-hex">#a8a8a8</div><div class="color-swatch-role">Secondary body, captions</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#6e6e6e"></div><div class="color-swatch-info"><div class="color-swatch-name">Mute</div><div class="color-swatch-hex">#6e6e6e</div><div class="color-swatch-role">Placeholder, low-key links</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">On Dark</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Pure white on ink bands</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:96px; font-weight:800; line-height:1; letter-spacing:-1px; text-transform:uppercase; color:var(--ink);">Display Hero</div><div class="type-meta">Display Hero -- 144px / 800 / 114px / -1px / UPPERCASE / Vodafone (shown reduced)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:84px; font-weight:800; line-height:1; letter-spacing:-1px; text-transform:uppercase; color:var(--ink);">Display XXL</div><div class="type-meta">Display XXL -- 126px / 800 / 113px / -1px / Vodafone (shown reduced)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:72px; font-weight:800; line-height:1; text-transform:uppercase; color:var(--ink);">Display XL</div><div class="type-meta">Display XL -- 90px / 800 / 84px / Vodafone (shown reduced)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:48px; font-weight:300; line-height:52px; color:var(--ink);">Display Large</div><div class="type-meta">Display Large -- 48px / 300 / 52px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:40px; font-weight:300; line-height:44px; color:var(--ink);">Display Medium</div><div class="type-meta">Display Medium -- 40px / 300 / 44px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:32px; font-weight:700; line-height:40px; color:var(--ink);">Display Small</div><div class="type-meta">Display Small -- 32px / 700 / 40px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:700; line-height:24px; color:var(--ink);">Display XS</div><div class="type-meta">Display XS -- 24px / 700 / 24px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:16px; font-weight:800; line-height:24px; text-transform:uppercase; color:var(--primary);">Eyebrow Uppercase</div><div class="type-meta">Eyebrow -- 16px / 800 / 24px / UPPERCASE / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:22px; font-weight:400; line-height:24px; color:var(--ink);">Body Large -- The future is exciting. Ready?</div><div class="type-meta">Body Large -- 22px / 400 / 24px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:400; line-height:28px; color:var(--ink);">Body Medium -- Connecting everybody to live a better today and build a better tomorrow.</div><div class="type-meta">Body Medium -- 18px / 400 / 28px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:600; line-height:28px; color:var(--ink);">Body Medium Strong -- Featured highlights</div><div class="type-meta">Body Medium Strong -- 18px / 600 / 28px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:400; line-height:20px; color:var(--ink);">Body Small -- Secondary supporting copy and metadata.</div><div class="type-meta">Body Small -- 16px / 400 / 20px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:400; line-height:16px; color:var(--body);">Caption -- Legal text, footnotes, and fine print.</div><div class="type-meta">Caption -- 14px / 400 / 16px / Vodafone</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:600; line-height:16px; letter-spacing:0.57px; text-transform:uppercase; color:var(--body);">Caption Uppercase -- Footer eyebrow</div><div class="type-meta">Caption Uppercase -- 12px / 600 / 16px / 0.57px / Vodafone</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Buy now</a><div class="button-label">Primary Pill (red)</div></div>
+    <div class="button-item"><a class="btn-outline-red" href="#">Learn more</a><div class="button-label">Outline Red</div></div>
+    <div class="button-item"><a class="btn-outline-dark" href="#">Explore</a><div class="button-label">Outline Light</div></div>
+    <div class="button-item"><button class="btn-icon-circular">&#9654;</button><div class="button-label">Icon Circular</div></div>
+    <div class="button-item"><span class="badge-chip">Mobile</span><div class="button-label">Badge Chip</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Deep Ink)</div>
+  <h2 class="section-title">Cards on Deep Ink Band</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-thumb" style="background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=70');"></div>
+      <div class="card-chip"><span class="badge-chip">5G</span></div>
+      <h3>Unlimited 5G</h3>
+      <p>Our fastest network yet. Stream, game, and share with no limits, wherever life takes you.</p>
+      <a class="card-link" href="#">Learn more &gt;</a>
+    </div>
+    <div class="card">
+      <div class="card-thumb" style="background-image:url('https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=70');"></div>
+      <div class="card-chip"><span class="badge-chip">Devices</span></div>
+      <h3>Latest Phones</h3>
+      <p>The newest handsets on flexible plans, with trade-in offers and next-day delivery.</p>
+      <a class="card-link" href="#">Learn more &gt;</a>
+    </div>
+    <div class="card">
+      <div class="card-thumb" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=70');"></div>
+      <div class="card-chip"><span class="badge-chip">Broadband</span></div>
+      <h3>Full Fibre</h3>
+      <p>Reliable home broadband built for the whole household, backed by our connectivity promise.</p>
+      <a class="card-link" href="#">Learn more &gt;</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-soft">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Raised)</div>
+  <h2 class="section-title">Cards on Raised Surface</h2>
+  <div class="card-grid">
+    <div class="card" style="background:#1a1c1e;">
+      <div class="card-thumb" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=70');"></div>
+      <div class="card-chip"><span class="badge-chip">Business</span></div>
+      <h3>Vodafone Business</h3>
+      <p>Connectivity, security, and IoT solutions that scale with your organisation.</p>
+      <a class="card-link" href="#">Learn more &gt;</a>
+    </div>
+    <div class="card" style="background:#1a1c1e;">
+      <div class="card-thumb" style="background-image:url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70');"></div>
+      <div class="card-chip"><span class="badge-chip">Roaming</span></div>
+      <h3>Global Roaming</h3>
+      <p>Stay connected across borders with simple, predictable roaming on your plan.</p>
+      <a class="card-link" href="#">Learn more &gt;</a>
+    </div>
+    <div class="card" style="background:#1a1c1e;">
+      <div class="card-thumb" style="background-image:url('https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=70');"></div>
+      <div class="card-chip"><span class="badge-chip">Support</span></div>
+      <h3>Always-On Support</h3>
+      <p>Real help, day or night — chat, call, or visit a store whenever you need us.</p>
+      <a class="card-link" href="#">Learn more &gt;</a>
+    </div>
+  </div>
+
+  <div class="speechmark-band">
+    <span class="speechmark-orb">&#8221;</span>
+    <p>The speechmark logo orb is the brand's centre of gravity — the only decorative chrome that isn't a CTA.</p>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Mobile number</label><input class="form-input" type="text" placeholder="07000 000000"><div class="form-state-label">Default</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input form-input--focus" type="email" value="you@example.com"><div class="form-state-label">Focus (red ring)</div></div>
+  <div class="form-group"><label class="form-label">Postcode</label><input class="form-input form-input--error" type="text" value="INVALID"><div class="form-state-label">Error (red ring)</div></div>
+  <div class="form-group"><label class="form-label">How can we help?</label><textarea class="form-textarea" placeholder="Tell us about your enquiry..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2 · xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 · xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 · sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 · md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16 · lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">20 · xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 · 2xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32 · 3xl</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px</div><div class="radius-context">Bands, footer</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:1px"></div><div class="radius-label">1px</div><div class="radius-context">Micro</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-label">6px</div><div class="radius-context">Cards, inputs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:32px"></div><div class="radius-label">32px</div><div class="radius-context">Badge pills</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:60px"></div><div class="radius-label">60px</div><div class="radius-context">CTA pills</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">Icon circular</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="background:var(--canvas);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow, surface contrast</div></div>
+    <div class="elevation-card" style="border:1px solid var(--ink);"><div class="elevation-label">Level 1: Hairline</div><div class="elevation-desc">1px solid ink border</div></div>
+    <div class="elevation-card" style="background:var(--pure-ink); color:#fff;"><div class="elevation-label" style="color:#fff;">Polarity Flip</div><div class="elevation-desc" style="color:rgba(255,255,255,0.6);">Deep ink vs raised surface</div></div>
+    <div class="elevation-card" style="box-shadow:0 0 0 3px rgba(230,0,0,0.4);"><div class="elevation-label">Focus Ring</div><div class="elevation-desc">3px Vodafone Red 40%</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://vodafone.com/">vodafone.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

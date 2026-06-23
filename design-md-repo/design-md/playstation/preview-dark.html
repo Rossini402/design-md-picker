@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: PlayStation (Dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #ffffff;
+    --canvas-dark: #000000;
+    --canvas-light: #ffffff;
+    --ps-blue: #0070d1;
+    --ps-blue-pressed: #0064b7;
+    --ps-blue-active: #004d8d;
+    --commerce: #d53b00;
+    --commerce-pressed: #aa2f00;
+    --on-primary: #ffffff;
+    --link-light: #0064b7;
+    --link-dark: #53b1ff;
+    --body-dark: rgba(255,255,255,0.7);
+    --mute-dark: rgba(229,229,229,0.55);
+    --ash-dark: rgba(229,229,229,0.2);
+    --body-light: rgba(0,0,0,0.6);
+    --mute-light: #6b6b6b;
+    --ash-light: #cccccc;
+    --surface-soft: #f3f3f3;
+    --surface-card: #f5f7fa;
+    --ink-deep: #121314;
+    --surface-dark-elevated: #121314;
+    --surface-dark-card: #181818;
+    --hairline-light: #f3f3f3;
+    --hairline-dark: rgba(229,229,229,0.2);
+    --warning: #c81b3a;
+    --font-display: 'Roboto', 'PlayStation SST', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    --font-text: 'Inter', 'PlayStation SST', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas-dark);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 18px; font-weight: 400; line-height: 1.5;
+    letter-spacing: 0.1px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 48px;
+    background: var(--canvas-dark);
+    border-bottom: 1px solid var(--hairline-dark);
+  }
+  .nav-brand { font-family: var(--font-text); font-size: 14px; font-weight: 500; color: #ffffff; text-decoration: none; letter-spacing: 0.4px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.85); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: #ffffff; }
+  .nav-cta {
+    display: inline-block; background: var(--ps-blue); color: #ffffff;
+    padding: 6px 18px; border-radius: 9999px; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.324px; text-decoration: none; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--ps-blue-pressed); }
+
+  /* DARK MODE BADGE */
+  .dark-badge {
+    position: fixed; top: 16px; right: 16px; z-index: 200;
+    background: #ffffff; color: #000000;
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 4px;
+  }
+
+  /* HERO */
+  .hero { padding: 96px 48px 80px; text-align: center; background: var(--canvas-dark); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 54px; font-weight: 300; line-height: 1.25;
+    letter-spacing: -0.1px; color: var(--ink); margin-bottom: 16px;
+  }
+  .hero p { font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: 0.1px; color: var(--body-dark); max-width: 600px; margin: 0 auto 32px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-blue {
+    display: inline-block; background: var(--ps-blue); color: #ffffff;
+    padding: 12px 28px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 18px; font-weight: 700; letter-spacing: 0.45px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-blue:hover { background: var(--ps-blue-pressed); }
+  .btn-outline {
+    display: inline-block; background: transparent; color: #ffffff;
+    padding: 12px 28px; border-radius: 9999px;
+    border: 1px solid var(--hairline-dark);
+    font-family: var(--font-text); font-size: 18px; font-weight: 700; letter-spacing: 0.45px;
+    text-decoration: none; cursor: pointer; transition: border-color 0.15s;
+  }
+  .btn-outline:hover { border-color: #ffffff; }
+
+  /* SECTIONS */
+  .section { padding: 96px 48px; max-width: 1024px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 500; color: var(--mute-dark); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .section-title { font-family: var(--font-display); font-size: 44px; font-weight: 300; line-height: 1.25; letter-spacing: 0.1px; margin-bottom: 32px; color: var(--ink); }
+  .section-divider { border: none; border-top: 1px solid var(--hairline-dark); margin: 0; }
+
+  /* LIGHT SECTION (full-width white canvas band) */
+  .section-light { background: var(--canvas-light); color: #000000; padding: 96px 48px; }
+  .section-light .section-inner { max-width: 1024px; margin: 0 auto; }
+  .section-light .section-label { color: var(--mute-light); }
+  .section-light .section-title { color: #000000; }
+
+  /* BLUE SECTION (PlayStation Blue canvas) */
+  .section-blue { background: var(--ps-blue); color: #ffffff; padding: 96px 48px; }
+  .section-blue .section-inner { max-width: 1024px; margin: 0 auto; }
+  .section-blue .section-label { color: rgba(255,255,255,0.7); }
+  .section-blue .section-title { color: #ffffff; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 8px; overflow: hidden; background: var(--surface-dark-card); box-shadow: 0 0 0 1px rgba(255,255,255,0.1); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; letter-spacing: 0; color: #ffffff; }
+  .color-swatch-hex { font-size: 12px; color: var(--mute-dark); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--mute-dark); margin-top: 3px; }
+  .color-group-label { font-size: 18px; font-weight: 600; color: #ffffff; letter-spacing: 0; margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline-dark); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--mute-dark); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 400; color: var(--mute-dark); margin-top: 8px; }
+  .btn-commerce {
+    display: inline-block; background: var(--commerce); color: #ffffff;
+    padding: 12px 28px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 18px; font-weight: 700; letter-spacing: 0.45px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-disabled {
+    display: inline-block; background: var(--surface-dark-card); color: var(--mute-dark);
+    padding: 12px 28px; border-radius: 9999px; border: none;
+    font-family: var(--font-text); font-size: 18px; font-weight: 700; letter-spacing: 0.45px;
+    text-decoration: none; cursor: not-allowed;
+  }
+  .btn-filter {
+    display: inline-block; background: rgba(255,255,255,0.08); color: #ffffff;
+    padding: 8px 16px; border-radius: 9999px; border: 1px solid var(--hairline-dark);
+    font-family: var(--font-text); font-size: 14px; font-weight: 700; letter-spacing: 0.324px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-filter--active {
+    background: #ffffff; border: 1px solid #ffffff; color: #000000;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card { background: var(--surface-dark-card); border-radius: 8px; padding: 24px; color: #ffffff; }
+  .card h3 { font-family: var(--font-display); font-size: 22px; font-weight: 300; letter-spacing: 0.1px; line-height: 1.25; margin-bottom: 8px; color: #ffffff; }
+  .card p { font-size: 16px; color: var(--body-dark); line-height: 1.5; letter-spacing: 0; }
+  .card-link { font-size: 18px; color: var(--link-dark); text-decoration: none; margin-top: 12px; display: inline-block; }
+  .card-link:hover { text-decoration: underline; }
+
+  .card-light { background: var(--surface-card); color: #000000; }
+  .card-light h3 { color: #000000; }
+  .card-light p { color: var(--body-light); }
+  .card-light .card-link { color: var(--link-light); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 18px; font-weight: 600; color: #ffffff; margin-bottom: 6px; letter-spacing: 0; }
+  .form-input {
+    width: 100%; background: var(--surface-dark-card); color: #ffffff;
+    border: 1px solid var(--hairline-dark); padding: 12px 16px; border-radius: 4px;
+    font-family: var(--font-text); font-size: 18px; outline: none;
+    letter-spacing: 0.1px; transition: border-color 0.15s;
+  }
+  .form-input::placeholder { color: var(--mute-dark); }
+  .form-input:focus { border: 2px solid var(--ps-blue); }
+  .form-input--focus { border: 2px solid var(--ps-blue); }
+  .form-input--error { border: 2px solid var(--warning); }
+  .form-textarea {
+    width: 100%; min-height: 80px; background: var(--surface-dark-card); color: #ffffff;
+    border: 1px solid var(--hairline-dark); padding: 12px 16px; border-radius: 4px;
+    font-family: var(--font-text); font-size: 18px; resize: vertical; outline: none;
+    letter-spacing: 0.1px;
+  }
+  .form-textarea::placeholder { color: var(--mute-dark); }
+  .form-state-label { font-size: 12px; color: var(--mute-dark); margin-top: 4px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--ps-blue); border-radius: 4px; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--mute-dark); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: #ffffff; margin-bottom: 6px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--mute-dark); }
+  .radius-context { font-size: 10px; color: var(--mute-dark); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--surface-dark-card); border-radius: 8px; padding: 24px; text-align: center; color: #ffffff; }
+  .elevation-label { font-size: 18px; font-weight: 600; letter-spacing: 0; margin-bottom: 4px; }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--mute-dark); }
+
+  /* FOOTER */
+  .footer { padding: 48px 32px; text-align: center; background: var(--ps-blue); font-size: 14px; color: rgba(255,255,255,0.85); letter-spacing: 0; }
+  .footer a { color: #ffffff; text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 24px; }
+    .section-light, .section-blue { padding: 48px 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="dark-badge">DARK</div>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Shop Now</a>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by PlayStation</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+  <div class="hero-buttons">
+    <a class="btn-blue" href="#">Learn more</a>
+    <a class="btn-outline" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0070d1"></div><div class="color-swatch-info"><div class="color-swatch-name">PlayStation Blue</div><div class="color-swatch-hex">#0070d1</div><div class="color-swatch-role">Universal primary CTA</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0064b7"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue Pressed</div><div class="color-swatch-hex">#0064b7</div><div class="color-swatch-role">Pressed pill, light link</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#004d8d"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue Active</div><div class="color-swatch-hex">#004d8d</div><div class="color-swatch-role">Deep-pressed state</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#d53b00"></div><div class="color-swatch-info"><div class="color-swatch-name">Commerce Orange</div><div class="color-swatch-hex">#d53b00</div><div class="color-swatch-role">Buy / Pre-order CTA</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#aa2f00"></div><div class="color-swatch-info"><div class="color-swatch-name">Commerce Pressed</div><div class="color-swatch-hex">#aa2f00</div><div class="color-swatch-role">Pressed store CTA</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000; border-bottom:1px solid rgba(255,255,255,0.1)"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Dark</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Hero band, nav, footer base</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Light</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Showcase band, body</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#121314"></div><div class="color-swatch-info"><div class="color-swatch-name">Dark Elevated</div><div class="color-swatch-hex">#121314</div><div class="color-swatch-role">Inset dark panels, banner</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#181818"></div><div class="color-swatch-info"><div class="color-swatch-name">Dark Card</div><div class="color-swatch-hex">#181818</div><div class="color-swatch-role">Game tile, dark card</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f3f3f3"></div><div class="color-swatch-info"><div class="color-swatch-name">Soft Surface</div><div class="color-swatch-hex">#f3f3f3</div><div class="color-swatch-role">Hairline fill, divider</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f5f7fa"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Card</div><div class="color-swatch-hex">#f5f7fa</div><div class="color-swatch-role">Cool-tinted product card</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">On Dark</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Primary text on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:rgba(255,255,255,0.7)"></div><div class="color-swatch-info"><div class="color-swatch-name">Body Dark</div><div class="color-swatch-hex">rgba(255,255,255,0.7)</div><div class="color-swatch-role">Default paragraph</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:rgba(229,229,229,0.55)"></div><div class="color-swatch-info"><div class="color-swatch-name">Mute Dark</div><div class="color-swatch-hex">rgba(229,229,229,0.55)</div><div class="color-swatch-role">Captions, metadata</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Text on light bands</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#6b6b6b"></div><div class="color-swatch-info"><div class="color-swatch-name">Mute Light</div><div class="color-swatch-hex">#6b6b6b</div><div class="color-swatch-role">Metadata on light</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic & Links</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#53b1ff"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Dark</div><div class="color-swatch-hex">#53b1ff</div><div class="color-swatch-role">Inline link on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0064b7"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Light</div><div class="color-swatch-hex">#0064b7</div><div class="color-swatch-role">Inline link on light</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c81b3a"></div><div class="color-swatch-info"><div class="color-swatch-name">Warning</div><div class="color-swatch-hex">#c81b3a</div><div class="color-swatch-role">Validation errors</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:54px; font-weight:300; line-height:1.25; letter-spacing:-0.1px;">Display XL</div><div class="type-meta">Display XL -- 54px / 300 / 1.25 / -0.1px / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:44px; font-weight:300; line-height:1.25; letter-spacing:0.1px;">Display LG</div><div class="type-meta">Display LG -- 44px / 300 / 1.25 / 0.1px / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:35px; font-weight:300; line-height:1.25; letter-spacing:0;">Display MD</div><div class="type-meta">Display MD -- 35px / 300 / 1.25 / 0 / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:28px; font-weight:300; line-height:1.25; letter-spacing:0.1px;">Heading XL</div><div class="type-meta">Heading XL -- 28px / 300 / 1.25 / 0.1px / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:22px; font-weight:300; line-height:1.25; letter-spacing:0.1px;">Heading LG</div><div class="type-meta">Heading LG -- 22px / 300 / 1.25 / 0.1px / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:600; line-height:1;">Heading MD -- Card label, strong title</div><div class="type-meta">Heading MD -- 18px / 600 / 1 / 0 / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:400; line-height:1.5; letter-spacing:0.1px;">Body -- The all-new console brings incredible capability. Powerful features let you play more than ever.</div><div class="type-meta">Body -- 18px / 400 / 1.5 / 0.1px / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:500; line-height:1.25; letter-spacing:0.4px;">Body Strong -- Inline emphasis & nav links</div><div class="type-meta">Body Strong -- 18px / 500 / 1.25 / 0.4px / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:400; line-height:1.5;">Body SM -- Card description and secondary body copy.</div><div class="type-meta">Body SM -- 16px / 400 / 1.5 / 0 / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:400; line-height:1.5;">Caption MD -- Footer link, metadata, sub-nav text</div><div class="type-meta">Caption MD -- 14px / 400 / 1.5 / 0 / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:500; line-height:1.5;">Caption SM -- Smallest utility text, badge label</div><div class="type-meta">Caption SM -- 12px / 500 / 1.5 / 0 / PlayStation SST</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:700; line-height:1.25; letter-spacing:0.45px;">Button LG -- ADD TO BAG</div><div class="type-meta">Button LG -- 18px / 700 / 1.25 / 0.45px / PlayStation SST</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-blue" href="#">Add to bag</a><div class="button-label">Primary Blue</div></div>
+    <div class="button-item"><a class="btn-commerce" href="#">Buy now</a><div class="button-label">Commerce Orange</div></div>
+    <div class="button-item"><a class="btn-outline" href="#">Learn more</a><div class="button-label">Secondary Outline</div></div>
+    <div class="button-item"><a class="btn-filter" href="#">All</a><div class="button-label">Filter Pill</div></div>
+    <div class="button-item"><a class="btn-filter btn-filter--active" href="#">Coming Soon</a><div class="button-label">Filter Active</div></div>
+    <div class="button-item"><span class="btn-disabled">Subscribe</span><div class="button-label">Disabled</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="cards-dark">
+  <div class="section-label">04 / Cards (Dark)</div>
+  <h2 class="section-title">Cards on Dark Canvas</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>PlayStation 5</h3>
+      <p>Play has no limits. Lightning-fast loading, deeper immersion with haptic feedback, and stunning games.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+    <div class="card">
+      <h3>DualSense</h3>
+      <p>Discover a deeper, highly immersive gaming experience with the innovative wireless controller.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+    <div class="card">
+      <h3>PS VR2</h3>
+      <p>Feel new sensations and dimensions in next-gen virtual reality games on PlayStation 5.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+  </div>
+</section>
+
+<div class="section-light">
+<section class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Light)</div>
+  <h2 class="section-title">Cards on Light Canvas</h2>
+  <div class="card-grid">
+    <div class="card card-light">
+      <h3>PlayStation Plus</h3>
+      <p>Three membership plans with hundreds of games, online multiplayer, and exclusive member benefits.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+    <div class="card card-light">
+      <h3>PlayStation Store</h3>
+      <p>Browse the latest games, add-ons, and deals. Pre-order upcoming titles before they release.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+    <div class="card card-light">
+      <h3>Accessories</h3>
+      <p>Headsets, charging stations, and media remotes designed to elevate your PlayStation experience.</p>
+      <a class="card-link" href="#">Learn more ></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Sign-in ID</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">Default (4px radius)</div></div>
+  <div class="form-group"><label class="form-label">Password</label><input class="form-input form-input--focus" type="password" value="mypassword123"><div class="form-state-label">Focus (2px blue border)</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input form-input--error" type="text" value="invalid@"><div class="form-state-label">Error (red border)</div></div>
+  <div class="form-group"><label class="form-label">Feedback</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16 md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32 xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48 xxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:96px"></div><div class="spacing-value">96 section</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0"></div><div class="radius-label">0px</div><div class="radius-context">none / bands</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div><div class="radius-context">sm / inputs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">8px</div><div class="radius-context">md / cards, tiles</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-label">16px</div><div class="radius-context">lg / dialogs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">full / pills</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation & Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline-dark);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No border, no shadow</div></div>
+    <div class="elevation-card" style="border:1px solid var(--hairline-dark);"><div class="elevation-label">Level 1: Hairline</div><div class="elevation-desc">1px rgba divider</div></div>
+    <div class="elevation-card" style="box-shadow:0 4px 12px rgba(0,0,0,0.5);"><div class="elevation-label">Level 2: Active</div><div class="elevation-desc">0 4px 12px rgba(0,0,0,.16)</div></div>
+    <div class="elevation-card" style="background:linear-gradient(to bottom,#121314,#000000);"><div class="elevation-label">Level 3: Section</div><div class="elevation-desc">#121314 → #000000</div></div>
+    <div class="elevation-card" style="background:#000000; border:1px solid var(--hairline-dark);"><div class="elevation-label">Canvas Dark</div><div class="elevation-desc">#000000</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://www.playstation.com/">playstation.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

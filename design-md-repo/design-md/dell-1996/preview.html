@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Dell 1996 (Light)</title>
+<style>
+  :root {
+    --primary: #e91d2a;
+    --on-primary: #ffffff;
+    --canvas: #ffffff;
+    --surface: #ffffff;
+    --ink: #000000;
+    --frame-ink: #000000;
+    --yellow-sticker: #fcc20f;
+    --purple-stripe: #6a26a4;
+    --link: #0000ee;
+    --tint-olive: #8e8a25;
+    --tint-sage: #b3bd95;
+    --tint-salmon: #d77a7a;
+    --tint-peach: #e6915d;
+    --tint-lime: #c0d4a7;
+    --tint-sky: #9ab6c8;
+    --tint-steel: #a5b8c0;
+    --tint-periwinkle: #8c9ae0;
+    --font-display: 'Arial Black', 'Arial Bold', Arial, Helvetica, system-ui, sans-serif;
+    --font-sans: Helvetica, Arial, system-ui, sans-serif;
+    --font-serif: 'Times New Roman', Times, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--frame-ink);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 14px; font-weight: 400; line-height: 1.4;
+  }
+  .page-frame { background: var(--frame-ink); padding: 8px; }
+  .page-inner { background: var(--canvas); }
+
+  /* TOP BANNER */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    padding: 12px 16px; background: var(--frame-ink); color: var(--canvas);
+  }
+  .nav-brand { font-family: var(--font-sans); font-size: 16px; font-weight: 700; color: var(--canvas); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; list-style: none; flex-wrap: wrap; }
+  .nav-links a { font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--canvas); text-transform: uppercase; text-decoration: none; }
+  .nav-links a:hover { color: var(--yellow-sticker); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .phone-callout { background: var(--frame-ink); color: var(--primary); font-family: var(--font-sans); font-size: 16px; font-weight: 700; padding: 4px 8px; }
+  .nav-cta {
+    background: var(--yellow-sticker); color: var(--ink); border: 1px solid var(--frame-ink);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase;
+    padding: 4px 8px; text-decoration: none; box-shadow: 1px 1px 0 #fff, 2px 2px 0 #000;
+  }
+  .nav-cta .a-stripe { background: var(--purple-stripe); color: #fff; padding: 0 2px; }
+
+  /* HERO */
+  .hero { padding: 40px 24px; text-align: center; background: var(--canvas); border-bottom: 1px solid var(--frame-ink); }
+  .hero h1 {
+    font-family: var(--font-display); font-size: 36px; font-weight: 900; line-height: 1.0;
+    text-transform: uppercase; color: var(--ink); margin-bottom: 16px;
+  }
+  .hero p { font-family: var(--font-serif); font-size: 14px; line-height: 1.4; color: var(--ink); max-width: 560px; margin: 0 auto 20px; }
+  .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-block; background: var(--frame-ink); color: var(--on-primary);
+    padding: 6px 16px; border: 1px solid var(--frame-ink); border-radius: 0;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 6px 16px; border: 1px solid var(--frame-ink); border-radius: 0;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-text-link { font-family: var(--font-serif); font-size: 14px; color: var(--link); text-decoration: underline; cursor: pointer; }
+
+  /* SECTIONS */
+  .section { padding: 40px 24px; max-width: 760px; margin: 0 auto; }
+  .section-label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--ink); text-transform: uppercase; margin-bottom: 6px; }
+  .section-title { font-family: var(--font-display); font-size: 36px; font-weight: 900; line-height: 1.0; text-transform: uppercase; margin-bottom: 24px; color: var(--ink); }
+  .section-divider { border: none; border-top: 1px solid var(--frame-ink); margin: 0; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .color-swatch { border: 1px solid var(--frame-ink); background: var(--canvas); }
+  .color-swatch-block { height: 64px; width: 100%; border-bottom: 1px solid var(--frame-ink); }
+  .color-swatch-info { padding: 6px 8px; }
+  .color-swatch-name { font-family: var(--font-sans); font-size: 12px; font-weight: 700; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-family: var(--font-serif); font-size: 12px; color: var(--ink); }
+  .color-swatch-role { font-family: var(--font-serif); font-size: 11px; color: var(--ink); margin-top: 3px; }
+  .color-group-label { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink); text-transform: uppercase; margin: 20px 0 8px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--frame-ink); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+
+  /* BUTTONS ROW */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink); margin-top: 8px; text-transform: uppercase; }
+  .sticker {
+    display: inline-block; background: var(--yellow-sticker); color: var(--ink); border: 1px solid var(--frame-ink);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; padding: 4px 8px; text-transform: uppercase;
+    box-shadow: 1px 1px 0 #fff, 2px 2px 0 #000;
+  }
+  .new-burst {
+    display: inline-block; background: var(--yellow-sticker); color: var(--ink);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700; padding: 4px 8px;
+    transform: rotate(-15deg); box-shadow: 1px 1px 0 #000;
+  }
+
+  /* RIBBON CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .ribbon-card { border: 1px solid var(--frame-ink); }
+  .ribbon-card-title {
+    background: var(--canvas); color: var(--ink); border-bottom: 1px solid var(--frame-ink);
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700; text-transform: uppercase; padding: 6px 12px;
+  }
+  .ribbon-card-body { padding: 12px 16px; color: var(--ink); }
+  .ribbon-card-body p { font-family: var(--font-serif); font-size: 14px; line-height: 1.4; }
+  .ribbon-card-body .card-link { font-family: var(--font-serif); font-size: 14px; color: var(--link); text-decoration: underline; margin-top: 10px; display: inline-block; }
+  .cta-block-red { background: var(--primary); color: var(--on-primary); border: 1px solid var(--frame-ink); padding: 16px; }
+  .cta-block-red p { font-family: var(--font-serif); font-size: 14px; line-height: 1.4; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 16px; max-width: 400px; }
+  .form-label { display: block; font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+  .form-input, .form-textarea {
+    width: 100%; background: var(--canvas); color: var(--ink);
+    border: 1px solid var(--frame-ink); padding: 4px 6px; border-radius: 0;
+    font-family: var(--font-serif); font-size: 14px; outline: none;
+  }
+  .form-textarea { min-height: 80px; resize: vertical; }
+  .form-input--focus { outline: 2px solid var(--frame-ink); outline-offset: 1px; }
+  .form-input--error { border: 1px solid var(--primary); outline: 1px solid var(--primary); }
+  .form-state-label { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink); margin-top: 4px; text-transform: uppercase; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--primary); border: 1px solid var(--frame-ink); margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--frame-ink); margin-bottom: 6px; }
+  .radius-label { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink); }
+  .radius-context { font-family: var(--font-serif); font-size: 10px; color: var(--ink); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .elevation-card { background: var(--canvas); padding: 20px; text-align: center; }
+  .elevation-label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+  .elevation-desc { font-family: var(--font-serif); font-size: 11px; color: var(--ink); }
+  .cert-seal {
+    width: 64px; height: 64px; border-radius: 9999px; background: var(--primary); color: var(--canvas);
+    border: 2px solid var(--frame-ink); display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    font-family: var(--font-sans); font-size: 10px; font-weight: 700; line-height: 1.0; padding: 6px;
+  }
+
+  /* FOOTER */
+  .footer { padding: 16px 24px; text-align: center; background: var(--canvas); border-top: 1px solid var(--frame-ink); font-family: var(--font-serif); font-size: 12px; color: var(--ink); }
+  .footer a { color: var(--link); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .page-frame { padding: 4px; }
+    .hero h1 { font-size: 28px; }
+    .nav-links { display: none; }
+    .section { padding: 32px 16px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-frame">
+<div class="page-inner">
+
+<nav class="nav">
+  <a class="nav-brand" href="#">Dell.com</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Type</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="phone-callout">1-800-213-DELL</span>
+    <a class="nav-cta" href="#">BUY <span class="a-stripe">a</span> DELL</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Dell 1996</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value &mdash; visualized in catalog-era enterprise web style.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Configure &amp; Buy</a>
+    <a class="btn-secondary" href="#">Learn More</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand &amp; Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e91d2a"></div><div class="color-swatch-info"><div class="color-swatch-name">Dell Red</div><div class="color-swatch-hex">#e91d2a</div><div class="color-swatch-role">CTA panel, phone, seal</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#fcc20f"></div><div class="color-swatch-info"><div class="color-swatch-name">Dell Yellow</div><div class="color-swatch-hex">#fcc20f</div><div class="color-swatch-role">BUY a DELL, NEW! bursts</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#6a26a4"></div><div class="color-swatch-info"><div class="color-swatch-name">Dell Purple</div><div class="color-swatch-hex">#6a26a4</div><div class="color-swatch-role">Wordmark accent stripe</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0000ee"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Blue</div><div class="color-swatch-hex">#0000ee</div><div class="color-swatch-role">Mosaic / Netscape links</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface &amp; Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Frame Ink</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Page frame, banner, hairlines</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Page surface, title bars</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Body text, headings</div></div></div>
+  </div>
+
+  <div class="color-group-label">Ribbon-Card Tints</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8e8a25"></div><div class="color-swatch-info"><div class="color-swatch-name">Olive</div><div class="color-swatch-hex">#8e8a25</div><div class="color-swatch-role">Dimension eyebrow</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#b3bd95"></div><div class="color-swatch-info"><div class="color-swatch-name">Sage</div><div class="color-swatch-hex">#b3bd95</div><div class="color-swatch-role">Latitude Notebooks</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#d77a7a"></div><div class="color-swatch-info"><div class="color-swatch-name">Salmon</div><div class="color-swatch-hex">#d77a7a</div><div class="color-swatch-role">OptiPlex GX Series</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e6915d"></div><div class="color-swatch-info"><div class="color-swatch-name">Peach</div><div class="color-swatch-hex">#e6915d</div><div class="color-swatch-role">Dimension body</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c0d4a7"></div><div class="color-swatch-info"><div class="color-swatch-name">Lime</div><div class="color-swatch-hex">#c0d4a7</div><div class="color-swatch-role">OptiPlex G Series</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9ab6c8"></div><div class="color-swatch-info"><div class="color-swatch-name">Sky</div><div class="color-swatch-hex">#9ab6c8</div><div class="color-swatch-role">Dellware</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#a5b8c0"></div><div class="color-swatch-info"><div class="color-swatch-name">Steel</div><div class="color-swatch-hex">#a5b8c0</div><div class="color-swatch-role">Dimension XPS Pro</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8c9ae0"></div><div class="color-swatch-info"><div class="color-swatch-name">Periwinkle</div><div class="color-swatch-hex">#8c9ae0</div><div class="color-swatch-role">PowerEdge Servers</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:36px; font-weight:900; line-height:1.0; text-transform:uppercase;">Display Eyebrow</div><div class="type-meta">Display -- 36px / 900 / 1.0 / Arial Black</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:900; line-height:1.05; text-transform:uppercase;">Heading 1 Hero</div><div class="type-meta">Heading 1 -- 24px / 900 / 1.05 / Arial Black</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:16px; font-weight:700; line-height:1.2; text-transform:uppercase;">Heading 2 -- Build Your Own Computer. Online.</div><div class="type-meta">Heading 2 -- 16px / 700 / 1.2 / Helvetica</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:14px; font-weight:700; line-height:1.2; text-transform:uppercase;">Heading 3 -- OptiPlex GX Pro</div><div class="type-meta">Heading 3 -- 14px / 700 / 1.2 / Helvetica</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-serif); font-size:14px; font-weight:400; line-height:1.4;">Body -- At Dell.com, we'll help you find the right system, configure it, price it, and order it. Reliable PC's for high-performance computing.</div><div class="type-meta">Body -- 14px / 400 / 1.4 / Times New Roman</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-serif); font-size:12px; font-weight:400; line-height:1.4;">Body Small -- This site is best viewed with browser versions 3.0 and higher.</div><div class="type-meta">Body Small -- 12px / 400 / 1.4 / Times New Roman</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-serif); font-size:11px; font-weight:400; line-height:1.35;">Caption -- Copyright 1996 Dell Computer Corporation. All rights reserved.</div><div class="type-meta">Caption -- 11px / 400 / 1.35 / Times New Roman</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:12px; font-weight:700; line-height:1.0; text-transform:uppercase;">Button -- Configure &amp; Buy</div><div class="type-meta">Button -- 12px / 700 / 1.0 / Helvetica</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-serif); font-size:14px; font-weight:400; line-height:1.4; color:#0000ee; text-decoration:underline;">Link -- Terms of Use</div><div class="type-meta">Link -- 14px / 400 / 1.4 / Times New Roman / #0000ee</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Configure &amp; Buy</a><div class="button-label">Primary (Black Fill)</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">Order Status</a><div class="button-label">Secondary (Outline)</div></div>
+    <div class="button-item"><a class="btn-text-link" href="#">Service &amp; Support</a><div class="button-label">Text Link</div></div>
+    <div class="button-item"><span class="sticker">BUY <span style="background:#6a26a4;color:#fff;padding:0 2px;">a</span> DELL</span><div class="button-label">Buy-a-Dell Sticker</div></div>
+    <div class="button-item"><span class="new-burst">NEW!</span><div class="button-label">New Burst Sticker</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Ribbon Cards</h2>
+  <div class="card-grid">
+    <div class="ribbon-card">
+      <div class="ribbon-card-title">Latitude Notebooks</div>
+      <div class="ribbon-card-body" style="background:#b3bd95">
+        <p>Powerful portables for the road warrior. Lithium-ion battery and an active-matrix display, built to Dell quality standards.</p>
+        <a class="card-link" href="#">Learn more &gt;</a>
+      </div>
+    </div>
+    <div class="ribbon-card">
+      <div class="ribbon-card-title">OptiPlex GX Pro</div>
+      <div class="ribbon-card-body" style="background:#d77a7a">
+        <p>Reliable PC's for high-performance computing. Managed-PC features make the GX Pro the smart choice for the enterprise.</p>
+        <a class="card-link" href="#">Learn more &gt;</a>
+      </div>
+    </div>
+    <div class="ribbon-card">
+      <div class="ribbon-card-title">PowerEdge Servers</div>
+      <div class="ribbon-card-body" style="background:#8c9ae0">
+        <p>Network servers engineered for mission-critical applications. Scalable, expandable, and backed by award-winning support.</p>
+        <a class="card-link" href="#">Learn more &gt;</a>
+      </div>
+    </div>
+    <div class="ribbon-card">
+      <div class="ribbon-card-title">Dimension Desktops</div>
+      <div class="ribbon-card-body" style="background:#e6915d">
+        <p>Home and small-business desktops loaded with the latest Pentium processors at a price that fits your budget.</p>
+        <a class="card-link" href="#">Learn more &gt;</a>
+      </div>
+    </div>
+    <div class="ribbon-card">
+      <div class="ribbon-card-title">Dellware Software</div>
+      <div class="ribbon-card-body" style="background:#9ab6c8">
+        <p>Thousands of software titles and peripherals, shipped fast and factory-installed if you like. One call does it all.</p>
+        <a class="card-link" href="#">Learn more &gt;</a>
+      </div>
+    </div>
+    <div class="cta-block-red">
+      <p><strong>At Dell.com,</strong> we'll help you find the right system, configure it, price it, and order it &mdash; right now.</p>
+      <a class="card-link" href="#" style="color:#fff;text-decoration:underline;font-family:var(--font-serif);font-size:14px;display:inline-block;margin-top:10px;">Call 1-800-213-DELL &gt;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Customer Number</label><input class="form-input" type="text" placeholder="Enter your number"><div class="form-state-label">Default</div></div>
+  <div class="form-group"><label class="form-label">Search Catalog</label><input class="form-input form-input--focus" type="text" value="OptiPlex GX Pro"><div class="form-state-label">Focus</div></div>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input form-input--error" type="text" value="invalid@"><div class="form-state-label">Error</div></div>
+  <div class="form-group"><label class="form-label">Comments</label><textarea class="form-textarea" placeholder="Tell us about your order..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:6px"></div><div class="spacing-value">6</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:10px"></div><div class="spacing-value">10</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">20</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:40px"></div><div class="spacing-value">40</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px</div><div class="radius-context">Everything</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">Award seals only</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card"><div class="elevation-label">Level 0: Flush</div><div class="elevation-desc">No shadow, no border</div></div>
+    <div class="elevation-card" style="border:1px solid #000;"><div class="elevation-label">Level 1: Hairline</div><div class="elevation-desc">1px solid #000</div></div>
+    <div class="elevation-card" style="border:8px solid #000;"><div class="elevation-label">Level 2: Frame</div><div class="elevation-desc">8px solid #000</div></div>
+    <div class="elevation-card" style="box-shadow:1px 1px 0 #fff, 2px 2px 0 #000; border:1px solid #000;"><div class="elevation-label">Level 3: Bevel</div><div class="elevation-desc">Hard 1px highlight + shadow</div></div>
+    <div class="elevation-card"><span class="cert-seal">PC MAG READERS' CHOICE</span><div class="elevation-label" style="margin-top:8px;">Cert Seal</div><div class="elevation-desc">Round, Dell red</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Copyright 1996 <a href="https://dell.com/">Dell.com</a> &mdash; DESIGN.md catalog &mdash; awesome-design-md
+</footer>
+
+</div>
+</div>
+
+</body>
+</html>

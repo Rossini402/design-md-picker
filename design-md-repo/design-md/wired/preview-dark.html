@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Wired (Dark)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #ffffff;
+    --on-primary: #000000;
+    --ink: #ffffff;
+    --ink-soft: #e6e6e6;
+    --body: #9a9a9a;
+    --hairline: #333333;
+    --canvas: #000000;
+    --canvas-soft: #121212;
+    --link: #4ab4ec;
+    --font-display: 'Playfair Display', 'Times New Roman', Georgia, serif;
+    --font-body-serif: 'Lora', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-body-serif);
+    font-size: 16px; font-weight: 400; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV / MASTHEAD */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; height: 52px;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--ink);
+  }
+  .nav-brand {
+    font-family: var(--font-display); font-size: 22px; font-weight: 700;
+    color: var(--ink); text-decoration: none; letter-spacing: -0.5px;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+    color: var(--ink); text-decoration: none; letter-spacing: 0.4px;
+    text-transform: uppercase; transition: opacity 0.15s;
+  }
+  .nav-links a:hover { opacity: 0.55; }
+  .nav-cta {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 20px; border-radius: 0;
+    font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: 0.3px;
+    text-decoration: none; transition: opacity 0.15s; text-transform: uppercase;
+  }
+  .nav-cta:hover { opacity: 0.82; }
+
+  /* HERO */
+  .hero { padding: 64px 20px 56px; text-align: left; background: var(--canvas); max-width: 1400px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700;
+    letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 400; line-height: 0.93;
+    letter-spacing: -0.5px; color: var(--ink); margin-bottom: 24px;
+  }
+  .hero p {
+    font-family: var(--font-body-serif);
+    font-size: 19px; font-weight: 400; line-height: 1.47; letter-spacing: 0.108px;
+    color: var(--ink-soft); max-width: 620px; margin: 0 0 32px;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 20px; border-radius: 0; border: none;
+    font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: 0.3px;
+    text-decoration: none; cursor: pointer; transition: opacity 0.15s; text-transform: uppercase;
+  }
+  .btn-primary:hover { opacity: 0.82; }
+  .btn-outline {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 12px 20px; border-radius: 0; border: 1px solid var(--ink);
+    font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: 0.3px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s; text-transform: uppercase;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--on-primary); }
+
+  /* SECTIONS */
+  .section { padding: 56px 20px; max-width: 1400px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink);
+    text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.4px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: 48px; font-weight: 400; line-height: 1.05;
+    letter-spacing: -0.4px; margin-bottom: 36px; color: var(--ink);
+  }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; max-width: 1400px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 0; overflow: hidden; background: var(--canvas-soft); border: 1px solid var(--hairline); }
+  .color-swatch-block { height: 84px; width: 100%; }
+  .color-swatch-info { padding: 12px; }
+  .color-swatch-name { font-family: var(--font-sans); font-size: 14px; font-weight: 700; margin-bottom: 3px; letter-spacing: 0.2px; color: var(--ink); }
+  .color-swatch-hex { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; color: var(--body); }
+  .color-swatch-role { font-family: var(--font-sans); font-size: 12px; color: var(--body); margin-top: 4px; }
+  .color-group-label { font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: 0.4px; text-transform: uppercase; margin: 24px 0 12px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--body); margin-top: 10px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-family: var(--font-sans); font-size: 12px; font-weight: 400; color: var(--body); margin-top: 10px; }
+  .btn-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 9999px;
+    background: var(--canvas); color: var(--ink); border: 1px solid var(--ink);
+    font-size: 16px; cursor: pointer;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card { background: var(--canvas); border-radius: 0; padding: 0; }
+  .card-photo { width: 100%; aspect-ratio: 16 / 9; background: var(--canvas-soft); border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; color: var(--body); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; }
+  .card-eyebrow { font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--ink); margin: 16px 0 8px; }
+  .card h3 { font-family: var(--font-display); font-size: 32px; font-weight: 400; letter-spacing: -0.3px; line-height: 1.1; margin-bottom: 10px; color: var(--ink); }
+  .card p { font-family: var(--font-body-serif); font-size: 16px; color: var(--ink-soft); line-height: 1.5; letter-spacing: 0.09px; }
+  .card-byline { font-family: var(--font-body-serif); font-size: 12.73px; font-weight: 700; line-height: 2.2; letter-spacing: 0.108px; color: var(--body); margin-top: 12px; }
+
+  /* STORY ROWS */
+  .story-row { padding: 16px 0; border-bottom: 1px solid var(--hairline); }
+  .story-row:last-child { border-bottom: none; }
+  .story-row-eyebrow { font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--body); margin-bottom: 6px; }
+  .story-row-title { font-family: var(--font-sans); font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: -0.144px; color: var(--ink); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 24px; max-width: 440px; }
+  .form-label { display: block; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: 0.4px; text-transform: uppercase; }
+  .form-input {
+    width: 100%; background: var(--canvas); color: var(--ink);
+    border: 1px solid var(--ink); padding: 12px 16px; border-radius: 0;
+    font-family: var(--font-sans); font-size: 17px; outline: none;
+    transition: box-shadow 0.15s;
+  }
+  .form-input::placeholder { color: var(--body); }
+  .form-input:focus { box-shadow: 0 0 0 2px var(--ink); }
+  .form-input--focus { box-shadow: 0 0 0 2px var(--ink); }
+  .form-input--error { border-color: var(--ink); box-shadow: 0 0 0 2px var(--body); }
+  .form-textarea {
+    width: 100%; min-height: 96px; background: var(--canvas); color: var(--ink);
+    border: 1px solid var(--ink); padding: 12px 16px; border-radius: 0;
+    font-family: var(--font-sans); font-size: 17px; resize: vertical; outline: none;
+  }
+  .form-textarea::placeholder { color: var(--body); }
+  .form-state-label { font-family: var(--font-sans); font-size: 12px; color: var(--body); margin-top: 6px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--ink); border-radius: 0; margin-bottom: 8px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--body); }
+  .spacing-name { font-family: var(--font-sans); font-size: 11px; color: var(--body); margin-top: 2px; }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 72px; height: 72px; background: var(--ink); margin-bottom: 8px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--body); }
+  .radius-context { font-family: var(--font-sans); font-size: 11px; color: var(--body); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .elevation-card { background: var(--canvas); border-radius: 0; padding: 24px; text-align: center; }
+  .elevation-label { font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0.2px; margin-bottom: 6px; color: var(--ink); }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--body); }
+
+  /* FOOTER */
+  .footer { padding: 48px 20px; background: var(--primary); color: var(--on-primary); }
+  .footer-inner { max-width: 1400px; margin: 0 auto; }
+  .footer-brand { font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -0.3px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer p { font-family: var(--font-sans); font-size: 14px; font-weight: 400; letter-spacing: 0.4px; color: rgba(0,0,0,0.7); }
+  .footer a { color: var(--on-primary); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .section-title { font-size: 34px; }
+    .nav-links { display: none; }
+    .section { padding: 40px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">Wired</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Type</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Subscribe</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">Design Tokens / The Future Is Already Here</div>
+  <h1>Design System<br>Inspired by Wired</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, typeface, component, and spacing value — set in the strict black-on-white editorial duet of a flagship technology magazine, rendered here as a coherent dark variant.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Read More</a>
+    <a class="btn-outline" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand &amp; Ink</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">Primary / Ink</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Wordmark, headlines, CTAs, footer</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e6e6e6"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink Soft</div><div class="color-swatch-hex">#e6e6e6</div><div class="color-swatch-role">Caption-strong, footer emphasis</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9a9a9a"></div><div class="color-swatch-info"><div class="color-swatch-name">Body</div><div class="color-swatch-hex">#9a9a9a</div><div class="color-swatch-role">Bylines, timestamps, metadata</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000; border-bottom:1px solid #333333"></div><div class="color-swatch-info"><div class="color-swatch-name">On Primary</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Text on white, button text</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000; border-bottom:1px solid #333333"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Default page background</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#121212; border-bottom:1px solid #333333"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas Soft</div><div class="color-swatch-hex">#121212</div><div class="color-swatch-role">Comment bg, hover rows</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#333333"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline</div><div class="color-swatch-hex">#333333</div><div class="color-swatch-role">1px story-row dividers</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#4ab4ec"></div><div class="color-swatch-info"><div class="color-swatch-name">Link</div><div class="color-swatch-hex">#4ab4ec</div><div class="color-swatch-role">Inline body links only</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:64px; font-weight:400; line-height:0.93; letter-spacing:-0.5px;">Display Hero</div><div class="type-meta">display-hero -- 64px / 400 / 59.5px / -0.5px / WiredDisplay (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:48px; font-weight:400; line-height:1.05; letter-spacing:-0.4px;">Display Large</div><div class="type-meta">display-lg -- 48px / 400 / 50.4px / -0.4px / WiredDisplay (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:32px; font-weight:400; line-height:1.1; letter-spacing:-0.3px;">Display Medium</div><div class="type-meta">display-md -- 32px / 400 / 35.2px / -0.3px / WiredDisplay (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:26px; font-weight:400; line-height:1.08;">Display Small</div><div class="type-meta">display-sm -- 26px / 400 / 28px / 0 / WiredDisplay (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:20px; font-weight:700; line-height:1.2; letter-spacing:-0.28px;">Display XS (Sans Callout)</div><div class="type-meta">display-xs -- 20px / 700 / 24px / -0.28px / Apercu (sans)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-body-serif); font-size:19px; font-weight:400; line-height:1.47; letter-spacing:0.108px;">Body Serif Large -- The all-new system brings incredible capability to long-form reading, with comfortable density.</div><div class="type-meta">body-serif-lg -- 19px / 400 / 27.93px / 0.108px / BreveText (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-body-serif); font-size:16px; font-weight:400; line-height:1.5; letter-spacing:0.09px;">Body Serif Medium -- Default article body set in the humanist serif face for narrative reading.</div><div class="type-meta">body-serif-md -- 16px / 400 / 24px / 0.09px / BreveText (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:17px; font-weight:400; line-height:1.18;">Body Medium (Sans) -- navigation and metadata.</div><div class="type-meta">body-md -- 17px / 400 / 20px / 0 / Apercu (sans)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:17px; font-weight:700; line-height:1.3; letter-spacing:-0.144px;">Body Medium Strong -- bold sans body.</div><div class="type-meta">body-md-strong -- 17px / 700 / 22px / -0.144px / Apercu (sans)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:14px; font-weight:400; line-height:1.28; letter-spacing:0.4px;">Body Small -- secondary sans body for supporting metadata lines.</div><div class="type-meta">body-sm -- 14px / 400 / 18px / 0.4px / Apercu (sans)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:14px; font-weight:700; line-height:1.28; letter-spacing:0.4px; text-transform:uppercase;">Body Small Strong / Nav Link</div><div class="type-meta">body-sm-strong -- 14px / 700 / 18px / 0.4px / Apercu (sans)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-body-serif); font-size:12.73px; font-weight:700; line-height:2.2; letter-spacing:0.108px;">Byline -- By A Wired Staff Writer</div><div class="type-meta">byline -- 12.73px / 700 / 28px / 0.108px / BreveText (serif)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-sans); font-size:12px; font-weight:400; line-height:1.33;">Caption -- image captions, fine print, footnotes.</div><div class="type-meta">caption -- 12px / 400 / 16px / 0 / Apercu (sans)</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Read More</a><div class="button-label">Primary (square white)</div></div>
+    <div class="button-item"><a class="btn-outline" href="#">Subscribe</a><div class="button-label">Outline (1px ink)</div></div>
+    <div class="button-item"><button class="btn-icon">&#9654;</button><div class="button-label">Icon Circular (share)</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Story Cards</h2>
+  <div class="card-grid" style="margin-bottom:48px;">
+    <div class="card">
+      <div class="card-photo">16:9 Cover</div>
+      <div class="card-eyebrow">Science</div>
+      <h3>The Quiet Revolution Inside the Data Center</h3>
+      <p>Deep inside the racks, a new generation of silicon is rewriting the rules of compute — and the physics of cooling can barely keep up.</p>
+      <div class="card-byline">By Ada Mercer &middot; June 23, 2026</div>
+    </div>
+    <div class="card">
+      <div class="card-photo">16:9 Cover</div>
+      <div class="card-eyebrow">Culture</div>
+      <h3>How a Tiny Studio Out-Engineered the Giants</h3>
+      <p>With a dozen people and an unfashionable idea, they built the tool everyone now depends on — and refused to be acquired.</p>
+      <div class="card-byline">By Jonah Reyes &middot; June 22, 2026</div>
+    </div>
+    <div class="card">
+      <div class="card-photo">16:9 Cover</div>
+      <div class="card-eyebrow">Gear</div>
+      <h3>The Case for Square Corners in a Rounded World</h3>
+      <p>Why the sharpest interfaces still read as the most serious — and what designers can learn from the printed page.</p>
+      <div class="card-byline">By Lin Okafor &middot; June 21, 2026</div>
+    </div>
+  </div>
+
+  <div class="story-row">
+    <div class="story-row-eyebrow">Business</div>
+    <div class="story-row-title">The Subscription Economy Hits Its Awkward Adolescence</div>
+  </div>
+  <div class="story-row">
+    <div class="story-row-eyebrow">Security</div>
+    <div class="story-row-title">A Single Misconfigured Header Exposed Millions of Records</div>
+  </div>
+  <div class="story-row">
+    <div class="story-row-eyebrow">Ideas</div>
+    <div class="story-row-title">Against the Infinite Scroll: Designing for the Last Page</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">Default -- 1px solid ink, square</div></div>
+  <div class="form-group"><label class="form-label">Password</label><input class="form-input form-input--focus" type="password" value="mypassword123"><div class="form-state-label">Focus -- 2px ink ring</div></div>
+  <div class="form-group"><label class="form-label">Username</label><input class="form-input form-input--error" type="text" value="invalid@"><div class="form-state-label">Error -- grey ring (no chromatic alert)</div></div>
+  <div class="form-group"><label class="form-label">Letter to the Editor</label><textarea class="form-textarea" placeholder="Tell us what you think..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2</div><div class="spacing-name">xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4</div><div class="spacing-name">xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8</div><div class="spacing-name">sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12</div><div class="spacing-name">md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16</div><div class="spacing-name">lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">20</div><div class="spacing-name">xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24</div><div class="spacing-name">2xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32</div><div class="spacing-name">3xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48</div><div class="spacing-name">4xl</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0"></div><div class="radius-label">0px</div><div class="radius-context">none -- buttons, inputs, cards</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">full -- icon containers only</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="background:var(--canvas);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow, no border</div></div>
+    <div class="elevation-card" style="border:1px solid var(--hairline);"><div class="elevation-label">Level 1: Hairline</div><div class="elevation-desc">1px solid #333333</div></div>
+    <div class="elevation-card" style="border:2px solid var(--ink);"><div class="elevation-label">Level 2: Heavy Border</div><div class="elevation-desc">2px solid #ffffff</div></div>
+  </div>
+  <p style="font-family:var(--font-body-serif); font-size:16px; color:var(--body); margin-top:24px; letter-spacing:0.09px;">The brand uses no drop-shadows. Surface contrast and hairline borders carry all visual hierarchy.</p>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Wired</div>
+    <p>Generated from <a href="https://www.wired.com/">wired.com</a> DESIGN.md -- awesome-design-md</p>
+  </div>
+</footer>
+
+</body>
+</html>

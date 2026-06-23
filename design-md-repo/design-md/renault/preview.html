@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Renault (Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #ffed00;
+    --primary-deep: #e6d200;
+    --on-primary: #000000;
+    --ink: #000000;
+    --body: #222222;
+    --charcoal: #333333;
+    --mute: #666666;
+    --ash: #8a8a8a;
+    --stone: #c4c4c4;
+    --on-dark: #ffffff;
+    --on-dark-mute: rgba(255,255,255,0.72);
+    --canvas: #ffffff;
+    --surface-soft: #f7f7f7;
+    --surface-card: #ffffff;
+    --surface-dark: #000000;
+    --surface-deep: #111111;
+    --hairline: #f2f2f2;
+    --hairline-strong: #000000;
+    --divider-dark: rgba(255,255,255,0.16);
+    --link: #0000ee;
+    --error: #be6464;
+    --warning: #f0ad4e;
+    --success: #8dc572;
+    --info: #337ab7;
+    --font: 'Inter Tight', 'Manrope', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px; font-weight: 400; line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 60px;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; font-size: 14.4px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.144px; }
+  .nav-diamond { width: 18px; height: 26px; background: var(--ink);
+    clip-path: polygon(50% 0%, 100% 28%, 100% 72%, 50% 100%, 0% 72%, 0% 28%); }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 14.4px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.144px; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--mute); }
+  .nav-cta {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 8px 18px; border-radius: 2px; font-size: 14.4px; font-weight: 700;
+    text-decoration: none; letter-spacing: 0.144px; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--primary-deep); }
+
+  /* HERO */
+  .hero { padding: 96px 32px 88px; text-align: left; background: var(--surface-dark); color: var(--on-dark); }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .hero-overline { font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--primary); margin-bottom: 16px; }
+  .hero h1 {
+    font-family: var(--font);
+    font-size: 56px; font-weight: 700; line-height: 0.95;
+    letter-spacing: 0; color: var(--on-dark); margin-bottom: 20px; text-transform: uppercase;
+  }
+  .hero p { font-size: 19.2px; font-weight: 600; line-height: 1.3; color: var(--on-dark-mute); max-width: 600px; margin: 0 0 32px; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 14px 24px; border-radius: 2px; border: none;
+    font-family: var(--font); font-size: 14.4px; font-weight: 700; letter-spacing: 0.144px;
+    line-height: 1; text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primary:hover { background: var(--primary-deep); }
+  .btn-secondary-dark {
+    display: inline-block; background: var(--surface-dark); color: var(--on-dark);
+    padding: 14px 24px; border-radius: 2px; border: none;
+    font-family: var(--font); font-size: 14.4px; font-weight: 700; letter-spacing: 0.144px;
+    line-height: 1; text-decoration: none; cursor: pointer;
+  }
+  .btn-outline-dark {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 13px 23px; border-radius: 2px; border: 1px solid var(--hairline-strong);
+    font-family: var(--font); font-size: 14.4px; font-weight: 700; letter-spacing: 0.144px;
+    line-height: 1; text-decoration: none; cursor: pointer;
+  }
+  .btn-outline-light {
+    display: inline-block; background: var(--surface-dark); color: var(--on-dark);
+    padding: 13px 23px; border-radius: 2px; border: 1px solid var(--on-dark);
+    font-family: var(--font); font-size: 14.4px; font-weight: 700; letter-spacing: 0.144px;
+    line-height: 1; text-decoration: none; cursor: pointer;
+  }
+  .hero .btn-outline-light { background: transparent; }
+  .btn-pill {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 8px 16px; border-radius: 46px; border: 1px solid var(--hairline-strong);
+    font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 0.13px;
+    line-height: 1.2; text-decoration: none; cursor: pointer;
+  }
+  .btn-icon-square {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 2px;
+    background: var(--canvas); color: var(--ink); border: 1px solid var(--hairline-strong);
+    font-size: 14px; cursor: pointer;
+  }
+
+  /* SECTIONS */
+  .section { padding: 80px 32px; max-width: 1080px; margin: 0 auto; }
+  .section-label { font-family: var(--font); font-size: 10px; font-weight: 700; color: var(--mute); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+  .section-title { font-family: var(--font); font-size: 40px; font-weight: 700; line-height: 0.95; letter-spacing: 0; margin-bottom: 32px; text-transform: uppercase; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+
+  /* DARK SECTION (full-width) */
+  .section-dark { background: var(--surface-dark); color: var(--on-dark); padding: 80px 32px; }
+  .section-dark .section-inner { max-width: 1080px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--on-dark-mute); }
+  .section-dark .section-title { color: var(--on-dark); }
+
+  /* SOFT SECTION */
+  .section-soft { background: var(--surface-soft); padding: 80px 32px; }
+  .section-soft .section-inner { max-width: 1080px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 2px; overflow: hidden; background: var(--canvas); box-shadow: 0 0 0 1px rgba(0,0,0,0.1); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--mute); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--mute); margin-top: 3px; }
+  .color-group-label { font-size: 14px; font-weight: 700; color: var(--body); margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--mute); margin-top: 8px; }
+
+  /* BUTTONS SECTION */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 400; color: var(--mute); margin-top: 8px; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--canvas); border-radius: 0px; border: 1px solid var(--hairline-strong); overflow: hidden; }
+  .card-photo { height: 160px; background: var(--surface-soft); display: flex; align-items: flex-end; padding: 12px; position: relative; }
+  .card-photo .badge-new {
+    position: absolute; bottom: 12px; left: 12px;
+    background: var(--primary); color: var(--on-primary);
+    font-size: 14.4px; font-weight: 700; letter-spacing: 0.144px;
+    padding: 6px 14px; border-radius: 9999px;
+  }
+  .card-photo-silhouette { width: 80%; height: 60%; margin: auto auto 0; background: var(--stone);
+    clip-path: polygon(0% 100%, 8% 55%, 24% 45%, 38% 22%, 66% 22%, 80% 45%, 100% 55%, 100% 100%); }
+  .card-body { padding: 24px; }
+  .card h3 { font-family: var(--font); font-size: 20px; font-weight: 700; line-height: 0.95; margin-bottom: 6px; text-transform: uppercase; color: var(--ink); }
+  .card .card-sub { font-size: 14px; font-weight: 400; color: var(--mute); margin-bottom: 12px; }
+  .card p { font-size: 14px; color: var(--body); line-height: 1.57; }
+  .card-link { font-size: 13px; font-weight: 700; letter-spacing: 0.13px; color: var(--ink); text-decoration: underline; margin-top: 14px; display: inline-block; }
+
+  .card-dark { background: var(--surface-dark); color: var(--on-dark); border: none; }
+  .card-dark h3 { color: var(--on-dark); }
+  .card-dark p { color: var(--on-dark-mute); }
+  .card-dark .card-link { color: var(--on-dark); }
+
+  /* CONFIGURATOR */
+  .config-card { background: var(--canvas); border: 1px solid var(--hairline-strong); border-radius: 0; padding: 24px 24px 8px; max-width: 480px; }
+  .config-title { font-size: 18px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+  .config-sub { font-size: 14px; color: var(--mute); margin-bottom: 20px; }
+  .config-row { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; border-top: 1px solid var(--hairline); }
+  .config-row:first-of-type { border-top: none; }
+  .config-row-label { font-size: 16px; font-weight: 400; color: var(--ink); }
+  .config-swatches { display: flex; gap: 12px; }
+  .config-swatch { width: 56px; height: 56px; border-radius: 9999px; background: var(--surface-soft); }
+  .config-swatch.is-active { box-shadow: 0 0 0 1px var(--hairline-strong), inset 0 0 0 3px var(--canvas); }
+  .config-swatch.dot-yellow { background: var(--primary); }
+  .config-swatch.dot-black { background: var(--surface-dark); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 24px; max-width: 420px; }
+  .form-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.13px; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+  .form-input {
+    width: 100%; background: var(--canvas); color: var(--ink);
+    border: none; border-bottom: 1px solid var(--hairline-strong);
+    padding: 12px 4px; border-radius: 0;
+    font-family: var(--font); font-size: 16px; outline: none; transition: border-color 0.15s;
+  }
+  .form-input::placeholder { color: var(--ash); }
+  .form-input--focus { border-bottom: 2px solid var(--ink); padding-bottom: 11px; }
+  .form-input--error { border-bottom: 2px solid var(--error); padding-bottom: 11px; }
+  .form-textarea {
+    width: 100%; min-height: 88px; background: var(--surface-soft); color: var(--ink);
+    border: 1px solid var(--hairline-strong); padding: 12px 16px; border-radius: 0;
+    font-family: var(--font); font-size: 16px; resize: vertical; outline: none;
+  }
+  .form-state-label { font-size: 12px; color: var(--mute); margin-top: 6px; }
+  .form-state-label.is-error { color: var(--error); }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--ink); border-radius: 0; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--mute); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--ink); margin-bottom: 6px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--mute); }
+  .radius-context { font-size: 10px; color: var(--mute); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--canvas); border-radius: 0; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--mute); }
+
+  /* FOOTER */
+  .footer { padding: 64px 24px; text-align: center; background: var(--surface-dark); color: var(--on-dark); font-size: 14px; }
+  .footer a { color: var(--on-dark); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .nav-links { display: none; }
+    .section { padding: 40px 20px; }
+    .section-dark { padding: 40px 20px; }
+    .section-soft { padding: 40px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#"><span class="nav-diamond"></span>RENAULT</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Modeller</a></li>
+    <li><a href="#typography">Hizmetler</a></li>
+    <li><a href="#buttons">Renault Yaşamı</a></li>
+    <li><a href="#cards">MyRenault</a></li>
+    <li><a href="#forms">Kampanyalar</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Hemen Randevu Al</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-overline">E-TECH ELEKTRİKLİ</div>
+    <h1>Design System<br>Inspired by Renault</h1>
+    <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+    <div class="hero-buttons">
+      <a class="btn-primary" href="#">Konfigüratörü Başlat</a>
+      <a class="btn-outline-light" href="#">Modeller</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand &amp; Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffed00"></div><div class="color-swatch-info"><div class="color-swatch-name">Sunlight Yellow</div><div class="color-swatch-hex">#ffed00</div><div class="color-swatch-role">Primary CTA, NEW badge</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e6d200"></div><div class="color-swatch-info"><div class="color-swatch-name">Yellow Pressed</div><div class="color-swatch-hex">#e6d200</div><div class="color-swatch-role">Active / pressed state</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">On-Primary / Ink</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Text on yellow, structural</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #f2f2f2"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Default page / card</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f7f7f7; border-bottom:1px solid #f2f2f2"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Soft</div><div class="color-swatch-hex">#f7f7f7</div><div class="color-swatch-role">Configurator rows</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Dark</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Hero, footer, storytelling</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#111111"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Deep</div><div class="color-swatch-hex">#111111</div><div class="color-swatch-role">Inset cards on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f2f2f2; border-bottom:1px solid #e0e0e0"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline</div><div class="color-swatch-hex">#f2f2f2</div><div class="color-swatch-role">Soft row divider</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Primary text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#222222"></div><div class="color-swatch-info"><div class="color-swatch-name">Body</div><div class="color-swatch-hex">#222222</div><div class="color-swatch-role">Long paragraphs</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#333333"></div><div class="color-swatch-info"><div class="color-swatch-name">Charcoal</div><div class="color-swatch-hex">#333333</div><div class="color-swatch-role">Captions, metadata</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#666666"></div><div class="color-swatch-info"><div class="color-swatch-name">Mute</div><div class="color-swatch-hex">#666666</div><div class="color-swatch-role">Supporting text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8a8a8a"></div><div class="color-swatch-info"><div class="color-swatch-name">Ash</div><div class="color-swatch-hex">#8a8a8a</div><div class="color-swatch-role">Placeholder text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c4c4c4"></div><div class="color-swatch-info"><div class="color-swatch-name">Stone</div><div class="color-swatch-hex">#c4c4c4</div><div class="color-swatch-role">Disabled foreground</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#be6464"></div><div class="color-swatch-info"><div class="color-swatch-name">Error</div><div class="color-swatch-hex">#be6464</div><div class="color-swatch-role">Inline form errors</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f0ad4e"></div><div class="color-swatch-info"><div class="color-swatch-name">Warning</div><div class="color-swatch-hex">#f0ad4e</div><div class="color-swatch-role">Amber alert</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8dc572"></div><div class="color-swatch-info"><div class="color-swatch-name">Success</div><div class="color-swatch-hex">#8dc572</div><div class="color-swatch-role">Confirmation</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#337ab7"></div><div class="color-swatch-info"><div class="color-swatch-name">Info</div><div class="color-swatch-hex">#337ab7</div><div class="color-swatch-role">Informational chips</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font); font-size:56px; font-weight:700; line-height:0.95; text-transform:uppercase;">Display XL</div><div class="type-meta">Display XL -- 56px / 700 / 0.95 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:40px; font-weight:700; line-height:0.95; text-transform:uppercase;">Display LG</div><div class="type-meta">Display LG -- 40px / 700 / 0.95 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:32px; font-weight:700; line-height:0.95; text-transform:uppercase;">Display MD</div><div class="type-meta">Display MD -- 32px / 700 / 0.95 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:24px; font-weight:700; line-height:0.95;">Heading LG</div><div class="type-meta">Heading LG -- 24px / 700 / 0.95 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:20px; font-weight:700; line-height:0.95;">Heading MD</div><div class="type-meta">Heading MD -- 20px / 700 / 0.95 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:18px; font-weight:700; line-height:1.0;">Heading SM</div><div class="type-meta">Heading SM -- 18px / 700 / 1.0 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:19.2px; font-weight:600; line-height:1.3;">Subtitle -- lead paragraph and hero subtitle text</div><div class="type-meta">Subtitle -- 19.2px / 600 / 1.3 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:18px; font-weight:400; line-height:1.5;">Body LG -- Renault pairs a modernised flat diamond with a stark black-and-white canvas and a single Sunlight Yellow accent.</div><div class="type-meta">Body LG -- 18px / 400 / 1.5 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:16px; font-weight:400; line-height:1.4;">Body MD -- Default body and form-field copy across the system.</div><div class="type-meta">Body MD -- 16px / 400 / 1.4 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:14px; font-weight:400; line-height:1.57;">Body SM -- captions and metadata beneath vehicle cards.</div><div class="type-meta">Body SM -- 14px / 400 / 1.57 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:14.4px; font-weight:700; letter-spacing:0.144px; line-height:1.0;">Button MD -- DEFAULT CTA LABEL</div><div class="type-meta">Button MD -- 14.4px / 700 / 1.0 / 0.144px / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:12px; font-weight:400; line-height:1.4;">Caption -- footer disclosure and regulatory text.</div><div class="type-meta">Caption -- 12px / 400 / 1.4 / 0 / NouvelR</div></div>
+  <div class="type-sample"><div style="font-family:var(--font); font-size:10px; font-weight:700; line-height:1.45; text-transform:uppercase;">Overline -- short uppercase label</div><div class="type-meta">Overline -- 10px / 700 / 1.45 / 0 / NouvelR</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Hesapla</a><div class="button-label">Primary Yellow</div></div>
+    <div class="button-item"><a class="btn-secondary-dark" href="#">Detayları Gör</a><div class="button-label">Secondary Dark</div></div>
+    <div class="button-item"><a class="btn-outline-dark" href="#">Modeller</a><div class="button-label">Outline (on light)</div></div>
+    <div class="button-item"><a class="btn-pill" href="#">Servis &amp; randevu</a><div class="button-label">Sub-nav Pill</div></div>
+    <div class="button-item"><button class="btn-icon-square">&#8250;</button><div class="button-label">Icon Square</div></div>
+    <div class="button-item"><a class="btn-primary" href="#" style="background:var(--primary-deep);">Pressed</a><div class="button-label">Primary Pressed</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Dark)</div>
+  <h2 class="section-title">Cards on Dark Background</h2>
+  <div class="card-grid">
+    <div class="card card-dark">
+      <div class="card-body">
+        <h3>Scénic E-Tech</h3>
+        <div class="card-sub" style="color:var(--on-dark-mute);">E-TECH 100% elektrikli</div>
+        <p>Full-bleed storytelling tile on black canvas. Lifestyle and commercial-vehicle narratives live here.</p>
+        <a class="card-link" href="#">İncele</a>
+      </div>
+    </div>
+    <div class="card card-dark" style="background:var(--surface-deep);">
+      <div class="card-body">
+        <h3>Austral</h3>
+        <div class="card-sub" style="color:var(--on-dark-mute);">Hybrid SUV</div>
+        <p>An inset card steps up one level to Surface Deep (#111) against the black band.</p>
+        <a class="card-link" href="#">İncele</a>
+      </div>
+    </div>
+    <div class="card card-dark">
+      <div class="card-body">
+        <h3>Mégane</h3>
+        <div class="card-sub" style="color:var(--on-dark-mute);">E-TECH elektrikli</div>
+        <p>Square corners, no shadow. Depth is expressed through colour blocking, not elevation.</p>
+        <a class="card-link" href="#">İncele</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-soft">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Light)</div>
+  <h2 class="section-title">Vehicle Cards &amp; Configurator</h2>
+  <div class="card-grid" style="margin-bottom:40px;">
+    <div class="card">
+      <div class="card-photo"><div class="card-photo-silhouette"></div><span class="badge-new">YENİ</span></div>
+      <div class="card-body">
+        <h3>Renault 5</h3>
+        <div class="card-sub">E-TECH 100% elektrikli</div>
+        <p>Photography full-bleed inside an outlined card, copy stacked beneath — never overlaid.</p>
+        <a class="card-link" href="#">Keşfet</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-photo"><div class="card-photo-silhouette"></div></div>
+      <div class="card-body">
+        <h3>Clio</h3>
+        <div class="card-sub">Hybrid</div>
+        <p>Vehicle range card. 1px solid black outline, square geometry, shadow-free.</p>
+        <a class="card-link" href="#">Keşfet</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-photo"><div class="card-photo-silhouette"></div></div>
+      <div class="card-body">
+        <h3>Captur</h3>
+        <div class="card-sub">E-TECH full hybrid</div>
+        <p>Vehicle name in Heading MD, variant subtitle in Body SM, single trailing action.</p>
+        <a class="card-link" href="#">Keşfet</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="config-card">
+    <div class="config-title">Konfigüratör</div>
+    <div class="config-sub">Renk seçenekleri — white card, yellow accent dots</div>
+    <div class="config-row">
+      <span class="config-row-label">Renk seçimi</span>
+      <div class="config-swatches">
+        <span class="config-swatch dot-yellow is-active"></span>
+        <span class="config-swatch dot-black"></span>
+        <span class="config-swatch"></span>
+      </div>
+    </div>
+    <div class="config-row">
+      <span class="config-row-label">Versiyon seçimi</span>
+      <a class="btn-pill" href="#">techno</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Ad Soyad</label><input class="form-input" type="text" placeholder="Adınızı girin"><div class="form-state-label">Default — single bottom hairline</div></div>
+  <div class="form-group"><label class="form-label">E-posta</label><input class="form-input form-input--focus" type="text" value="ad@ornek.com"><div class="form-state-label">Focus — thicker black bottom border</div></div>
+  <div class="form-group"><label class="form-label">Telefon</label><input class="form-input form-input--error" type="text" value="0555"><div class="form-state-label is-error">Error — desaturated warm red</div></div>
+  <div class="form-group"><label class="form-label">Mesaj</label><textarea class="form-textarea" placeholder="Talebinizi yazın..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16 md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">20 lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32 xxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:40px"></div><div class="spacing-value">40 xxxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:80px"></div><div class="spacing-value">80 section</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px</div><div class="radius-context">Tiles, cards, banners</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px</div><div class="radius-context">Buttons (xs)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:3px"></div><div class="radius-label">3px</div><div class="radius-context">Tab panels, chips (sm)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div><div class="radius-context">Form labels, tags (md)</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:46px"></div><div class="radius-label">46px</div><div class="radius-context">Pills, badges</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">9999px</div><div class="radius-context">Swatches, dots (full)</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No shadow, no border</div></div>
+    <div class="elevation-card" style="border:1px solid var(--hairline-strong);"><div class="elevation-label">Level 1: Outline</div><div class="elevation-desc">1px solid black</div></div>
+    <div class="elevation-card" style="background:var(--surface-soft); border:1px solid var(--canvas); box-shadow:0 0 0 1px var(--hairline);"><div class="elevation-label">Level 2: Colour-blocked</div><div class="elevation-desc">Surface shift (#f7f7f7)</div></div>
+    <div class="elevation-card" style="background:var(--surface-dark); color:var(--on-dark);"><div class="elevation-label" style="color:var(--on-dark);">Level 3: Dark inversion</div><div class="elevation-desc" style="color:var(--on-dark-mute);">Card swaps to #000</div></div>
+    <div class="elevation-card" style="box-shadow:0 2px 4px rgba(0,0,0,0.1);"><div class="elevation-label">Subtle shadow</div><div class="elevation-desc">10% / 2–4px (sticky bar)</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://renault.com.tr/">renault.com.tr</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

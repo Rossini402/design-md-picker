@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Nintendo 2001 (Dark)</title>
+<style>
+  :root {
+    --primary: #e60012;
+    --signal: #f68d1f;
+    --amber: #ecab37;
+    --nav-gold: #e48600;
+    --canvas: #7a8aba;
+    --canvas-soft: #9fbee7;
+    --lavender: #acace7;
+    --ice: #c0d5e6;
+    --periwinkle: #8ba1d4;
+    --chrome-indigo: #3d4f97;
+    --muted-indigo: #60619c;
+    --platinum: #dedede;
+    --surface: #ffffff;
+    --carbon: #21242e;
+    --hairline: #5a5f8c;
+    --ink: #21242e;
+    --ink-soft: #3d4f97;
+    --on-primary: #ffffff;
+    --systems-teal: #206479;
+    --games-red: #a7282b;
+    --error: #e60012;
+
+    /* dark-mode derived surfaces — carbon family */
+    --bg: #16181f;
+    --slab: #21242e;
+    --slab-2: #2a2e3a;
+    --slab-3: #333949;
+    --text: #d7ddf0;
+    --text-soft: #9fa6c4;
+    --halftone: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1.4px);
+
+    --font-display: 'Arial Black', 'Archivo Black', Arial, Helvetica, sans-serif;
+    --font-ui: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background-color: var(--bg);
+    background-image: var(--halftone);
+    background-size: 5px 5px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 12px; font-weight: 400; line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  /* NAV — carbon command slab */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 12px; min-height: 28px;
+    background-color: #0e1016;
+    background-image: var(--halftone);
+    background-size: 4px 4px;
+    border-bottom: 2px solid #000;
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 900; color: var(--primary);
+    background: var(--surface); padding: 2px 14px; border-radius: 9999px;
+    text-decoration: none; letter-spacing: 0.5px;
+    border: 1px solid var(--chrome-indigo);
+  }
+  .nav-links { display: flex; gap: 18px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 700; color: var(--nav-gold);
+    text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px;
+    transition: color 0.1s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+  .nav-cta {
+    display: inline-block; background: var(--amber); color: var(--carbon);
+    padding: 4px 12px; border-radius: 2px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    text-decoration: none;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    border-bottom: 2px solid #b07f1a;
+  }
+  .nav-cta:hover { background: var(--nav-gold); }
+
+  /* DARK MODE BADGE */
+  .dark-badge {
+    position: fixed; top: 14px; right: 14px; z-index: 200;
+    background: var(--amber); color: var(--carbon);
+    font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 2px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* SUBNAV strip */
+  .subnav {
+    display: flex; gap: 16px; padding: 4px 12px;
+    background: #1a1d26; color: var(--text-soft);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--chrome-indigo);
+  }
+
+  /* HERO — carbon field with chrome-indigo glow */
+  .hero {
+    padding: 64px 24px; text-align: center;
+    background:
+      var(--halftone),
+      radial-gradient(ellipse at 50% 0%, rgba(61,79,151,0.55) 0%, rgba(33,36,46,0) 60%),
+      linear-gradient(180deg, #20243a 0%, #16181f 100%);
+    background-size: 5px 5px, cover, cover;
+    border-bottom: 2px solid var(--chrome-indigo);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 44px; font-weight: 900; line-height: 1;
+    letter-spacing: 0; color: var(--canvas-soft); margin-bottom: 16px;
+    -webkit-text-stroke: 2px #000;
+    text-shadow: 3px 3px 0 #000, 0 0 18px rgba(228,134,0,0.35);
+    text-transform: uppercase;
+  }
+  .hero p {
+    font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--text);
+    max-width: 560px; margin: 0 auto 24px;
+  }
+  .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-submit {
+    display: inline-block; background: var(--signal); color: var(--on-primary);
+    padding: 8px 22px; border-radius: 2px; border: none;
+    font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    text-decoration: none; cursor: pointer;
+    border-top: 1px solid rgba(255,255,255,0.55);
+    border-bottom: 2px solid #c46d12;
+  }
+  .btn-submit:hover { background: #ffa033; }
+  .btn-secondary {
+    display: inline-block; background: var(--amber); color: var(--carbon);
+    padding: 8px 18px; border-radius: 2px; border: none;
+    font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    text-decoration: none; cursor: pointer;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    border-bottom: 2px solid #b07f1a;
+  }
+  .btn-secondary:hover { background: var(--nav-gold); }
+
+  /* SECTIONS */
+  .section { padding: 40px 24px; max-width: 880px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+    color: var(--amber); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;
+  }
+  .section-title {
+    font-family: var(--font-display); font-size: 28px; font-weight: 900; line-height: 1;
+    letter-spacing: 0; margin-bottom: 24px; text-transform: uppercase; color: var(--canvas-soft);
+    text-shadow: 2px 2px 0 #000;
+  }
+  .section-divider { border: none; border-top: 2px solid #000; border-bottom: 1px solid var(--chrome-indigo); margin: 0; }
+
+  /* lighter periwinkle command section (inverted) */
+  .section-dark {
+    background: linear-gradient(180deg, var(--periwinkle) 0%, var(--canvas) 100%);
+    color: var(--ink); padding: 40px 24px;
+    border-top: 1px solid rgba(255,255,255,0.3); border-bottom: 2px solid var(--chrome-indigo);
+  }
+  .section-dark .section-inner { max-width: 880px; margin: 0 auto; }
+  .section-dark .section-label { color: var(--ink-soft); }
+  .section-dark .section-title { color: var(--ink); text-shadow: 2px 2px 0 var(--canvas-soft); }
+
+  /* mid carbon slab section */
+  .section-gray {
+    background-color: var(--slab);
+    background-image: var(--halftone);
+    background-size: 4px 4px;
+    padding: 40px 24px;
+    border-top: 1px solid var(--chrome-indigo); border-bottom: 2px solid #000;
+  }
+  .section-gray .section-inner { max-width: 880px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .color-swatch {
+    border-radius: 4px; overflow: hidden; background: var(--slab-2);
+    border: 1px solid #000;
+    border-top-color: var(--chrome-indigo);
+  }
+  .color-swatch-block { height: 64px; width: 100%; }
+  .color-swatch-info { padding: 8px 10px; }
+  .color-swatch-name { font-size: 11px; font-weight: 700; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); }
+  .color-swatch-hex { font-size: 11px; color: var(--text-soft); font-family: ui-monospace, 'Courier New', monospace; }
+  .color-swatch-role { font-size: 10px; color: var(--text-soft); margin-top: 3px; }
+  .color-group-label {
+    font-size: 11px; font-weight: 700; color: var(--canvas-soft); text-transform: uppercase; letter-spacing: 0.5px;
+    margin: 20px 0 8px; background: #1a1d26; padding: 4px 8px; border-left: 3px solid var(--amber);
+  }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dotted var(--muted-indigo); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, 'Courier New', monospace; font-size: 11px; color: var(--text-soft); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 10px; font-weight: 400; color: var(--text-soft); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .btn-primary {
+    display: inline-block; background: var(--amber); color: var(--carbon);
+    padding: 8px 16px; border-radius: 2px; border: none;
+    font-family: var(--font-ui); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    text-decoration: none; cursor: pointer;
+    border-top: 1px solid rgba(255,255,255,0.55);
+    border-bottom: 2px solid #b07f1a;
+  }
+  .btn-primary-pressed { background: var(--nav-gold); border-bottom-color: #a35f00; }
+  .btn-icon-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 9999px;
+    background: var(--signal); color: var(--on-primary); border: none;
+    font-size: 12px; cursor: pointer;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    border-bottom: 2px solid #c46d12;
+  }
+  .btn-arrow-chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 2px;
+    background: var(--signal); color: var(--on-primary); border: none;
+    font-size: 11px; cursor: pointer;
+  }
+
+  /* CARDS / PANELS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .panel {
+    border-radius: 6px; padding: 16px;
+    background: var(--slab-2);
+    border: 1px solid #000;
+    border-top-color: var(--chrome-indigo); border-left-color: var(--chrome-indigo);
+  }
+  .panel-head {
+    background: #1a1d26; color: var(--amber);
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 6px 8px; margin: -16px -16px 12px; border-bottom: 1px solid var(--chrome-indigo);
+    border-radius: 6px 6px 0 0;
+  }
+  .panel h3 { font-family: var(--font-display); font-size: 16px; font-weight: 900; text-transform: uppercase; line-height: 1; margin-bottom: 8px; color: var(--canvas-soft); }
+  .panel p { font-size: 12px; color: var(--text); line-height: 1.4; }
+  .panel-link { font-size: 12px; font-weight: 700; color: var(--amber); text-decoration: none; margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; }
+  .panel-link:hover { text-decoration: underline; }
+
+  .panel-elevated { background: var(--slab-3); }
+  .panel-light {
+    background: var(--periwinkle); border-color: var(--chrome-indigo);
+    border-top-color: rgba(255,255,255,0.4);
+  }
+  .panel-light h3 { color: var(--carbon); }
+  .panel-light p { color: var(--ink); }
+  .panel-light .panel-head { background: var(--canvas); color: var(--ink); }
+  .panel-light .panel-link { color: var(--ink-soft); }
+
+  /* FORMS */
+  .form-panel {
+    background: var(--slab-2); border-radius: 6px; padding: 16px; max-width: 440px;
+    border: 1px solid #000; border-top-color: var(--chrome-indigo);
+  }
+  .form-panel-head {
+    background: #1a1d26; color: var(--amber); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px; padding: 6px 8px;
+    margin: -16px -16px 14px; border-radius: 6px 6px 0 0; border-bottom: 1px solid var(--chrome-indigo);
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .form-input {
+    width: 100%; background: #14161d; color: var(--text);
+    border: 1px solid var(--hairline); padding: 4px 6px; border-radius: 2px;
+    font-family: var(--font-ui); font-size: 12px; outline: none; height: 24px;
+  }
+  .form-input:focus, .form-input--focus { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(246,141,31,0.45); }
+  .form-input--error { border-color: var(--error); box-shadow: 0 0 0 2px rgba(230,0,18,0.45); }
+  .form-textarea {
+    width: 100%; min-height: 64px; background: #14161d; color: var(--text);
+    border: 1px solid var(--hairline); padding: 6px; border-radius: 2px;
+    font-family: var(--font-ui); font-size: 12px; resize: vertical; outline: none;
+  }
+  .form-state-label { font-size: 10px; color: var(--text-soft); margin-top: 3px; }
+  .dotted-divider { border: none; border-top: 1px dotted var(--muted-indigo); margin: 12px 0; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--signal); border-radius: 2px; margin-bottom: 6px; height: 28px; border-top: 1px solid rgba(255,255,255,0.5); border-bottom: 2px solid #c46d12; }
+  .spacing-value { font-family: ui-monospace, 'Courier New', monospace; font-size: 11px; font-weight: 700; color: var(--text-soft); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box {
+    width: 60px; height: 60px; margin-bottom: 6px;
+    background: linear-gradient(180deg, var(--chrome-indigo), #14161d);
+    border-top: 1px solid var(--muted-indigo);
+  }
+  .radius-label { font-family: ui-monospace, 'Courier New', monospace; font-size: 11px; font-weight: 700; color: var(--text-soft); }
+  .radius-context { font-size: 10px; color: var(--muted-indigo); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .elevation-card { background: var(--slab-2); border-radius: 4px; padding: 18px; text-align: center; color: var(--text); }
+  .elevation-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .elevation-desc { font-family: ui-monospace, 'Courier New', monospace; font-size: 10px; color: var(--text-soft); }
+
+  /* FOOTER */
+  .footer {
+    padding: 16px 24px; text-align: center;
+    background-color: #0e1016; background-image: var(--halftone); background-size: 4px 4px;
+    font-size: 10px; color: var(--text-soft);
+    border-top: 2px solid #000;
+  }
+  .footer .esrb { display: inline-block; background: var(--amber); color: var(--carbon); padding: 2px 8px; border-radius: 2px; font-weight: 700; margin-bottom: 6px; }
+  .footer a { color: var(--amber); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .nav-links { display: none; }
+    .subnav { display: none; }
+    .section { padding: 28px 16px; }
+    .section-dark, .section-gray { padding: 28px 16px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Games</a></li>
+    <li><a href="#typography">Systems</a></li>
+    <li><a href="#buttons">News</a></li>
+    <li><a href="#cards-dark">Nsider</a></li>
+    <li><a href="#forms">Downloads</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Game Finder</a>
+</nav>
+<div class="subnav">
+  <span>Parents</span><span>Customer Service</span><span>Corporate</span><span>Global</span><span>Privacy</span><span>Store</span><span>Contact</span>
+</div>
+<div class="dark-badge">Dark Mode</div>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Nintendo 2001</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+  <div class="hero-buttons">
+    <a class="btn-submit" href="#">Play It On &#9654;</a>
+    <a class="btn-secondary" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand &amp; Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e60012"></div><div class="color-swatch-info"><div class="color-swatch-name">Nintendo Red</div><div class="color-swatch-hex">#e60012</div><div class="color-swatch-role">Logo, alert</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f68d1f"></div><div class="color-swatch-info"><div class="color-swatch-name">Signal Orange</div><div class="color-swatch-hex">#f68d1f</div><div class="color-swatch-role">Forward / Submit</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ecab37"></div><div class="color-swatch-info"><div class="color-swatch-name">Amber</div><div class="color-swatch-hex">#ecab37</div><div class="color-swatch-role">Utility chips, badges</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e48600"></div><div class="color-swatch-info"><div class="color-swatch-name">Nav Gold</div><div class="color-swatch-hex">#e48600</div><div class="color-swatch-role">Nav menu words</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface — Periwinkle Chrome</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#7a8aba"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#7a8aba</div><div class="color-swatch-role">Primary body chrome</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8ba1d4"></div><div class="color-swatch-info"><div class="color-swatch-name">Periwinkle</div><div class="color-swatch-hex">#8ba1d4</div><div class="color-swatch-role">Raised mid panels</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#9fbee7"></div><div class="color-swatch-info"><div class="color-swatch-name">Pale Sky</div><div class="color-swatch-hex">#9fbee7</div><div class="color-swatch-role">Subnav, light insets</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#acace7"></div><div class="color-swatch-info"><div class="color-swatch-name">Pale Lavender</div><div class="color-swatch-hex">#acace7</div><div class="color-swatch-role">Home hero field</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c0d5e6"></div><div class="color-swatch-info"><div class="color-swatch-name">Pale Ice</div><div class="color-swatch-hex">#c0d5e6</div><div class="color-swatch-role">News hero field</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#dedede"></div><div class="color-swatch-info"><div class="color-swatch-name">Platinum</div><div class="color-swatch-hex">#dedede</div><div class="color-swatch-role">List rows, forms</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">White</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Content cards, fields</div></div></div>
+  </div>
+
+  <div class="color-group-label">Chrome Indigo &amp; Carbon</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3d4f97"></div><div class="color-swatch-info"><div class="color-swatch-name">Chrome Indigo</div><div class="color-swatch-hex">#3d4f97</div><div class="color-swatch-role">Bevel borders, tab edges</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#60619c"></div><div class="color-swatch-info"><div class="color-swatch-name">Muted Indigo</div><div class="color-swatch-hex">#60619c</div><div class="color-swatch-role">Inactive tabs, dividers</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#5a5f8c"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline</div><div class="color-swatch-hex">#5a5f8c</div><div class="color-swatch-role">Field borders</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#21242e"></div><div class="color-swatch-info"><div class="color-swatch-name">Carbon Navy</div><div class="color-swatch-hex">#21242e</div><div class="color-swatch-role">Native dark canvas</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic &amp; Page Tints</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e60012"></div><div class="color-swatch-info"><div class="color-swatch-name">Error / Alert</div><div class="color-swatch-hex">#e60012</div><div class="color-swatch-role">Validation, destructive</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#206479"></div><div class="color-swatch-info"><div class="color-swatch-name">Systems Teal</div><div class="color-swatch-hex">#206479</div><div class="color-swatch-role">Systems hero circuit field</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#a7282b"></div><div class="color-swatch-info"><div class="color-swatch-name">Games Red</div><div class="color-swatch-hex">#a7282b</div><div class="color-swatch-role">Games racing hero</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:44px; font-weight:900; line-height:1; text-transform:uppercase; color:var(--canvas-soft); -webkit-text-stroke:2px #000; text-shadow:3px 3px 0 #000;">Display</div><div class="type-meta">Display -- 44px / 900 / 1 / 0 / Arial Black (outlined + shadow)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-ui); font-size:15px; font-weight:700; line-height:1.3;">Hero Tagline -- Gorgeous graphics, great sound, all-out fun.</div><div class="type-meta">Hero Tagline -- 15px / 700 / 1.3 / 0 / Arial</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-ui); font-size:13px; font-weight:700; line-height:1; text-transform:uppercase; letter-spacing:0.5px; color:var(--nav-gold);">Nav Link -- Games Systems News</div><div class="type-meta">Nav Link -- 13px / 700 / 1 / 0.5px / Arial uppercase</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-ui); font-size:11px; font-weight:700; line-height:1.1; text-transform:uppercase; letter-spacing:0.5px;">UI Label -- Official News / Player's Poll</div><div class="type-meta">UI Label -- 11px / 700 / 1.1 / 0.5px / Arial uppercase</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-ui); font-size:12px; font-weight:700; line-height:1.4; color:var(--amber);">Link -- Read More about the latest features</div><div class="type-meta">Link -- 12px / 700 / 1.4 / 0 / Arial Bold</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-ui); font-size:12px; font-weight:400; line-height:1.4;">Body -- Descriptions, poll text, and info-box copy stay small and quiet so the chrome labels carry hierarchy.</div><div class="type-meta">Body -- 12px / 400 / 1.4 / 0 / Arial</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-ui); font-size:10px; font-weight:400; line-height:1.3; color:var(--text-soft);">Micro -- &copy;1997-2001 Nintendo. Footer copyright, calendar cells, fine print.</div><div class="type-meta">Micro -- 10px / 400 / 1.3 / 0 / Arial</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Code Bank</a><div class="button-label">Primary (Amber)</div></div>
+    <div class="button-item"><a class="btn-primary btn-primary-pressed" href="#">Go</a><div class="button-label">Primary Pressed</div></div>
+    <div class="button-item"><a class="btn-submit" href="#">Submit</a><div class="button-label">Submit (Signal)</div></div>
+    <div class="button-item"><a class="btn-secondary" href="#">&#9776; Login</a><div class="button-label">Secondary (Amber)</div></div>
+    <div class="button-item"><button class="btn-icon-arrow">&#9654;</button><div class="button-label">Icon Arrow</div></div>
+    <div class="button-item"><button class="btn-arrow-chip">&#9656;</button><div class="button-label">Arrow Chip</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Chrome)</div>
+  <h2 class="section-title">Cards on Periwinkle Chrome</h2>
+  <div class="card-grid">
+    <div class="panel panel-light">
+      <div class="panel-head">Official News</div>
+      <h3>Game Boy Advance</h3>
+      <p>The next-generation handheld arrives. 32-bit power, a brilliant screen, and your favorite games on the go.</p>
+      <a class="panel-link" href="#">Read More <span class="btn-arrow-chip">&#9656;</span></a>
+    </div>
+    <div class="panel panel-light">
+      <div class="panel-head">Player's Poll</div>
+      <h3>Nintendo 64</h3>
+      <p>Vote for your favorite system. The poll panel rides one step brighter than canvas for elevation.</p>
+      <a class="panel-link" href="#">Read More <span class="btn-arrow-chip">&#9656;</span></a>
+    </div>
+    <div class="panel panel-light">
+      <div class="panel-head">Featured Sites</div>
+      <h3>Pokemon</h3>
+      <p>Explore the official sites, featured tiles, and promo cards built from the same beveled chrome.</p>
+      <a class="panel-link" href="#">Read More <span class="btn-arrow-chip">&#9656;</span></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-gray">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Carbon)</div>
+  <h2 class="section-title">Cards on Carbon Command Layer</h2>
+  <div class="card-grid">
+    <div class="panel">
+      <div class="panel-head">Login</div>
+      <h3>Nsider</h3>
+      <p>Sign in to your Nintendo account for member newsletters, polls, and the Code Bank vault.</p>
+      <a class="panel-link" href="#">Read More <span class="btn-arrow-chip">&#9656;</span></a>
+    </div>
+    <div class="panel panel-elevated">
+      <div class="panel-head">Subscribe</div>
+      <h3>Newsletter</h3>
+      <p>Get the latest game release dates, system updates, and player's choice picks delivered to your inbox.</p>
+      <a class="panel-link" href="#">Read More <span class="btn-arrow-chip">&#9656;</span></a>
+    </div>
+    <div class="panel">
+      <div class="panel-head">Help</div>
+      <h3>Support</h3>
+      <p>Technical help, store locator, and customer service for every Nintendo system and game.</p>
+      <a class="panel-link" href="#">Read More <span class="btn-arrow-chip">&#9656;</span></a>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-panel">
+    <div class="form-panel-head">&#9776; Log In</div>
+    <div class="form-group"><label class="form-label">Username</label><input class="form-input" type="text" placeholder="Click to choose"><div class="form-state-label">Default</div></div>
+    <div class="form-group"><label class="form-label">Password</label><input class="form-input form-input--focus" type="password" value="mypassword123"><div class="form-state-label">Focus (signal ring)</div></div>
+    <hr class="dotted-divider">
+    <div class="form-group"><label class="form-label">E-mail</label><input class="form-input form-input--error" type="text" value="invalid@"><div class="form-state-label">Error (red ring)</div></div>
+    <div class="form-group"><label class="form-label">Comments</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+    <a class="btn-submit" href="#">Submit</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2 xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16 lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32 xxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48 section</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px</div><div class="radius-context">none — chrome / chamfer</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px</div><div class="radius-context">xs — buttons, fields</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div><div class="radius-context">sm — tiles, rows</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-label">6px</div><div class="radius-context">md — panels, hero</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:10px"></div><div class="radius-label">10px</div><div class="radius-context">lg — outer / bubble</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">full</div><div class="radius-context">logo, radio, arrow</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="background:#14161d; border-top:1px solid var(--chrome-indigo); border-left:1px solid var(--chrome-indigo);"><div class="elevation-label">0 — Inset</div><div class="elevation-desc">Recessed into carbon</div></div>
+    <div class="elevation-card" style="background:var(--slab-2); border-top:1px solid var(--chrome-indigo); border-bottom:2px solid #000;"><div class="elevation-label">1 — Plate</div><div class="elevation-desc">Top highlight + dark line</div></div>
+    <div class="elevation-card" style="background:var(--amber); color:var(--carbon); border-top:1px solid rgba(255,255,255,0.55); border-bottom:2px solid #b07f1a;"><div class="elevation-label">2 — Raised Chip</div><div class="elevation-desc">Bright top + hard shadow</div></div>
+    <div class="elevation-card" style="background-color:#0e1016; background-image:var(--halftone); background-size:4px 4px; color:var(--canvas-soft); border:1px solid #000;"><div class="elevation-label" style="color:var(--amber);">3 — Command Slab</div><div class="elevation-desc" style="color:var(--canvas-soft);">Carbon + halftone grille</div></div>
+    <div class="elevation-card" style="box-shadow:0 0 0 2px var(--signal);"><div class="elevation-label">Focus</div><div class="elevation-desc">2px Signal Orange ring</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="esrb">ESRB — Privacy Certified</div><br>
+  Generated from <a href="https://nintendo.com/">nintendo.com (2001)</a> DESIGN.md -- awesome-design-md<br>
+  &copy;1997-2001 Nintendo
+</footer>
+
+</body>
+</html>

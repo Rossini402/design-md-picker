@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: BMW M (Dark)</title>
+<style>
+  :root {
+    --primary: #ffffff;
+    --ink: #ffffff;
+    --body: #bbbbbb;
+    --body-strong: #e6e6e6;
+    --muted: #7e7e7e;
+    --hairline: #2e2e2e;
+    --hairline-strong: #1a1a1a;
+    --canvas: #000000;
+    --surface-card: #121212;
+    --surface-elevated: #1c1c1c;
+    --surface-soft: #060606;
+    --on-primary: #000000;
+    --on-dark: #ffffff;
+    --m-blue-light: #0066b1;
+    --m-blue-dark: #1c69d4;
+    --m-red: #e22718;
+    --bmw-blue: #1c69d4;
+    --electric-blue: #0653b6;
+    --carbon-gray: #232323;
+    --warning: #f4b400;
+    --success: #0fa336;
+    --font-display: 'BMW Type Next Latin', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-text: 'BMW Type Next Latin Light', 'BMW Type Next Latin', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --m-stripe: linear-gradient(90deg, #0066b1 0%, #0066b1 33.33%, #1c69d4 33.33%, #1c69d4 66.66%, #e22718 66.66%, #e22718 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--body);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 300; line-height: 1.5;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* M STRIPE */
+  .m-stripe { height: 4px; width: 100%; background: var(--m-stripe); border: none; }
+  .m-stripe-short { height: 4px; width: 80px; background: var(--m-stripe); }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--on-dark); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-brand .m-mark { width: 28px; height: 14px; background: var(--m-stripe); display: inline-block; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-family: var(--font-display); font-size: 14px; font-weight: 400; color: var(--body); text-decoration: none; letter-spacing: 0.5px; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--on-dark); }
+  .nav-cta {
+    display: inline-block; background: transparent; color: var(--on-dark);
+    padding: 10px 20px; border-radius: 0; border: 1px solid var(--on-dark);
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    text-decoration: none; transition: background 0.15s, color 0.15s;
+  }
+  .nav-cta:hover { background: var(--on-dark); color: var(--canvas); }
+
+  /* DARK MODE BADGE */
+  .dark-badge {
+    position: fixed; top: 16px; right: 16px; z-index: 200;
+    background: var(--m-stripe); color: #ffffff;
+    font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 0;
+  }
+
+  /* HERO */
+  .hero { padding: 96px 32px 80px; text-align: left; background: var(--canvas); max-width: 1440px; margin: 0 auto; }
+  .hero .m-stripe-short { margin-bottom: 32px; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 80px; font-weight: 700; line-height: 1;
+    letter-spacing: -0.5px; color: var(--ink); margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero p { font-family: var(--font-text); font-size: 20px; font-weight: 300; line-height: 1.5; letter-spacing: 0; color: var(--body); max-width: 640px; margin: 0 0 40px; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; background: var(--canvas); color: var(--on-dark);
+    padding: 16px 32px; height: 48px; border-radius: 0; border: 1px solid var(--on-dark);
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .btn-primary:hover { background: var(--on-dark); color: var(--canvas); }
+  .btn-outline {
+    display: inline-block; background: transparent; color: var(--on-dark);
+    padding: 16px 32px; height: 48px; border-radius: 0;
+    border: 1px solid var(--on-dark);
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .btn-outline:hover { background: var(--on-dark); color: var(--canvas); }
+
+  /* SECTIONS */
+  .section { padding: 96px 32px; max-width: 1440px; margin: 0 auto; }
+  .section-label { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; letter-spacing: 1.5px; }
+  .section-title { font-family: var(--font-display); font-size: 56px; font-weight: 700; line-height: 1.05; letter-spacing: -0.5px; margin-bottom: 40px; color: var(--ink); text-transform: uppercase; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+
+  /* SOFT SECTION */
+  .section-soft { background: var(--surface-soft); padding: 96px 32px; }
+  .section-soft .section-inner { max-width: 1440px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 0; overflow: hidden; background: var(--surface-card); box-shadow: 0 0 0 1px var(--hairline); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 12px 14px; }
+  .color-swatch-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; margin-bottom: 3px; letter-spacing: 0.3px; color: var(--ink); text-transform: uppercase; }
+  .color-swatch-hex { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .color-group-label { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--body-strong); letter-spacing: 1.5px; text-transform: uppercase; margin: 32px 0 12px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 10px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-family: var(--font-text); font-size: 12px; font-weight: 300; color: var(--muted); margin-top: 10px; }
+  .btn-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 9999px;
+    background: var(--surface-card); color: var(--on-dark); border: none;
+    font-size: 16px; cursor: pointer;
+  }
+  .btn-text-link {
+    display: inline-block; background: transparent; color: var(--on-dark);
+    font-family: var(--font-display); font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .card { background: var(--surface-card); border-radius: 0; padding: 24px; transition: background 0.3s; }
+  .card-photo { height: 160px; background: linear-gradient(135deg, #121212 0%, #232323 100%); margin: -24px -24px 20px; display: flex; align-items: flex-end; padding: 16px; }
+  .card-tag { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--body); text-transform: uppercase; letter-spacing: 1.5px; }
+  .card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: 0; line-height: 1.3; margin-bottom: 8px; color: var(--ink); text-transform: uppercase; }
+  .card p { font-family: var(--font-text); font-size: 14px; font-weight: 300; color: var(--body); line-height: 1.5; }
+  .card-link { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--on-dark); text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; margin-top: 16px; display: inline-block; }
+  .card-link:hover { color: var(--m-blue-dark); }
+
+  .card-canvas { background: var(--canvas); box-shadow: 0 0 0 1px var(--hairline); }
+  .card-elevated { background: var(--surface-elevated); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 24px; max-width: 440px; }
+  .form-label { display: block; font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .form-input {
+    width: 100%; background: var(--surface-card); color: var(--on-dark);
+    border: 1px solid var(--hairline); padding: 12px 16px; height: 48px; border-radius: 0;
+    font-family: var(--font-text); font-size: 16px; font-weight: 300; outline: none;
+    letter-spacing: 0; transition: border-color 0.15s;
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .form-input:focus { border-color: var(--on-dark); border-width: 1px; }
+  .form-input--focus { border-color: var(--on-dark); }
+  .form-input--error { border-color: var(--m-red); }
+  .form-textarea {
+    width: 100%; min-height: 96px; background: var(--surface-card); color: var(--on-dark);
+    border: 1px solid var(--hairline); padding: 12px 16px; border-radius: 0;
+    font-family: var(--font-text); font-size: 16px; font-weight: 300; resize: vertical; outline: none;
+    letter-spacing: 0;
+  }
+  .form-textarea::placeholder { color: var(--muted); }
+  .form-state-label { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--m-stripe); border-radius: 0; margin-bottom: 8px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--muted); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--surface-elevated); box-shadow: 0 0 0 1px var(--hairline); margin-bottom: 8px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .radius-context { font-size: 10px; color: var(--muted); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .elevation-card { background: var(--surface-card); border-radius: 0; padding: 24px; text-align: center; }
+  .elevation-label { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; color: var(--ink); }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--muted); }
+
+  /* FOOTER */
+  .footer { padding: 64px 32px; text-align: left; background: var(--canvas); font-family: var(--font-text); font-size: 14px; font-weight: 300; color: var(--body); border-top: 1px solid var(--hairline); }
+  .footer .m-stripe-short { margin-bottom: 24px; }
+  .footer a { color: var(--muted); text-decoration: none; }
+  .footer a:hover { color: var(--on-dark); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 48px; }
+    .section-title { font-size: 36px; }
+    .nav-links { display: none; }
+    .section { padding: 64px 20px; }
+    .section-soft { padding: 64px 20px; }
+    .hero { padding: 64px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#"><span class="m-mark"></span>BMW M</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Configure</a>
+</nav>
+<div class="dark-badge">Dark Mode</div>
+
+<section class="hero">
+  <div class="m-stripe-short"></div>
+  <h1>Design System<br>Inspired by BMW M</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized in the language of motorsport engineering.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="#">Explore</a>
+    <a class="btn-outline" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="m-stripe">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">M Tricolor &amp; Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0066b1"></div><div class="color-swatch-info"><div class="color-swatch-name">M Blue Light</div><div class="color-swatch-hex">#0066b1</div><div class="color-swatch-role">First stripe stop</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1c69d4"></div><div class="color-swatch-info"><div class="color-swatch-name">M Blue Dark</div><div class="color-swatch-hex">#1c69d4</div><div class="color-swatch-role">Middle stripe / BMW blue</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e22718"></div><div class="color-swatch-info"><div class="color-swatch-name">M Red</div><div class="color-swatch-hex">#e22718</div><div class="color-swatch-role">Third stripe stop</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0653b6"></div><div class="color-swatch-info"><div class="color-swatch-name">Electric Blue</div><div class="color-swatch-hex">#0653b6</div><div class="color-swatch-role">M xDrive electric accent</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface (Deepened)</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Pure-black page floor</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#060606"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Soft</div><div class="color-swatch-hex">#060606</div><div class="color-swatch-role">Spec cells, strips</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#121212"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Card</div><div class="color-swatch-hex">#121212</div><div class="color-swatch-role">Cards, icon buttons</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1c1c1c"></div><div class="color-swatch-info"><div class="color-swatch-name">Surface Elevated</div><div class="color-swatch-hex">#1c1c1c</div><div class="color-swatch-role">Nested cards</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#232323"></div><div class="color-swatch-info"><div class="color-swatch-name">Carbon Gray</div><div class="color-swatch-hex">#232323</div><div class="color-swatch-role">Technical-spec cards</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink / On Dark</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Headlines, primary text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e6e6e6"></div><div class="color-swatch-info"><div class="color-swatch-name">Body Strong</div><div class="color-swatch-hex">#e6e6e6</div><div class="color-swatch-role">Lead paragraph</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#bbbbbb"></div><div class="color-swatch-info"><div class="color-swatch-name">Body</div><div class="color-swatch-hex">#bbbbbb</div><div class="color-swatch-role">Running text</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#7e7e7e"></div><div class="color-swatch-info"><div class="color-swatch-name">Muted</div><div class="color-swatch-hex">#7e7e7e</div><div class="color-swatch-role">Footer links, captions</div></div></div>
+  </div>
+
+  <div class="color-group-label">Hairlines &amp; Semantic</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#2e2e2e"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline</div><div class="color-swatch-hex">#2e2e2e</div><div class="color-swatch-role">1px dividers, outlines</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1a1a1a"></div><div class="color-swatch-info"><div class="color-swatch-name">Hairline Strong</div><div class="color-swatch-hex">#1a1a1a</div><div class="color-swatch-role">Elevation-feel borders</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f4b400"></div><div class="color-swatch-info"><div class="color-swatch-name">Warning</div><div class="color-swatch-hex">#f4b400</div><div class="color-swatch-role">Technical warnings</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0fa336"></div><div class="color-swatch-info"><div class="color-swatch-name">Success</div><div class="color-swatch-hex">#0fa336</div><div class="color-swatch-role">Order confirmation</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:80px; font-weight:700; line-height:1; letter-spacing:-0.5px; text-transform:uppercase; color:var(--ink);">Display XL</div><div class="type-meta">Display XL -- 80px / 700 / 1.0 / 0 / BMW Type Next Latin -- Hero h1</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:56px; font-weight:700; line-height:1.05; letter-spacing:-0.5px; text-transform:uppercase; color:var(--ink);">Display LG</div><div class="type-meta">Display LG -- 56px / 700 / 1.05 / 0 / BMW Type Next Latin -- Section heads</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:40px; font-weight:700; line-height:1.1; letter-spacing:0; text-transform:uppercase; color:var(--ink);">Display MD</div><div class="type-meta">Display MD -- 40px / 700 / 1.1 / 0 / BMW Type Next Latin -- Model names</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:32px; font-weight:700; line-height:1.15; letter-spacing:0; text-transform:uppercase; color:var(--ink);">Display SM</div><div class="type-meta">Display SM -- 32px / 700 / 1.15 / 0 / BMW Type Next Latin -- Spec values</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:700; line-height:1.3; letter-spacing:0; text-transform:uppercase; color:var(--ink);">Title LG</div><div class="type-meta">Title LG -- 24px / 700 / 1.3 / 0 / BMW Type Next Latin -- Card titles</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:20px; font-weight:400; line-height:1.4; letter-spacing:0; color:var(--body-strong);">Title MD — Card sub-titles and lead paragraphs</div><div class="type-meta">Title MD -- 20px / 400 / 1.4 / 0 / BMW Type Next Latin</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:18px; font-weight:400; line-height:1.4; letter-spacing:0; color:var(--body-strong);">Title SM — Spec callouts and intro paragraphs</div><div class="type-meta">Title SM -- 18px / 400 / 1.4 / 0 / BMW Type Next Latin</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:14px; font-weight:700; line-height:1.3; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink);">Label Uppercase</div><div class="type-meta">Label Uppercase -- 14px / 700 / 1.3 / 1.5px / BMW Type Next Latin -- Tabs, inline labels</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:300; line-height:1.5; letter-spacing:0; color:var(--body);">Body MD — The all-new M delivers track-bred capability. Light-weight type keeps the page feeling European-engineered, never bombastic.</div><div class="type-meta">Body MD -- 16px / 300 (Light) / 1.5 / 0 / BMW Type Next Latin Light</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:300; line-height:1.5; letter-spacing:0; color:var(--body);">Body SM — Footer body, cookie consent, fine print. Light weight even for legal text.</div><div class="type-meta">Body SM -- 14px / 300 (Light) / 1.5 / 0 / BMW Type Next Latin Light</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:12px; font-weight:400; line-height:1.4; letter-spacing:0.5px; color:var(--muted);">Caption — Photo captions, image-credit lines</div><div class="type-meta">Caption -- 12px / 400 / 1.4 / 0.5px / BMW Type Next Latin</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-primary" href="#">Build Your M</a><div class="button-label">Primary (outline + canvas)</div></div>
+    <div class="button-item"><a class="btn-outline" href="#">Learn More</a><div class="button-label">Outline over Photo</div></div>
+    <div class="button-item"><button class="btn-icon">&#9654;</button><div class="button-label">Icon (full radius)</div></div>
+    <div class="button-item"><button class="btn-icon">&#8249;</button><div class="button-label">Carousel Arrow</div></div>
+    <div class="button-item"><a class="btn-text-link" href="#">View All Models &rarr;</a><div class="button-label">Text Link</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Cards on Canvas</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-photo"><span class="card-tag">Motorsport</span></div>
+      <h3>M4 GT3</h3>
+      <p>Engineered for the podium. The most successful customer racing platform, born from the DTM and refined on circuits worldwide.</p>
+      <a class="card-link" href="#">Explore &rarr;</a>
+    </div>
+    <div class="card card-elevated">
+      <div class="card-photo" style="background:linear-gradient(135deg,#1c1c1c 0%,#232323 100%);"><span class="card-tag">Models</span></div>
+      <h3>M5 Sedan</h3>
+      <p>Twin-turbo V8 power meets all-wheel-drive precision. The benchmark high-performance sedan, now with M xDrive.</p>
+      <a class="card-link" href="#">Explore &rarr;</a>
+    </div>
+    <div class="card card-canvas">
+      <div class="card-photo" style="background:linear-gradient(135deg,#060606 0%,#121212 100%);"><span class="card-tag">Magazine</span></div>
+      <h3>XM Label</h3>
+      <p>The most powerful M ever produced. A hybrid statement of design and performance from BMW M GmbH.</p>
+      <a class="card-link" href="#">Explore &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-soft">
+<section class="section-inner">
+  <div class="section-label">04 / Spec Cells</div>
+  <h2 class="section-title">Technical Specs</h2>
+  <div class="card-grid">
+    <div class="card" style="background:var(--surface-soft); box-shadow:0 0 0 1px var(--hairline);">
+      <div style="font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--ink); margin-bottom:8px;">3.3s</div>
+      <div style="font-family:var(--font-display); font-size:14px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--body);">0&ndash;100 km/h</div>
+    </div>
+    <div class="card" style="background:var(--surface-soft); box-shadow:0 0 0 1px var(--hairline);">
+      <div style="font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--ink); margin-bottom:8px;">617 hp</div>
+      <div style="font-family:var(--font-display); font-size:14px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--body);">Max Output</div>
+    </div>
+    <div class="card" style="background:var(--surface-soft); box-shadow:0 0 0 1px var(--hairline);">
+      <div style="font-family:var(--font-display); font-size:32px; font-weight:700; color:var(--ink); margin-bottom:8px;">305 km/h</div>
+      <div style="font-family:var(--font-display); font-size:14px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--body);">Top Speed</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">Default</div></div>
+  <div class="form-group"><label class="form-label">Postcode</label><input class="form-input form-input--focus" type="text" value="80788 MUNICH"><div class="form-state-label">Focus (white border)</div></div>
+  <div class="form-group"><label class="form-label">VIN</label><input class="form-input form-input--error" type="text" value="invalid"><div class="form-state-label">Error (M red border)</div></div>
+  <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us about your driving experience..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4 / xxs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8 / xs</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12 / sm</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16 / md</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24 / lg</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:40px"></div><div class="spacing-value">40 / xl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:64px"></div><div class="spacing-value">64 / xxl</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:96px"></div><div class="spacing-value">96 / section</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px / none</div><div class="radius-context">Buttons, cards, inputs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px / xs</div><div class="radius-context">Legal CTAs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px / sm</div><div class="radius-context">Toggle pills</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:6px"></div><div class="radius-label">6px / md</div><div class="radius-context">Dropdown items</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">full</div><div class="radius-context">Icon buttons, arrows</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation &amp; Depth</div>
+  <h2 class="section-title">Elevation</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="background:var(--canvas); border:1px solid var(--hairline);"><div class="elevation-label">Flat</div><div class="elevation-desc">No shadow, no border</div></div>
+    <div class="elevation-card" style="background:var(--canvas); box-shadow:0 0 0 1px var(--hairline);"><div class="elevation-label">Soft Hairline</div><div class="elevation-desc">1px #2e2e2e border</div></div>
+    <div class="elevation-card" style="background:var(--surface-card);"><div class="elevation-label">Card Surface</div><div class="elevation-desc">#121212 over canvas</div></div>
+    <div class="elevation-card" style="background:var(--surface-elevated);"><div class="elevation-label">Elevated</div><div class="elevation-desc">#1c1c1c nested</div></div>
+    <div class="elevation-card" style="background:var(--canvas); padding:0; overflow:hidden; box-shadow:0 0 0 1px var(--hairline);"><div style="height:4px; background:var(--m-stripe);"></div><div style="padding:24px;"><div class="elevation-label">M Stripe Divider</div><div class="elevation-desc">4px tricolor accent</div></div></div>
+  </div>
+</section>
+
+<hr class="m-stripe">
+
+<footer class="footer">
+  <div class="m-stripe-short"></div>
+  Generated from <a href="https://www.bmw-m.com/">bmw-m.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

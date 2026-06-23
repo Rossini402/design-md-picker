@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: Lamborghini (Light)</title>
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --pure-black: #000000;
+    --gold: #FFC000;
+    --gold-dark: #917300;
+    --gold-text: #FFCE3E;
+    --cyan: #29ABE2;
+    --teal: #1EAEDB;
+    --link-blue: #3860BE;
+    --charcoal: #202020;
+    --dark-iron: #181818;
+    --near-white: #F8F8F8;
+    --mist: #E6E6E6;
+    --smoke: #F5F5F5;
+    --graphite: #494949;
+    --ash: #7D7D7D;
+    --steel: #969696;
+    --slate: #666666;
+    --iron: #555555;
+    --shadow: #313131;
+    --white-50: rgba(255,255,255,0.5);
+    --white-70: rgba(255,255,255,0.7);
+    --overlay: rgba(0,0,0,0.7);
+    --font-display: 'LamboType', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    --font-text: 'LamboType', 'Open Sans', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--pure-black);
+    color: var(--white);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 400; line-height: 1.50;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+  }
+  .nav-brand { font-size: 14px; font-weight: 700; color: var(--white); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 12px; font-weight: 400; color: var(--white-70); text-decoration: none; text-transform: uppercase; letter-spacing: 0.96px; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    display: inline-block; background: var(--gold); color: var(--pure-black);
+    padding: 8px 18px; border-radius: 0; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.96px;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-dark); }
+
+  /* HERO */
+  .hero { padding: 140px 40px 120px; text-align: center; background: var(--pure-black); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 96px; font-weight: 400; line-height: 0.92;
+    text-transform: uppercase; color: var(--white); margin-bottom: 28px;
+  }
+  .hero p { font-size: 18px; font-weight: 400; line-height: 1.56; color: var(--ash); max-width: 620px; margin: 0 auto 40px; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-gold {
+    display: inline-block; background: var(--gold); color: var(--pure-black);
+    padding: 18px 32px; border-radius: 0; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.16px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-gold:hover { background: var(--gold-dark); }
+  .btn-ghost {
+    display: inline-block; background: transparent; color: var(--white);
+    padding: 16px 30px; border-radius: 0;
+    border: 1px solid var(--white-50); opacity: 0.85;
+    font-family: var(--font-text); font-size: 14.4px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.2px;
+    text-decoration: none; cursor: pointer; transition: background 0.15s, opacity 0.15s;
+  }
+  .btn-ghost:hover { background: var(--teal); opacity: 1; }
+
+  /* SECTIONS */
+  .section { padding: 56px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 500; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.96px; }
+  .section-title { font-family: var(--font-display); font-size: 54px; font-weight: 400; line-height: 1.19; text-transform: uppercase; margin-bottom: 36px; color: var(--white); }
+  .section-divider { border: none; border-top: 1px solid var(--charcoal); margin: 0; }
+
+  /* CHARCOAL SECTION */
+  .section-surface { background: var(--charcoal); padding: 56px 40px; }
+  .section-surface .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 0; overflow: hidden; background: var(--charcoal); box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+  .color-swatch-block { height: 76px; width: 100%; }
+  .color-swatch-info { padding: 12px 14px; }
+  .color-swatch-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--white); }
+  .color-swatch-hex { font-size: 12px; color: var(--steel); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--ash); margin-top: 4px; }
+  .color-group-label { font-size: 14px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.96px; margin: 28px 0 12px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid var(--charcoal); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--ash); margin-top: 10px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 400; color: var(--ash); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; }
+  .btn-white {
+    display: inline-block; background: var(--white); color: var(--charcoal);
+    padding: 16px 30px; border-radius: 0; border: none;
+    font-family: var(--font-text); font-size: 16px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.16px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-gray {
+    display: inline-block; background: var(--steel); color: var(--charcoal);
+    padding: 14px 26px; border-radius: 0; border: none;
+    font-family: var(--font-text); font-size: 14.4px; font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.14px;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-hex {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    background: transparent; color: var(--white); border: none;
+    font-size: 14px; cursor: pointer;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+    box-shadow: inset 0 0 0 1px var(--white);
+  }
+  .btn-badge {
+    display: inline-block; background: var(--steel); color: var(--white);
+    padding: 8px; border-radius: 2px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.96px;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card { background: var(--charcoal); border-radius: 0; padding: 36px 28px; transition: background 0.3s; }
+  .card:hover { background: var(--shadow); }
+  .card h3 { font-family: var(--font-display); font-size: 27px; font-weight: 400; line-height: 1.37; text-transform: uppercase; margin-bottom: 12px; color: var(--white); }
+  .card p { font-size: 16px; color: var(--ash); line-height: 1.50; }
+  .card-link { font-size: 14px; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; text-decoration: underline; margin-top: 16px; display: inline-block; transition: color 0.15s; }
+  .card-link:hover { color: var(--link-blue); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 22px; max-width: 420px; }
+  .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--gold); text-transform: uppercase; letter-spacing: 0.96px; margin-bottom: 8px; }
+  .form-input {
+    width: 100%; background: var(--pure-black); color: var(--white);
+    border: 1px solid var(--ash); padding: 14px 16px; border-radius: 0;
+    font-family: var(--font-text); font-size: 16px; outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-input::placeholder { color: var(--slate); }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input--focus { border-color: var(--gold); }
+  .form-input--error { border-color: var(--gold-dark); }
+  .form-textarea {
+    width: 100%; min-height: 88px; background: var(--pure-black); color: var(--white);
+    border: 1px solid var(--ash); padding: 14px 16px; border-radius: 0;
+    font-family: var(--font-text); font-size: 16px; resize: vertical; outline: none;
+  }
+  .form-textarea::placeholder { color: var(--slate); }
+  .form-state-label { font-size: 11px; color: var(--ash); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; }
+  .form-switch { width: 44px; height: 24px; background: var(--steel); border-radius: 20px; border: 1px solid #DDDDDD; position: relative; display: inline-block; }
+  .form-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; background: var(--white); border-radius: 50%; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--gold); border-radius: 0; margin-bottom: 8px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--ash); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--gold); margin-bottom: 8px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--white); }
+  .radius-context { font-size: 10px; color: var(--ash); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { border-radius: 0; padding: 28px; text-align: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .elevation-label { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; color: var(--white); }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--ash); }
+
+  /* FOOTER */
+  .footer { padding: 40px; text-align: center; background: var(--dark-iron); font-size: 12px; color: var(--ash); text-transform: uppercase; letter-spacing: 0.96px; }
+  .footer a { color: var(--gold); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 48px; }
+    .section-title { font-size: 36px; }
+    .nav-links { display: none; }
+    .section { padding: 40px 24px; }
+    .section-surface { padding: 40px 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Discover More</a>
+</nav>
+
+<section class="hero">
+  <h1>Design System<br>Inspired by Lamborghini</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized in total darkness.</p>
+  <div class="hero-buttons">
+    <a class="btn-gold" href="#">Discover More</a>
+    <a class="btn-ghost" href="#">Start Configuration</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Primary</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#FFC000"></div><div class="color-swatch-info"><div class="color-swatch-name">Lamborghini Gold</div><div class="color-swatch-hex">#FFC000</div><div class="color-swatch-role">Primary CTA buttons</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#FFFFFF"></div><div class="color-swatch-info"><div class="color-swatch-name">Pure White</div><div class="color-swatch-hex">#FFFFFF</div><div class="color-swatch-role">Headlines, nav, logo</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#000000; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12)"></div><div class="color-swatch-info"><div class="color-swatch-name">Absolute Black</div><div class="color-swatch-hex">#000000</div><div class="color-swatch-role">Page background, hero</div></div></div>
+  </div>
+
+  <div class="color-group-label">Secondary & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#917300"></div><div class="color-swatch-info"><div class="color-swatch-name">Dark Gold</div><div class="color-swatch-hex">#917300</div><div class="color-swatch-role">Gold button hover</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#FFCE3E"></div><div class="color-swatch-info"><div class="color-swatch-name">Gold Text</div><div class="color-swatch-hex">#FFCE3E</div><div class="color-swatch-role">Inline text accents</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#29ABE2"></div><div class="color-swatch-info"><div class="color-swatch-name">Cyan Pulse</div><div class="color-swatch-hex">#29ABE2</div><div class="color-swatch-role">Informational accent</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3860BE"></div><div class="color-swatch-info"><div class="color-swatch-name">Link Blue</div><div class="color-swatch-hex">#3860BE</div><div class="color-swatch-role">Universal link hover</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1EAEDB"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal Action</div><div class="color-swatch-hex">#1EAEDB</div><div class="color-swatch-role">Ghost button hover</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface & Background</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#181818"></div><div class="color-swatch-info"><div class="color-swatch-name">Dark Iron</div><div class="color-swatch-hex">#181818</div><div class="color-swatch-role">Footer, deep sections</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#202020"></div><div class="color-swatch-info"><div class="color-swatch-name">Charcoal</div><div class="color-swatch-hex">#202020</div><div class="color-swatch-role">Cards, panels</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#F8F8F8"></div><div class="color-swatch-info"><div class="color-swatch-name">Near White</div><div class="color-swatch-hex">#F8F8F8</div><div class="color-swatch-role">Light-mode content</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#E6E6E6"></div><div class="color-swatch-info"><div class="color-swatch-name">Mist</div><div class="color-swatch-hex">#E6E6E6</div><div class="color-swatch-role">Light secondary containers</div></div></div>
+  </div>
+
+  <div class="color-group-label">Neutrals & Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#F5F5F5"></div><div class="color-swatch-info"><div class="color-swatch-name">Smoke</div><div class="color-swatch-hex">#F5F5F5</div><div class="color-swatch-role">Secondary text on dark</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#969696"></div><div class="color-swatch-info"><div class="color-swatch-name">Steel</div><div class="color-swatch-hex">#969696</div><div class="color-swatch-role">Disabled text, gray buttons</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#7D7D7D"></div><div class="color-swatch-info"><div class="color-swatch-name">Ash</div><div class="color-swatch-hex">#7D7D7D</div><div class="color-swatch-role">Body text, metadata</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#666666"></div><div class="color-swatch-info"><div class="color-swatch-name">Slate</div><div class="color-swatch-hex">#666666</div><div class="color-swatch-role">Secondary content</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#494949"></div><div class="color-swatch-info"><div class="color-swatch-name">Graphite</div><div class="color-swatch-hex">#494949</div><div class="color-swatch-role">Text on light surfaces</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#313131"></div><div class="color-swatch-info"><div class="color-swatch-name">Shadow</div><div class="color-swatch-hex">#313131</div><div class="color-swatch-role">Text on dark surfaces</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:96px; font-weight:400; line-height:0.92; text-transform:uppercase;">Hero Display</div><div class="type-meta">Hero Display -- 120px / 400 / 0.92 / normal / LamboType (shown 96px)</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:80px; font-weight:400; line-height:1.13; text-transform:uppercase;">Display 2</div><div class="type-meta">Display 2 -- 80px / 400 / 1.13 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:54px; font-weight:400; line-height:1.19; text-transform:uppercase;">Section Title</div><div class="type-meta">Section Title -- 54px / 400 / 1.19 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:40px; font-weight:400; line-height:1.15; text-transform:uppercase;">Sub-section</div><div class="type-meta">Sub-section -- 40px / 400 / 1.15 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:27px; font-weight:400; line-height:1.37; text-transform:uppercase;">Feature Heading</div><div class="type-meta">Feature Heading -- 27px / 400 / 1.37 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:400; text-transform:uppercase;">Card Title</div><div class="type-meta">Card Title -- 24px / 400 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:400; line-height:1.56;">Body Large -- The ultimate expression of the unexpected. Every line crafted to cut through the night.</div><div class="type-meta">Body Large -- 18px / 400 / 1.56 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:400; line-height:1.50;">Body / UI -- Powerful performance and uncompromising design define every element of the experience.</div><div class="type-meta">Body / UI -- 16px / 400 / 1.50 / normal / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14.4px; font-weight:700; line-height:1.00; text-transform:uppercase; letter-spacing:0.2px;">Button Standard -- Discover More</div><div class="type-meta">Button Standard -- 14.4px / 700 / 1.00 / 0.2px / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:700; line-height:1.14; text-transform:uppercase; letter-spacing:-0.42px;">Caption -- Compressed technical labels</div><div class="type-meta">Caption -- 14px / 700 / 1.14 / -0.42px / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:500; line-height:1.83; text-transform:uppercase; letter-spacing:0.96px;">Label -- Uppercase badges and micro labels</div><div class="type-meta">Label -- 12px / 500 / 1.83 / 0.96px / LamboType</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:10px; font-weight:400; line-height:2.00; text-transform:uppercase; letter-spacing:0.225px;">Micro -- smallest size, regulatory labels</div><div class="type-meta">Micro -- 10px / 400 / 2.00 / 0.225px / LamboType</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-gold" href="#">Discover More</a><div class="button-label">Gold Accent CTA</div></div>
+    <div class="button-item"><a class="btn-ghost" href="#">Tickets</a><div class="button-label">Transparent Ghost</div></div>
+    <div class="button-item"><a class="btn-white" href="#">Start Configuration</a><div class="button-label">White Filled</div></div>
+    <div class="button-item"><a class="btn-gray" href="#">Filter</a><div class="button-label">Gray Neutral</div></div>
+    <div class="button-item"><button class="btn-hex" aria-label="Pause">&#10074;&#10074;</button><div class="button-label">Hexagonal</div></div>
+    <div class="button-item"><span class="btn-badge">New</span><div class="button-label">Badge / Tag</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-surface">
+<section class="section-inner" id="cards">
+  <div class="section-label">04 / Cards</div>
+  <h2 class="section-title">Cards on Charcoal</h2>
+  <div class="card-grid">
+    <div class="card" style="background:#000000; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);">
+      <h3>Revuelto</h3>
+      <p>The first super sports V12 hybrid plug-in HPEV. A new design language born from aerodynamic precision and raw power.</p>
+      <a class="card-link" href="#">Read More</a>
+    </div>
+    <div class="card">
+      <h3>Temerario</h3>
+      <p>A high-performance electrified V8 twin-turbo. Engineered to redefine the boundaries of the super sports car experience.</p>
+      <a class="card-link" href="#">Read More</a>
+    </div>
+    <div class="card">
+      <h3>Urus</h3>
+      <p>The world's first Super Sport Utility Vehicle. Unmistakable design, uncompromising performance, total versatility.</p>
+      <a class="card-link" href="#">Read More</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">Default</div></div>
+  <div class="form-group"><label class="form-label">Configuration Code</label><input class="form-input form-input--focus" type="text" value="TEMERARIO-2024"><div class="form-state-label">Focus (gold border)</div></div>
+  <div class="form-group"><label class="form-label">Postal Code</label><input class="form-input form-input--error" type="text" value="invalid"><div class="form-state-label">Error</div></div>
+  <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+  <div class="form-group"><label class="form-label">Newsletter</label><span class="form-switch"></span><div class="form-state-label">Toggle switch (20px radius — sole rounded element)</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:2px"></div><div class="spacing-value">2</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">4</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:5px"></div><div class="spacing-value">5</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:10px"></div><div class="spacing-value">10</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">12</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:15px"></div><div class="spacing-value">15</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">20</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:40px"></div><div class="spacing-value">40</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:48px"></div><div class="spacing-value">48</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:56px"></div><div class="spacing-value">56</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0"></div><div class="radius-label">0px</div><div class="radius-context">Everything</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:1px"></div><div class="radius-label">1px</div><div class="radius-context">Spans</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px</div><div class="radius-context">Badges</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:20px"></div><div class="radius-label">20px</div><div class="radius-context">Switches only</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Depth & Elevation</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="background:#000000;"><div class="elevation-label">Level 0: Abyss</div><div class="elevation-desc">#000000 flat — page background</div></div>
+    <div class="elevation-card" style="background:#181818;"><div class="elevation-label">Level 1: Iron</div><div class="elevation-desc">#181818 — deep surface</div></div>
+    <div class="elevation-card" style="background:#202020;"><div class="elevation-label">Level 1: Surface</div><div class="elevation-desc">#202020 — cards, panels</div></div>
+    <div class="elevation-card" style="background:#000000; box-shadow: inset 0 0 0 1px var(--gold);"><div class="elevation-label" style="color:var(--gold);">Focus Outline</div><div class="elevation-desc">1px gold border</div></div>
+    <div class="elevation-card" style="background:rgba(0,0,0,0.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);"><div class="elevation-label">Overlay</div><div class="elevation-desc">rgba(0,0,0,0.7) modal dim</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://lamborghini.com/">lamborghini.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>

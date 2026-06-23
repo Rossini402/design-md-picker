@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Preview: HP (Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #024ad8;
+    --primary-bright: #296ef9;
+    --primary-deep: #0e3191;
+    --primary-soft: #c9e0fc;
+    --on-primary: #ffffff;
+    --ink: #1a1a1a;
+    --ink-deep: #000000;
+    --ink-soft: #292929;
+    --on-ink: #ffffff;
+    --canvas: #ffffff;
+    --cloud: #f7f7f7;
+    --fog: #e8e8e8;
+    --steel: #c2c2c2;
+    --graphite: #636363;
+    --charcoal: #3d3d3d;
+    --hairline: #e8e8e8;
+    --hairline-strong: #c2c2c2;
+    --link: #024ad8;
+    --link-pressed: #0e3191;
+    --bloom-coral: #ff5050;
+    --bloom-rose: #f9d4d2;
+    --bloom-deep: #b3262b;
+    --bloom-wine: #5a1313;
+    --storm-mist: #8ebdce;
+    --storm-sea: #7fadbe;
+    --storm-deep: #356373;
+    --error: #b3262b;
+    --shadow-soft: 0 2px 8px rgba(26,26,26,0.08);
+    --shadow-float: 0 8px 24px rgba(26,26,26,0.12);
+    --font-display: 'Inter', 'Forma DJR Micro', 'Manrope', Arial, Helvetica, sans-serif;
+    --font-text: 'Inter', 'Forma DJR Micro', 'Manrope', Arial, Helvetica, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px; font-weight: 400; line-height: 1.38;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px; height: 64px;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-brand { font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { font-size: 16px; font-weight: 400; color: var(--ink); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 600;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    text-decoration: none; transition: background 0.15s;
+  }
+  .nav-cta:hover { background: var(--primary-deep); }
+
+  /* HERO */
+  .hero { position: relative; overflow: hidden; padding: 96px 32px 88px; text-align: center; background: var(--cloud); }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: 72px; font-weight: 500; line-height: 1.0;
+    color: var(--ink); margin-bottom: 20px; position: relative; z-index: 2;
+  }
+  .hero p { font-size: 18px; font-weight: 400; line-height: 1.33; color: var(--charcoal); max-width: 620px; margin: 0 auto 32px; position: relative; z-index: 2; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+  /* CHEVRON DECORATION */
+  .chevron { position: absolute; top: 0; height: 100%; width: 120px; background: var(--primary); z-index: 1; }
+  .chevron-left { left: -60px; transform: skewX(-20deg); }
+  .chevron-right { right: -60px; transform: skewX(-20deg); }
+
+  .btn-blue {
+    display: inline-block; background: var(--primary); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 4px; border: none; height: 44px;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-blue:hover { background: var(--primary-deep); }
+  .btn-outline {
+    display: inline-block; background: var(--canvas); color: var(--primary);
+    padding: 12px 24px; border-radius: 4px; height: 44px;
+    border: 1px solid var(--primary);
+    font-family: var(--font-text); font-size: 14px; font-weight: 600;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; transition: background 0.15s;
+  }
+  .btn-outline:hover { background: rgba(2,74,216,0.06); }
+
+  /* SECTIONS */
+  .section { padding: 80px 32px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: var(--font-text); font-size: 12px; font-weight: 700; color: var(--graphite); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.7px; }
+  .section-title { font-family: var(--font-display); font-size: 44px; font-weight: 500; line-height: 1.0; margin-bottom: 32px; }
+  .section-divider { border: none; border-top: 1px solid var(--hairline); margin: 0; }
+
+  /* DARK SLAB SECTION (ink navy) */
+  .section-dark { background: var(--ink); color: var(--on-ink); padding: 80px 32px; }
+  .section-dark .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-dark .section-label { color: rgba(255,255,255,0.6); }
+  .section-dark .section-title { color: var(--on-ink); }
+
+  /* CLOUD / FOG SECTION */
+  .section-gray { background: var(--cloud); padding: 80px 32px; }
+  .section-gray .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .color-swatch { border-radius: 8px; overflow: hidden; background: var(--canvas); box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+  .color-swatch-block { height: 72px; width: 100%; }
+  .color-swatch-info { padding: 10px 12px; }
+  .color-swatch-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; color: var(--ink); }
+  .color-swatch-hex { font-size: 12px; color: var(--graphite); font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; }
+  .color-swatch-role { font-size: 11px; color: var(--graphite); margin-top: 3px; }
+  .color-group-label { font-size: 16px; font-weight: 500; color: var(--ink); margin: 24px 0 10px; }
+
+  /* TYPOGRAPHY */
+  .type-sample { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
+  .type-sample:last-child { border-bottom: none; }
+  .type-meta { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 12px; font-weight: 400; color: var(--graphite); margin-top: 8px; }
+
+  /* BUTTONS */
+  .button-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .button-item { text-align: center; }
+  .button-label { font-size: 12px; font-weight: 400; color: var(--graphite); margin-top: 8px; }
+  .btn-ink {
+    display: inline-block; background: var(--ink); color: var(--on-primary);
+    padding: 12px 24px; border-radius: 4px; border: none; height: 44px;
+    font-family: var(--font-text); font-size: 14px; font-weight: 600;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-outline-ink {
+    display: inline-block; background: var(--canvas); color: var(--ink);
+    padding: 12px 24px; border-radius: 4px; height: 44px;
+    border: 1px solid var(--ink);
+    font-family: var(--font-text); font-size: 14px; font-weight: 600;
+    letter-spacing: 0.7px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn-text-link {
+    display: inline-block; background: transparent; color: var(--primary);
+    font-size: 16px; font-weight: 500; padding: 4px 0;
+    text-decoration: underline; cursor: pointer;
+  }
+  .badge-sale {
+    display: inline-block; background: var(--bloom-coral); color: var(--on-primary);
+    padding: 4px 8px; border-radius: 3px; font-size: 14px; font-weight: 700;
+  }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card { background: var(--canvas); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-soft); transition: box-shadow 0.3s; }
+  .card:hover { box-shadow: var(--shadow-float); }
+  .card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; line-height: 1.17; margin-bottom: 8px; color: var(--ink); }
+  .card p { font-size: 16px; color: var(--charcoal); line-height: 1.38; }
+  .card-link { font-size: 16px; font-weight: 500; color: var(--link); text-decoration: none; margin-top: 12px; display: inline-block; }
+  .card-link:hover { text-decoration: underline; }
+
+  .card-dark { background: var(--ink-soft); color: var(--on-ink); box-shadow: none; }
+  .card-dark h3 { color: var(--on-ink); }
+  .card-dark p { color: rgba(255,255,255,0.75); }
+  .card-dark .card-link { color: var(--primary-bright); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 20px; max-width: 400px; }
+  .form-label { display: block; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .form-input {
+    width: 100%; background: var(--canvas); color: var(--ink); height: 44px;
+    border: 1px solid var(--steel); padding: 12px 16px; border-radius: 4px;
+    font-family: var(--font-text); font-size: 16px; outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--ink); }
+  .form-input--focus { border-color: var(--ink); }
+  .form-input--error { border-color: var(--error); }
+  .form-textarea {
+    width: 100%; min-height: 88px; background: var(--canvas); color: var(--ink);
+    border: 1px solid var(--steel); padding: 12px 16px; border-radius: 4px;
+    font-family: var(--font-text); font-size: 16px; resize: vertical; outline: none;
+  }
+  .form-state-label { font-size: 11px; color: var(--graphite); margin-top: 4px; }
+
+  /* SPACING */
+  .spacing-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .spacing-item { text-align: center; }
+  .spacing-block { background: var(--primary); border-radius: 2px; margin-bottom: 6px; height: 28px; }
+  .spacing-value { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--graphite); }
+
+  /* RADIUS */
+  .radius-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-item { text-align: center; }
+  .radius-box { width: 64px; height: 64px; background: var(--ink); margin-bottom: 6px; }
+  .radius-label { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; font-weight: 500; color: var(--graphite); }
+  .radius-context { font-size: 10px; color: var(--graphite); }
+
+  /* ELEVATION */
+  .elevation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .elevation-card { background: var(--canvas); border-radius: 16px; padding: 24px; text-align: center; }
+  .elevation-label { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .elevation-desc { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--graphite); }
+
+  /* FOOTER */
+  .footer { padding: 64px 32px; text-align: center; background: var(--ink); font-size: 16px; color: rgba(255,255,255,0.75); }
+  .footer a { color: var(--primary-bright); text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 40px; }
+    .nav-links { display: none; }
+    .chevron { display: none; }
+    .section { padding: 48px 20px; }
+    .section-dark { padding: 48px 20px; }
+    .section-gray { padding: 48px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-brand" href="#">awesome-design-md</a>
+  <ul class="nav-links">
+    <li><a href="#colors">Colors</a></li>
+    <li><a href="#typography">Typography</a></li>
+    <li><a href="#buttons">Buttons</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#forms">Forms</a></li>
+    <li><a href="#spacing">Spacing</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Shop Now</a>
+</nav>
+
+<section class="hero">
+  <div class="chevron chevron-left"></div>
+  <div class="chevron chevron-right"></div>
+  <h1>Design System<br>Inspired by HP</h1>
+  <p>A design token catalog generated from DESIGN.md. Every color, font, component, and spacing value — visualized.</p>
+  <div class="hero-buttons">
+    <a class="btn-blue" href="#">Shop Now</a>
+    <a class="btn-outline" href="#">View Documentation</a>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="colors">
+  <div class="section-label">01 / Colors</div>
+  <h2 class="section-title">Color Palette</h2>
+
+  <div class="color-group-label">Brand & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#024ad8"></div><div class="color-swatch-info"><div class="color-swatch-name">HP Electric Blue</div><div class="color-swatch-hex">#024ad8</div><div class="color-swatch-role">Primary CTA, links, chevron</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#296ef9"></div><div class="color-swatch-info"><div class="color-swatch-name">Bright Blue</div><div class="color-swatch-hex">#296ef9</div><div class="color-swatch-role">CTA inside dark slabs</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#0e3191"></div><div class="color-swatch-info"><div class="color-swatch-name">Deep Navy</div><div class="color-swatch-hex">#0e3191</div><div class="color-swatch-role">Pressed CTA, visited link</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c9e0fc"></div><div class="color-swatch-info"><div class="color-swatch-name">Soft Blue</div><div class="color-swatch-hex">#c9e0fc</div><div class="color-swatch-role">Story cards, selection chips</div></div></div>
+  </div>
+
+  <div class="color-group-label">Surface</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ffffff; border-bottom:1px solid #e8e8e8"></div><div class="color-swatch-info"><div class="color-swatch-name">Canvas</div><div class="color-swatch-hex">#ffffff</div><div class="color-swatch-role">Universal page background</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#f7f7f7; border-bottom:1px solid #e8e8e8"></div><div class="color-swatch-info"><div class="color-swatch-name">Cloud</div><div class="color-swatch-hex">#f7f7f7</div><div class="color-swatch-role">Alternating section band</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#e8e8e8"></div><div class="color-swatch-info"><div class="color-swatch-name">Fog</div><div class="color-swatch-hex">#e8e8e8</div><div class="color-swatch-role">FAQ panels, header strips</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#c2c2c2"></div><div class="color-swatch-info"><div class="color-swatch-name">Steel</div><div class="color-swatch-hex">#c2c2c2</div><div class="color-swatch-role">Hairline borders, inputs</div></div></div>
+  </div>
+
+  <div class="color-group-label">Text</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#1a1a1a"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink</div><div class="color-swatch-hex">#1a1a1a</div><div class="color-swatch-role">Headlines, body, dark slabs</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#292929"></div><div class="color-swatch-info"><div class="color-swatch-name">Ink Soft</div><div class="color-swatch-hex">#292929</div><div class="color-swatch-role">Cards inside dark slabs</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#3d3d3d"></div><div class="color-swatch-info"><div class="color-swatch-name">Charcoal</div><div class="color-swatch-hex">#3d3d3d</div><div class="color-swatch-role">Secondary descriptions</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#636363"></div><div class="color-swatch-info"><div class="color-swatch-name">Graphite</div><div class="color-swatch-hex">#636363</div><div class="color-swatch-role">Legal lines, metadata</div></div></div>
+  </div>
+
+  <div class="color-group-label">Semantic & Accent</div>
+  <div class="color-grid">
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#ff5050"></div><div class="color-swatch-info"><div class="color-swatch-name">Bloom Coral</div><div class="color-swatch-hex">#ff5050</div><div class="color-swatch-role">Sale-tag chips</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#b3262b"></div><div class="color-swatch-info"><div class="color-swatch-name">Bloom Deep</div><div class="color-swatch-hex">#b3262b</div><div class="color-swatch-role">Error, destructive</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#356373"></div><div class="color-swatch-info"><div class="color-swatch-name">Storm Deep</div><div class="color-swatch-hex">#356373</div><div class="color-swatch-role">Neutral status accent</div></div></div>
+    <div class="color-swatch"><div class="color-swatch-block" style="background:#8ebdce"></div><div class="color-swatch-info"><div class="color-swatch-name">Storm Mist</div><div class="color-swatch-hex">#8ebdce</div><div class="color-swatch-role">Infographic backdrop</div></div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="typography">
+  <div class="section-label">02 / Typography</div>
+  <h2 class="section-title">Typography Scale</h2>
+
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:72px; font-weight:500; line-height:1.0;">Display XXL</div><div class="type-meta">Display XXL -- 72px / 500 / 1.0 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:56px; font-weight:500; line-height:1.0;">Display XL</div><div class="type-meta">Display XL -- 56px / 500 / 1.0 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:44px; font-weight:500; line-height:1.0;">Display LG</div><div class="type-meta">Display LG -- 44px / 500 / 1.0 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:32px; font-weight:500; line-height:1.0;">Display MD</div><div class="type-meta">Display MD -- 32px / 500 / 1.0 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-display); font-size:24px; font-weight:500; line-height:1.17;">Display SM -- Card title, pricing-tier name</div><div class="type-meta">Display SM -- 24px / 500 / 1.17 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:18px; font-weight:400; line-height:1.33;">Body LG -- Lead paragraph copy introducing a product family with an approachable, neutral voice.</div><div class="type-meta">Body LG -- 18px / 400 / 1.33 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:400; line-height:1.38;">Body MD -- Default body text used across catalog descriptions and supporting copy.</div><div class="type-meta">Body MD -- 16px / 400 / 1.38 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:16px; font-weight:500; line-height:1.38;">Body Emphasis -- Bolded run-in copy</div><div class="type-meta">Body Emphasis -- 16px / 500 / 1.38 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:400; line-height:1.5;">Caption MD -- Specs, metadata, model numbers, captions</div><div class="type-meta">Caption MD -- 14px / 400 / 1.5 / 0 / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:14px; font-weight:600; letter-spacing:0.7px; text-transform:uppercase;">Button MD -- Shop Now</div><div class="type-meta">Button MD -- 14px / 600 / 1.4 / 0.7px / uppercase / Forma DJR Micro</div></div>
+  <div class="type-sample"><div style="font-family:var(--font-text); font-size:12px; font-weight:400; line-height:1.33;">Caption SM -- Footnotes, legal lines, fine print</div><div class="type-meta">Caption SM -- 12px / 400 / 1.33 / 0 / Forma DJR Micro</div></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="buttons">
+  <div class="section-label">03 / Buttons</div>
+  <h2 class="section-title">Button Variants</h2>
+  <div class="button-row">
+    <div class="button-item"><a class="btn-blue" href="#">Buy Now</a><div class="button-label">Primary Blue</div></div>
+    <div class="button-item"><a class="btn-ink" href="#">Buy Now</a><div class="button-label">Ink Fill</div></div>
+    <div class="button-item"><a class="btn-outline" href="#">Compare</a><div class="button-label">Outline Blue</div></div>
+    <div class="button-item"><a class="btn-outline-ink" href="#">View</a><div class="button-label">Outline Ink</div></div>
+    <div class="button-item"><a class="btn-text-link" href="#">See details</a><div class="button-label">Text Link</div></div>
+    <div class="button-item"><span class="badge-sale">25% OFF</span><div class="button-label">Sale Tag</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<div class="section-dark">
+<section class="section-inner" id="cards-dark">
+  <div class="section-label">04 / Cards (Dark Slab)</div>
+  <h2 class="section-title">Cards on Navy Slab</h2>
+  <div class="card-grid">
+    <div class="card card-dark">
+      <h3>HP Spectre x360</h3>
+      <p>A premium convertible built for professionals. All-day battery, OLED display, and a precision-milled aluminum chassis.</p>
+      <a class="card-link" href="#">Learn more</a>
+    </div>
+    <div class="card card-dark" style="box-shadow: var(--shadow-float);">
+      <h3>HP Omen Desktop</h3>
+      <p>Engineered for performance. The latest graphics and cooling deliver power for creators and gamers alike.</p>
+      <a class="card-link" href="#">Learn more</a>
+    </div>
+    <div class="card card-dark">
+      <h3>HP Smart Tank</h3>
+      <p>The printer that thinks ahead. High-yield ink tanks and effortless mobile printing for home and small business.</p>
+      <a class="card-link" href="#">Learn more</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section-gray">
+<div class="section-inner" id="cards-light">
+  <div class="section-label">04 / Cards (Cloud Band)</div>
+  <h2 class="section-title">Cards on Cloud Band</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>HP Envy Laptop</h3>
+      <p>Designed for creativity. A vivid touch display, fast SSD storage, and refined details for everyday work and play.</p>
+      <a class="card-link" href="#">Learn more</a>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-float);">
+      <h3>HP EliteBook</h3>
+      <p>Business-grade security and reliability. Built to enterprise standards with all-day endurance and a sleek profile.</p>
+      <a class="card-link" href="#">Learn more</a>
+    </div>
+    <div class="card">
+      <h3>HP Instant Ink</h3>
+      <p>Never run out again. A subscription plan that ships ink before you run low — automatic, simple, and affordable.</p>
+      <a class="card-link" href="#">Learn more</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="forms">
+  <div class="section-label">05 / Forms</div>
+  <h2 class="section-title">Form Elements</h2>
+  <div class="form-group"><label class="form-label">Email address</label><input class="form-input" type="text" placeholder="name@example.com"><div class="form-state-label">Default (steel border)</div></div>
+  <div class="form-group"><label class="form-label">Password</label><input class="form-input form-input--focus" type="password" value="mypassword123"><div class="form-state-label">Focus (ink border, no halo)</div></div>
+  <div class="form-group"><label class="form-label">Order number</label><input class="form-input form-input--error" type="text" value="invalid#"><div class="form-state-label">Error (bloom-deep border)</div></div>
+  <div class="form-group"><label class="form-label">Feedback</label><textarea class="form-textarea" placeholder="Tell us about your experience..."></textarea></div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="spacing">
+  <div class="section-label">06 / Spacing</div>
+  <h2 class="section-title">Spacing Scale</h2>
+  <div class="spacing-row">
+    <div class="spacing-item"><div class="spacing-block" style="width:4px"></div><div class="spacing-value">xxs 4</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:8px"></div><div class="spacing-value">xs 8</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:12px"></div><div class="spacing-value">sm 12</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:16px"></div><div class="spacing-value">md 16</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:20px"></div><div class="spacing-value">lg 20</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:24px"></div><div class="spacing-value">xl 24</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:32px"></div><div class="spacing-value">xxl 32</div></div>
+    <div class="spacing-item"><div class="spacing-block" style="width:80px"></div><div class="spacing-value">section 80</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="radius">
+  <div class="section-label">07 / Radius</div>
+  <h2 class="section-title">Border Radius Scale</h2>
+  <div class="radius-row">
+    <div class="radius-item"><div class="radius-box" style="border-radius:0px"></div><div class="radius-label">0px</div><div class="radius-context">Chevron, heroes</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:2px"></div><div class="radius-label">2px</div><div class="radius-context">Chips, sale-tags</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:3px"></div><div class="radius-label">3px</div><div class="radius-context">Small secondary CTA</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">4px</div><div class="radius-context">Buttons, inputs</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">8px</div><div class="radius-context">Badges, icon cards, FAQ</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-label">16px</div><div class="radius-context">Cards, photo frames</div></div>
+    <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">pill</div><div class="radius-context">Sub-nav tabs, filters</div></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="section" id="elevation">
+  <div class="section-label">08 / Elevation</div>
+  <h2 class="section-title">Elevation &amp; Depth</h2>
+  <div class="elevation-grid">
+    <div class="elevation-card" style="border:1px solid var(--hairline);"><div class="elevation-label">Level 0: Flat</div><div class="elevation-desc">No border, no shadow</div></div>
+    <div class="elevation-card" style="border:1px solid var(--hairline);"><div class="elevation-label">Level 1: Hairline</div><div class="elevation-desc">1px solid #e8e8e8</div></div>
+    <div class="elevation-card" style="box-shadow:0 2px 8px rgba(26,26,26,0.08);"><div class="elevation-label">Level 2: Soft Lift</div><div class="elevation-desc">0 2px 8px / 0.08</div></div>
+    <div class="elevation-card" style="box-shadow:0 8px 24px rgba(26,26,26,0.12);"><div class="elevation-label">Level 3: Floating</div><div class="elevation-desc">0 8px 24px / 0.12</div></div>
+    <div class="elevation-card" style="background:var(--ink); color:var(--on-ink);"><div class="elevation-label" style="color:var(--on-ink);">Dark Slab</div><div class="elevation-desc" style="color:rgba(255,255,255,0.55);">#1a1a1a contrast</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Generated from <a href="https://hp.com/">hp.com</a> DESIGN.md -- awesome-design-md
+</footer>
+
+</body>
+</html>
