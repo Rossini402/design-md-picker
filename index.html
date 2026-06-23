@@ -568,7 +568,7 @@ html, body {
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
         </svg>
-        <p>选择一个品牌查看预览</p>
+        <p id="empty-preview-text">选择一个品牌查看预览</p>
       </div>
       <iframe class="preview-iframe" id="preview-iframe" style="display:none"></iframe>
     </div>
@@ -578,7 +578,7 @@ html, body {
       <div class="design-nav" id="design-nav"></div>
       <div class="design-content" id="design-content">
         <div class="empty-state">
-          <p>切换到预览模式或选择品牌后点击 DESIGN.md</p>
+          <p id="empty-design-text">切换到预览模式或选择品牌后点击 DESIGN.md</p>
         </div>
       </div>
     </div>
@@ -656,6 +656,31 @@ const CHIP_LABELS = {
   }
 }
 
+// ── UI chrome 文案（界面框架，随语言切换）─────────────────────────────────────
+const UI_TEXT = {
+  zh: {
+    statusAll: '个品牌', statusSep: ' / ', statusUnit: '个品牌',
+    tabPreview: '预览',
+    copyBtn: '复制全文', copied: '已复制 ✓', copyFail: '复制失败，请手动选择内容',
+    emptyBrands: '没有匹配的品牌',
+    emptyPreview: '选择一个品牌查看预览',
+    emptyDesign: '切换到预览模式或选择品牌后点击 DESIGN.md',
+    loading: '加载中…',
+    loadDataFail: '数据加载失败：', loadFail: '加载失败：', fileNotFound: '文件不存在'
+  },
+  en: {
+    statusAll: 'brands', statusSep: ' / ', statusUnit: 'brands',
+    tabPreview: 'Preview',
+    copyBtn: 'Copy All', copied: 'Copied ✓', copyFail: 'Copy failed, please select manually',
+    emptyBrands: 'No brands matched',
+    emptyPreview: 'Select a brand to preview',
+    emptyDesign: 'Switch to preview or pick a brand, then click DESIGN.md',
+    loading: 'Loading…',
+    loadDataFail: 'Failed to load data: ', loadFail: 'Failed to load: ', fileNotFound: 'File not found'
+  }
+}
+const t = k => UI_TEXT[lang][k]
+
 const ZH_DATA = {
   "claude":       "Anthropic 的 AI 助手。温暖赭红色调，简洁编辑风格版式",
   "cohere":       "企业级 AI 平台。充满活力的渐变色，数据密集仪表盘美学",
@@ -710,7 +735,27 @@ const ZH_DATA = {
   "nvidia":       "GPU 计算平台。绿黑能量感，技术力量美学",
   "spacex":       "太空科技公司。极致黑白，全幅影像，未来主义设计",
   "spotify":      "音乐流媒体平台。鲜绿衬深色，大胆字体，专辑封面驱动",
-  "uber":         "出行服务平台。大胆黑白设计，紧缩字体，都市能量感"
+  "uber":         "出行服务平台。大胆黑白设计，紧缩字体，都市能量感",
+  "binance":      "全球最大加密交易所。深近黑画布，信号黄 CTA，涨绿跌红交易色",
+  "bmw-m":        "宝马高性能 M 部门。近黑画布，白色大写标题，标志性 M 三色条纹",
+  "bugatti":      "超豪华汽车品牌。纯黑画布，宽字距白色大写，唯摄影为视觉重点",
+  "dell-1996":    "复刻 1996 戴尔目录式企业网页。黑色页框，扁平色块卡，Y2K GIF 贴纸",
+  "ferrari":      "豪华汽车编辑风。近黑画布，Rosso Corsa 赛车红点缀，全幅影院级首图",
+  "hp":           "企业消费科技。白纸画布，HP 电光蓝 CTA，棱角分明的蓝色人字纹",
+  "lamborghini":  "戏剧化豪华汽车。纯黑虚空，兰博基尼金点缀，极致大写 LamboType",
+  "mastercard":   "全球支付网络。暖米色画布，胶囊与圆形构图，橙色轨道连线",
+  "meta":         "Quest VR 与雷朋 Meta 电商。极简白画布，全幅产品卡，钴蓝购买 CTA",
+  "nike":         "运动电商。摄影优先，巨型大写 Futura 标题，黑色胶囊 CTA，促销红信号",
+  "nintendo-2001":"Y2K 主机金属面板界面。拉丝长春花金属板，琥珀色导航辉光，硬件质感美学",
+  "playstation":  "游戏品牌。黑白蓝章节交替，PlayStation 蓝胶囊 CTA，游戏原画摄影",
+  "renault":      "大众市场汽车。极简黑白，阳光黄点缀，摄影优先的配置器界面",
+  "shopify":      "电商平台。双轨设计——近黑影院级营销 vs 米薄荷交易页，黑色胶囊 CTA",
+  "slack":        "职场协作沟通。深茄紫主色，米薰衣草渐变首图，柔和粉彩网格产品演示",
+  "starbucks":    "零售旗舰。暖米色表面，四级星巴克绿，全胶囊按钮，SoDoSans 亲和字体",
+  "tesla":        "极简主义展厅。全屏汽车摄影，单一蓝色 CTA，近乎零界面装饰",
+  "theverge":     "科技媒体小报。近黑画布，超粗 Manuka 标题，酸性薄荷与紫外线警示色",
+  "vodafone":     "电信超级品牌。编辑式摄影首图，巨型 800 字重大写，猩红色 CTA",
+  "wired":        "科技杂志。严格的黑底白字编辑风，瘦高展示衬线体，印刷版式移植网页"
 }
 
 // DESIGN.md 章节标题中文映射（关键词匹配）
@@ -737,7 +782,7 @@ function translateSectionLabel(label) {
 // ── 初始化 ─────────────────────────────────────────────────────────────────
 async function init() {
   try {
-    const res = await fetch('./brand-index.json')
+    const res = await fetch('./brand-index.json?t=' + Date.now())
     allBrands = await res.json()
     filteredBrands = [...allBrands]
     renderBrandCards(filteredBrands)
@@ -746,7 +791,7 @@ async function init() {
     // 默认选中第一个
     if (allBrands.length > 0) setActiveBrand(allBrands[0])
   } catch (e) {
-    document.getElementById('status-bar').textContent = '数据加载失败：' + e.message
+    document.getElementById('status-bar').textContent = t('loadDataFail') + e.message
   }
 }
 
@@ -754,7 +799,7 @@ async function init() {
 function renderBrandCards(brands) {
   const list = document.getElementById('brand-list')
   if (brands.length === 0) {
-    list.innerHTML = '<div class="empty-state" style="padding:40px 0"><p>没有匹配的品牌</p></div>'
+    list.innerHTML = `<div class="empty-state" style="padding:40px 0"><p>${t('emptyBrands')}</p></div>`
     return
   }
   list.innerHTML = brands.map(b => {
@@ -810,13 +855,13 @@ function loadPreview(id) {
 async function loadDesign(id) {
   const content = document.getElementById('design-content')
   const nav = document.getElementById('design-nav')
-  content.innerHTML = '<div class="empty-state"><p>加载中…</p></div>'
+  content.innerHTML = `<div class="empty-state"><p>${t('loading')}</p></div>`
   nav.innerHTML = ''
   currentDesignRaw = ''
 
   try {
     const res = await fetch(`./design-md-repo/design-md/${encodeURIComponent(id)}/DESIGN.md`)
-    if (!res.ok) throw new Error('文件不存在')
+    if (!res.ok) throw new Error(t('fileNotFound'))
     const text = await res.text()
     currentDesignRaw = text
     const { html, anchors } = renderDesignMd(text)
@@ -827,7 +872,7 @@ async function loadDesign(id) {
       `<a class="nav-anchor" href="#${a.id}">${esc(a.label)}</a>`
     ).join('')
   } catch (e) {
-    content.innerHTML = `<div class="empty-state"><p>加载失败：${esc(e.message)}</p></div>`
+    content.innerHTML = `<div class="empty-state"><p>${t('loadFail')}${esc(e.message)}</p></div>`
   }
 }
 
@@ -992,7 +1037,7 @@ function filterBrands() {
 function updateStatus(shown, total) {
   const el = document.getElementById('status-bar')
   document.getElementById('count-badge').textContent = total
-  el.textContent = shown === total ? `${total} 个品牌` : `${shown} / ${total} 个品牌`
+  el.textContent = shown === total ? `${total} ${t('statusUnit')}` : `${shown}${t('statusSep')}${total} ${t('statusUnit')}`
 }
 
 // ── Tab 切换 ────────────────────────────────────────────────────────────────
@@ -1029,14 +1074,14 @@ document.getElementById('copy-btn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(currentDesignRaw)
     const btn = document.getElementById('copy-btn')
-    btn.textContent = '已复制 ✓'
+    btn.textContent = t('copied')
     btn.classList.add('copied')
     setTimeout(() => {
-      btn.textContent = '复制全文'
+      btn.textContent = t('copyBtn')
       btn.classList.remove('copied')
     }, 1500)
   } catch (e) {
-    alert('复制失败，请手动选择内容')
+    alert(t('copyFail'))
   }
 })
 
@@ -1067,6 +1112,16 @@ function setLang(l) {
   })
   // 更新搜索框 placeholder
   document.getElementById('search-input').placeholder = l === 'zh' ? '搜索品牌、风格、标签…' : 'Search brands, styles, tags…'
+  // 更新 Tab 名、复制按钮、空状态提示、计数
+  document.querySelector('.tab-btn[data-tab="preview"]').textContent = t('tabPreview')
+  const copyBtn = document.getElementById('copy-btn')
+  if (!copyBtn.classList.contains('copied')) copyBtn.textContent = t('copyBtn')
+  document.getElementById('empty-preview-text').textContent = t('emptyPreview')
+  if (!currentDesignRaw) {
+    document.getElementById('design-content').innerHTML =
+      `<div class="empty-state"><p id="empty-design-text">${t('emptyDesign')}</p></div>`
+  }
+  updateStatus(filteredBrands.length, allBrands.length)
   // 重新渲染品牌卡片
   renderBrandCards(filteredBrands)
   // 若当前是 DESIGN.md tab，重新加载（刷新章节导航翻译）
