@@ -1,3 +1,13 @@
 .playwright-mcp/
 .DS_Store
 node_modules/
+
+# AI 助手 / Skill 管理器产物（与项目源码无关）
+.agents/
+.claude/
+.kiro/
+.qoder/
+.qwen/
+.trae/
+skills/
+skills-lock.json
